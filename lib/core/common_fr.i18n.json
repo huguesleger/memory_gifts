@@ -1,5 +1,7 @@
 {
   "appName": "MemoryGifts",
+  "signOut": "Se déconnecter",
+  "retry": "Réessayer",
   "status": {
     "available": "Disponible",
     "reserved": "Réservé",
@@ -9,6 +11,16 @@
   "error": {
     "generic": "Une erreur est survenue, réessaie.",
     "network": "Pas de connexion internet.",
-    "alreadyReserved": "Ce cadeau vient d'être réservé par quelqu'un d'autre."
+    "alreadyReserved": "Ce cadeau vient d'être réservé par quelqu'un d'autre.",
+    "invalidCredentials": "Email ou mot de passe incorrect.",
+    "invalidEmail": "Cette adresse email n'est pas valide.",
+    "emailAlreadyInUse": "Un compte existe déjà avec cet email.",
+    "weakPassword": "Le mot de passe doit contenir au moins 6 caractères.",
+    "tooManyRequests": "Trop de tentatives, réessaie dans quelques minutes.",
+    "userDisabled": "Ce compte a été désactivé.",
+    "otherProvider": "Ce compte utilise une autre méthode de connexion."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire."
   }
 }

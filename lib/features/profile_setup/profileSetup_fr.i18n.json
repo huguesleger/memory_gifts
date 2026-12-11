@@ -1,0 +1,34 @@
+{
+  "title": "Faisons connaissance",
+  "subtitle": "Ta famille te reconnaîtra plus facilement.",
+  "name": "Prénom",
+  "photo": "Ajouter une photo",
+  "camera": "Prendre une photo",
+  "gallery": "Choisir dans la galerie",
+  "birthday": "Date d'anniversaire",
+  "birthdayHint": "Pour que ta famille pense à toi. L'année est facultative.",
+  "day": "Jour",
+  "month": "Mois",
+  "year": "Année",
+  "submit": "C'est parti",
+  "errors": {
+    "incompleteBirthday": "Indique le jour et le mois de ton anniversaire.",
+    "invalidBirthday": "Cette date n'existe pas.",
+    "invalidYear": "Cette année ne semble pas valide.",
+    "nameRequired": "Indique ton prénom."
+  },
+  "months": [
+    "Janvier",
+    "Février",
+    "Mars",
+    "Avril",
+    "Mai",
+    "Juin",
+    "Juillet",
+    "Août",
+    "Septembre",
+    "Octobre",
+    "Novembre",
+    "Décembre"
+  ]
+}

@@ -68,3 +68,6 @@ emulator-data/
 .env
 .env.*
 *.local
+
+# Build Android généré
+/android/build/

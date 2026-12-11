@@ -1,0 +1,37 @@
+import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+
+Option<T> _read<T>(Map<String, dynamic> json, String key) =>
+    switch (json[key]) {
+      final T value => Some(value),
+      _ => const None(),
+    };
+
+Option<Birthday> _birthdayFromJson(Map<String, dynamic> json) =>
+    _read<Map<String, dynamic>>(json, 'birthday').flatMap(
+      (raw) => _read<int>(raw, 'day').flatMap(
+        (day) => _read<int>(raw, 'month').map(
+          (month) =>
+              Birthday(day: day, month: month, year: _read<int>(raw, 'year')),
+        ),
+      ),
+    );
+
+AppUser appUserFromJson(String uid, Map<String, dynamic> json) => AppUser(
+      uid: uid,
+      displayName: _read<String>(json, 'displayName').getOrElse(() => ''),
+      photoUrl: _read<String>(json, 'photoUrl'),
+      birthday: _birthdayFromJson(json),
+      groupIds: _read<List<dynamic>>(json, 'groupIds')
+          .map((ids) => ids.whereType<String>().toList())
+          .getOrElse(() => const []),
+      remindersEnabled:
+          _read<bool>(json, 'remindersEnabled').getOrElse(() => true),
+    );
+
+Map<String, dynamic> birthdayToJson(Birthday birthday) => {
+      'day': birthday.day,
+      'month': birthday.month,
+      ...birthday.year.match(() => {}, (year) => {'year': year}),
+    };

@@ -41,7 +41,36 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
+	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
+	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
+	late final Translations$session$fr session = Translations$session$fr.internal(_root);
+	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
+}
+
+// Path: auth
+class Translations$auth$fr {
+	Translations$auth$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Email'
+	String get email => 'Email';
+
+	/// fr: 'Mot de passe'
+	String get password => 'Mot de passe';
+
+	/// fr: 'ou'
+	String get or => 'ou';
+
+	/// fr: 'Continuer avec Google'
+	String get google => 'Continuer avec Google';
+
+	late final Translations$auth$signIn$fr signIn = Translations$auth$signIn$fr.internal(_root);
+	late final Translations$auth$register$fr register = Translations$auth$register$fr.internal(_root);
+	late final Translations$auth$forgotPassword$fr forgotPassword = Translations$auth$forgotPassword$fr.internal(_root);
 }
 
 // Path: common
@@ -55,8 +84,172 @@ class Translations$common$fr {
 	/// fr: 'MemoryGifts'
 	String get appName => 'MemoryGifts';
 
+	/// fr: 'Se déconnecter'
+	String get signOut => 'Se déconnecter';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
+
 	late final Translations$common$status$fr status = Translations$common$status$fr.internal(_root);
 	late final Translations$common$error$fr error = Translations$common$error$fr.internal(_root);
+	late final Translations$common$validation$fr validation = Translations$common$validation$fr.internal(_root);
+}
+
+// Path: profileSetup
+class Translations$profileSetup$fr {
+	Translations$profileSetup$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Faisons connaissance'
+	String get title => 'Faisons connaissance';
+
+	/// fr: 'Ta famille te reconnaîtra plus facilement.'
+	String get subtitle => 'Ta famille te reconnaîtra plus facilement.';
+
+	/// fr: 'Prénom'
+	String get name => 'Prénom';
+
+	/// fr: 'Ajouter une photo'
+	String get photo => 'Ajouter une photo';
+
+	/// fr: 'Prendre une photo'
+	String get camera => 'Prendre une photo';
+
+	/// fr: 'Choisir dans la galerie'
+	String get gallery => 'Choisir dans la galerie';
+
+	/// fr: 'Date d'anniversaire'
+	String get birthday => 'Date d\'anniversaire';
+
+	/// fr: 'Pour que ta famille pense à toi. L'année est facultative.'
+	String get birthdayHint => 'Pour que ta famille pense à toi. L\'année est facultative.';
+
+	/// fr: 'Jour'
+	String get day => 'Jour';
+
+	/// fr: 'Mois'
+	String get month => 'Mois';
+
+	/// fr: 'Année'
+	String get year => 'Année';
+
+	/// fr: 'C'est parti'
+	String get submit => 'C\'est parti';
+
+	late final Translations$profileSetup$errors$fr errors = Translations$profileSetup$errors$fr.internal(_root);
+	List<String> get months => [
+		'Janvier',
+		'Février',
+		'Mars',
+		'Avril',
+		'Mai',
+		'Juin',
+		'Juillet',
+		'Août',
+		'Septembre',
+		'Octobre',
+		'Novembre',
+		'Décembre',
+	];
+}
+
+// Path: session
+class Translations$session$fr {
+	Translations$session$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bienvenue $name !'
+	String needsGroupTitle({required Object name}) => 'Bienvenue ${name} !';
+
+	/// fr: 'Prochaine étape : rejoindre ou créer un groupe familial.'
+	String get needsGroupMessage => 'Prochaine étape : rejoindre ou créer un groupe familial.';
+
+	/// fr: 'Bonjour $name'
+	String readyTitle({required Object name}) => 'Bonjour ${name}';
+
+	/// fr: 'L'accueil arrive bientôt.'
+	String get readyMessage => 'L\'accueil arrive bientôt.';
+}
+
+// Path: welcome
+class Translations$welcome$fr {
+	Translations$welcome$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'HELLO'
+	String get hello => 'HELLO';
+
+	/// fr: 'N'oublie plus jamais une idée de cadeau'
+	String get tagline => 'N\'oublie plus jamais une idée de cadeau';
+
+	/// fr: 'Se connecter'
+	String get signIn => 'Se connecter';
+
+	/// fr: 'Créer un compte'
+	String get register => 'Créer un compte';
+}
+
+// Path: auth.signIn
+class Translations$auth$signIn$fr {
+	Translations$auth$signIn$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Content de te revoir'
+	String get title => 'Content de te revoir';
+
+	/// fr: 'Se connecter'
+	String get submit => 'Se connecter';
+
+	/// fr: 'Mot de passe oublié ?'
+	String get forgotPassword => 'Mot de passe oublié ?';
+}
+
+// Path: auth.register
+class Translations$auth$register$fr {
+	Translations$auth$register$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Créer ton compte'
+	String get title => 'Créer ton compte';
+
+	/// fr: 'Créer mon compte'
+	String get submit => 'Créer mon compte';
+}
+
+// Path: auth.forgotPassword
+class Translations$auth$forgotPassword$fr {
+	Translations$auth$forgotPassword$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mot de passe oublié'
+	String get title => 'Mot de passe oublié';
+
+	/// fr: 'Saisis ton email, on t'envoie un lien pour choisir un nouveau mot de passe.'
+	String get message => 'Saisis ton email, on t\'envoie un lien pour choisir un nouveau mot de passe.';
+
+	/// fr: 'Envoyer le lien'
+	String get submit => 'Envoyer le lien';
+
+	/// fr: 'Email envoyé. Pense à vérifier tes spams.'
+	String get sent => 'Email envoyé. Pense à vérifier tes spams.';
 }
 
 // Path: common.status
@@ -96,6 +289,60 @@ class Translations$common$error$fr {
 
 	/// fr: 'Ce cadeau vient d'être réservé par quelqu'un d'autre.'
 	String get alreadyReserved => 'Ce cadeau vient d\'être réservé par quelqu\'un d\'autre.';
+
+	/// fr: 'Email ou mot de passe incorrect.'
+	String get invalidCredentials => 'Email ou mot de passe incorrect.';
+
+	/// fr: 'Cette adresse email n'est pas valide.'
+	String get invalidEmail => 'Cette adresse email n\'est pas valide.';
+
+	/// fr: 'Un compte existe déjà avec cet email.'
+	String get emailAlreadyInUse => 'Un compte existe déjà avec cet email.';
+
+	/// fr: 'Le mot de passe doit contenir au moins 6 caractères.'
+	String get weakPassword => 'Le mot de passe doit contenir au moins 6 caractères.';
+
+	/// fr: 'Trop de tentatives, réessaie dans quelques minutes.'
+	String get tooManyRequests => 'Trop de tentatives, réessaie dans quelques minutes.';
+
+	/// fr: 'Ce compte a été désactivé.'
+	String get userDisabled => 'Ce compte a été désactivé.';
+
+	/// fr: 'Ce compte utilise une autre méthode de connexion.'
+	String get otherProvider => 'Ce compte utilise une autre méthode de connexion.';
+}
+
+// Path: common.validation
+class Translations$common$validation$fr {
+	Translations$common$validation$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ce champ est obligatoire.'
+	String get required => 'Ce champ est obligatoire.';
+}
+
+// Path: profileSetup.errors
+class Translations$profileSetup$errors$fr {
+	Translations$profileSetup$errors$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Indique le jour et le mois de ton anniversaire.'
+	String get incompleteBirthday => 'Indique le jour et le mois de ton anniversaire.';
+
+	/// fr: 'Cette date n'existe pas.'
+	String get invalidBirthday => 'Cette date n\'existe pas.';
+
+	/// fr: 'Cette année ne semble pas valide.'
+	String get invalidYear => 'Cette année ne semble pas valide.';
+
+	/// fr: 'Indique ton prénom.'
+	String get nameRequired => 'Indique ton prénom.';
 }
 
 /// The flat map containing all translations for locale <fr>.
@@ -106,7 +353,22 @@ class Translations$common$error$fr {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'auth.email' => 'Email',
+			'auth.password' => 'Mot de passe',
+			'auth.or' => 'ou',
+			'auth.google' => 'Continuer avec Google',
+			'auth.signIn.title' => 'Content de te revoir',
+			'auth.signIn.submit' => 'Se connecter',
+			'auth.signIn.forgotPassword' => 'Mot de passe oublié ?',
+			'auth.register.title' => 'Créer ton compte',
+			'auth.register.submit' => 'Créer mon compte',
+			'auth.forgotPassword.title' => 'Mot de passe oublié',
+			'auth.forgotPassword.message' => 'Saisis ton email, on t\'envoie un lien pour choisir un nouveau mot de passe.',
+			'auth.forgotPassword.submit' => 'Envoyer le lien',
+			'auth.forgotPassword.sent' => 'Email envoyé. Pense à vérifier tes spams.',
 			'common.appName' => 'MemoryGifts',
+			'common.signOut' => 'Se déconnecter',
+			'common.retry' => 'Réessayer',
 			'common.status.available' => 'Disponible',
 			'common.status.reserved' => 'Réservé',
 			'common.status.bought' => 'Acheté',
@@ -114,6 +376,50 @@ extension on Translations {
 			'common.error.generic' => 'Une erreur est survenue, réessaie.',
 			'common.error.network' => 'Pas de connexion internet.',
 			'common.error.alreadyReserved' => 'Ce cadeau vient d\'être réservé par quelqu\'un d\'autre.',
+			'common.error.invalidCredentials' => 'Email ou mot de passe incorrect.',
+			'common.error.invalidEmail' => 'Cette adresse email n\'est pas valide.',
+			'common.error.emailAlreadyInUse' => 'Un compte existe déjà avec cet email.',
+			'common.error.weakPassword' => 'Le mot de passe doit contenir au moins 6 caractères.',
+			'common.error.tooManyRequests' => 'Trop de tentatives, réessaie dans quelques minutes.',
+			'common.error.userDisabled' => 'Ce compte a été désactivé.',
+			'common.error.otherProvider' => 'Ce compte utilise une autre méthode de connexion.',
+			'common.validation.required' => 'Ce champ est obligatoire.',
+			'profileSetup.title' => 'Faisons connaissance',
+			'profileSetup.subtitle' => 'Ta famille te reconnaîtra plus facilement.',
+			'profileSetup.name' => 'Prénom',
+			'profileSetup.photo' => 'Ajouter une photo',
+			'profileSetup.camera' => 'Prendre une photo',
+			'profileSetup.gallery' => 'Choisir dans la galerie',
+			'profileSetup.birthday' => 'Date d\'anniversaire',
+			'profileSetup.birthdayHint' => 'Pour que ta famille pense à toi. L\'année est facultative.',
+			'profileSetup.day' => 'Jour',
+			'profileSetup.month' => 'Mois',
+			'profileSetup.year' => 'Année',
+			'profileSetup.submit' => 'C\'est parti',
+			'profileSetup.errors.incompleteBirthday' => 'Indique le jour et le mois de ton anniversaire.',
+			'profileSetup.errors.invalidBirthday' => 'Cette date n\'existe pas.',
+			'profileSetup.errors.invalidYear' => 'Cette année ne semble pas valide.',
+			'profileSetup.errors.nameRequired' => 'Indique ton prénom.',
+			'profileSetup.months.0' => 'Janvier',
+			'profileSetup.months.1' => 'Février',
+			'profileSetup.months.2' => 'Mars',
+			'profileSetup.months.3' => 'Avril',
+			'profileSetup.months.4' => 'Mai',
+			'profileSetup.months.5' => 'Juin',
+			'profileSetup.months.6' => 'Juillet',
+			'profileSetup.months.7' => 'Août',
+			'profileSetup.months.8' => 'Septembre',
+			'profileSetup.months.9' => 'Octobre',
+			'profileSetup.months.10' => 'Novembre',
+			'profileSetup.months.11' => 'Décembre',
+			'session.needsGroupTitle' => ({required Object name}) => 'Bienvenue ${name} !',
+			'session.needsGroupMessage' => 'Prochaine étape : rejoindre ou créer un groupe familial.',
+			'session.readyTitle' => ({required Object name}) => 'Bonjour ${name}',
+			'session.readyMessage' => 'L\'accueil arrive bientôt.',
+			'welcome.hello' => 'HELLO',
+			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',
+			'welcome.signIn' => 'Se connecter',
+			'welcome.register' => 'Créer un compte',
 			_ => null,
 		};
 	}

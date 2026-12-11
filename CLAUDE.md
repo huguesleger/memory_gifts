@@ -10,6 +10,8 @@ Application Flutter (Android uniquement, distribuée en APK). Gestion d'état av
 - Backend : projet Firebase `memory-gifts-fr`, région `europe-west9` (Paris). Cloud Functions TypeScript dans `functions/`.
 - Tests backend : `npm --prefix functions test` (calcul des `readerIds` + règles Firestore/Storage dans l'émulateur). À relancer après toute modification de `firestore.rules`, `storage.rules` ou `functions/src/readers.ts`.
 
+- Lancer l'app sur les émulateurs Firebase locaux : `firebase emulators:start` puis `flutter run --dart-define=USE_EMULATORS=true` (hôte `10.0.2.2` sur émulateur Android, `127.0.0.1` sur simulateur iOS, ou `--dart-define=EMULATOR_HOST=<ip>` pour un vrai téléphone).
+
 ## Architecture
 
 - Chaque fonctionnalité vit dans `lib/features/<feature>/`, découpée en trois couches :

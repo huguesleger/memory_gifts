@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
+import 'package:memory_gifts/features/profile_setup/presentation/profile_setup_page_route.dart';
+import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
+import 'package:memory_gifts/features/session/presentation/cubit/session_state.dart';
+import 'package:memory_gifts/features/session/presentation/widgets/pending_screen.dart';
+import 'package:memory_gifts/features/session/presentation/widgets/session_error_screen.dart';
+import 'package:memory_gifts/features/session/presentation/widgets/splash_screen.dart';
+import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/features/welcome/presentation/welcome_page_route.dart';
+
+class SessionPageRoute extends StatelessWidget {
+  const SessionPageRoute({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocConsumer<SessionCubit, SessionState>(
+        listenWhen: (previous, current) =>
+            previous.runtimeType != current.runtimeType,
+        listener: (_, _) => popToRoot(),
+        builder: (context, state) => switch (state) {
+          SessionLoading() => const SplashScreen(),
+          SessionSignedOut() => const WelcomePageRoute(),
+          SessionNeedsProfile(:final authUser) =>
+            ProfileSetupPageRoute(authUser: authUser),
+          SessionNeedsGroup(:final user) => PendingScreen(
+              title: t.session.needsGroupTitle(name: user.displayName),
+              message: t.session.needsGroupMessage,
+            ),
+          SessionReady(:final user) => PendingScreen(
+              title: t.session.readyTitle(name: user.displayName),
+              message: t.session.readyMessage,
+            ),
+          SessionFailed(:final failure) =>
+            SessionErrorScreen(failure: failure),
+        },
+      );
+}

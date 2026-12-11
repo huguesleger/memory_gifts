@@ -1,0 +1,6 @@
+{
+  "note": "Comptes de test pour les émulateurs Firebase locaux uniquement (USE_EMULATORS=true).",
+  "accounts": [
+    { "email": "ludmila@memorygifts.test", "password": "emulateur-123" }
+  ]
+}

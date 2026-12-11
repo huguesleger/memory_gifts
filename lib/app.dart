@@ -1,26 +1,64 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/services/image/image_picker_service.dart';
 import 'package:memory_gifts/core/theme/app_theme.dart';
-import 'package:memory_gifts/core/theme/app_typo.dart';
+import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/core/util/navigation/app_route_observer.dart';
+import 'package:memory_gifts/features/auth/data/firebase_auth_repository.dart';
+import 'package:memory_gifts/features/auth/domain/repository/auth_repository.dart';
+import 'package:memory_gifts/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:memory_gifts/features/profile/data/firestore_profile_repository.dart';
+import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
+import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
+import 'package:memory_gifts/features/session/presentation/session_page_route.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider<AuthRepository>(
+            create: (_) => FirebaseAuthRepository(),
+          ),
+          RepositoryProvider<ProfileRepository>(
+            create: (_) => FirestoreProfileRepository(),
+          ),
+          RepositoryProvider(create: (_) => ImagePickerService()),
+        ],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) => SessionCubit(
+                authRepository: context.read<AuthRepository>(),
+                profileRepository: context.read<ProfileRepository>(),
+              )..start(),
+            ),
+            BlocProvider(
+              create: (context) =>
+                  AuthCubit(authRepository: context.read<AuthRepository>()),
+            ),
+          ],
+          child: const _AppView(),
+        ),
+      );
+}
+
+class _AppView extends StatelessWidget {
+  const _AppView();
 
   @override
   Widget build(BuildContext context) => MaterialApp(
         title: t.common.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.defaultTheme,
+        navigatorKey: appNavigatorKey,
         locale: TranslationProvider.of(context).flutterLocale,
         supportedLocales: AppLocaleUtils.supportedLocales,
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         navigatorObservers: [appRouteObserver],
-        home: Scaffold(
-          body: Center(
-            child: Text(t.common.appName, style: AppTypo.displayTitle),
-          ),
-        ),
+        home: const SessionPageRoute(),
       );
 }
