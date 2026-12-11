@@ -1,0 +1,37 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isImage() {
+      return request.resource.contentType.matches('image/.*')
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+    function giftData(giftId) {
+      return firestore.get(/databases/(default)/documents/gifts/$(giftId)).data;
+    }
+    function childData(childId) {
+      return firestore.get(/databases/(default)/documents/children/$(childId)).data;
+    }
+
+    match /gifts/{giftId}/{fileName} {
+      allow read: if signedIn() && request.auth.uid in giftData(giftId).readerIds;
+      allow write: if signedIn()
+        && giftData(giftId).authorId == request.auth.uid
+        && (request.resource == null || isImage());
+    }
+
+    match /users/{userId}/{fileName} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && request.auth.uid == userId
+        && (request.resource == null || isImage());
+    }
+
+    match /children/{childId}/{fileName} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && request.auth.uid in childData(childId).parentIds
+        && (request.resource == null || isImage());
+    }
+  }
+}

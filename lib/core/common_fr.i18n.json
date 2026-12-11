@@ -1,0 +1,14 @@
+{
+  "appName": "MemoryGifts",
+  "status": {
+    "available": "Disponible",
+    "reserved": "Réservé",
+    "bought": "Acheté",
+    "given": "Offert"
+  },
+  "error": {
+    "generic": "Une erreur est survenue, réessaie.",
+    "network": "Pas de connexion internet.",
+    "alreadyReserved": "Ce cadeau vient d'être réservé par quelqu'un d'autre."
+  }
+}

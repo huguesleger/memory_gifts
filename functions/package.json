@@ -1,0 +1,28 @@
+{
+  "name": "functions",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test:unit": "vitest run test/readers.test.ts",
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-memory-gifts \"vitest run test/rules\"",
+    "test": "npm run test:unit && npm run test:rules",
+    "serve": "npm run build && firebase emulators:start",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.10.0",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

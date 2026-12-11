@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function me() { return get(/databases/$(db)/documents/users/$(uid())).data; }
+    function myGroupIds() {
+      return exists(/databases/$(db)/documents/users/$(uid())) ? me().groupIds : [];
+    }
+    function changes() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /users/{userId} {
+      allow read: if signedIn()
+        && (userId == uid() || resource.data.groupIds.hasAny(myGroupIds()));
+      allow create: if signedIn()
+        && userId == uid()
+        && request.resource.data.groupIds == [];
+      allow update: if signedIn()
+        && userId == uid()
+        && !changes().hasAny(['groupIds', 'createdAt']);
+      allow delete: if false;
+    }
+
+    match /groups/{groupId} {
+      allow read: if signedIn() && uid() in resource.data.memberIds;
+      allow update: if signedIn()
+        && uid() in resource.data.adminIds
+        && changes().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0;
+      allow create, delete: if false;
+    }
+
+    match /children/{childId} {
+      allow read: if signedIn()
+        && (uid() in resource.data.parentIds
+          || resource.data.groupIds.hasAny(myGroupIds()));
+      allow create: if signedIn()
+        && uid() in request.resource.data.parentIds
+        && request.resource.data.groupIds.hasOnly(myGroupIds());
+      allow update: if signedIn()
+        && uid() in resource.data.parentIds
+        && uid() in request.resource.data.parentIds
+        && request.resource.data.groupIds.hasOnly(myGroupIds());
+      allow delete: if signedIn() && uid() in resource.data.parentIds;
+    }
+
+    match /gifts/{giftId} {
+      allow read: if signedIn() && uid() in resource.data.readerIds;
+      allow write: if false;
+    }
+
+    match /reservations/{giftId} {
+      function gift() { return get(/databases/$(db)/documents/gifts/$(giftId)).data; }
+
+      allow read: if signedIn() && uid() in resource.data.readerIds;
+      allow create: if signedIn()
+        && uid() in gift().readerIds
+        && gift().recipient.id != uid()
+        && gift().archived == false
+        && request.resource.data.keys().hasOnly(['status', 'reservedBy', 'reservedAt', 'readerIds'])
+        && request.resource.data.status == 'reserved'
+        && request.resource.data.reservedBy == uid()
+        && request.resource.data.reservedAt == request.time
+        && request.resource.data.readerIds == gift().readerIds.removeAll([gift().recipient.id]);
+      allow update: if signedIn()
+        && resource.data.reservedBy == uid()
+        && (
+          (resource.data.status == 'reserved'
+            && request.resource.data.status == 'bought'
+            && changes().hasOnly(['status', 'boughtAt'])
+            && request.resource.data.boughtAt == request.time)
+          || (resource.data.status == 'bought'
+            && request.resource.data.status == 'given'
+            && changes().hasOnly(['status']))
+        );
+      allow delete: if signedIn()
+        && resource.data.reservedBy == uid()
+        && resource.data.status == 'reserved';
+    }
+  }
+}
