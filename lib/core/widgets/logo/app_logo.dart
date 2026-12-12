@@ -1,27 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:memory_gifts/core/theme/app_colors.dart';
+
+sealed class LogoTone {
+  const LogoTone();
+
+  String get asset => switch (this) {
+        LogoPrimary() => 'assets/logo/logo_primary.png',
+        LogoWhite() => 'assets/logo/logo_white.png',
+      };
+}
+
+final class LogoPrimary extends LogoTone {
+  const LogoPrimary();
+}
+
+final class LogoWhite extends LogoTone {
+  const LogoWhite();
+}
 
 class AppLogo extends StatelessWidget {
-  const AppLogo({super.key, this.color = AppColors.violet600, this.size = 22});
+  const AppLogo({super.key, this.tone = const LogoPrimary(), this.height = 64});
 
-  final Color color;
-  final double size;
-
-  TextStyle _style(FontWeight weight) => GoogleFonts.outfit(
-        fontSize: size,
-        fontWeight: weight,
-        color: color,
-        letterSpacing: size * 0.08,
-      );
+  final LogoTone tone;
+  final double height;
 
   @override
-  Widget build(BuildContext context) => Text.rich(
-        TextSpan(
-          children: [
-            TextSpan(text: 'MEMORY', style: _style(FontWeight.w700)),
-            TextSpan(text: 'GIFTS', style: _style(FontWeight.w300)),
-          ],
-        ),
+  Widget build(BuildContext context) => Image.asset(
+        tone.asset,
+        height: height,
+        fit: BoxFit.contain,
+        semanticLabel: 'MemoryGifts',
       );
 }

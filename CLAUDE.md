@@ -4,8 +4,10 @@ Application Flutter (Android uniquement, distribuée en APK). Gestion d'état av
 
 ## Commandes
 
-- Analyse : `flutter analyze --no-pub <chemins>` (`--no-pub` évite de modifier `pubspec.lock`).
-- i18n : les textes sont dans `lib/features/<feature>/<feature>_fr.i18n.json`. Après modification, lancer `dart run slang` pour régénérer `lib/core/i18n/translations*.g.dart`. Ne jamais éditer les fichiers `.g.dart` à la main.
+- Flutter est épinglé avec FVM (`.fvmrc`, Flutter 3.41.4) : toujours passer par `fvm flutter` / `fvm dart`.
+
+- Analyse : `fvm flutter analyze --no-pub <chemins>` (`--no-pub` évite de modifier `pubspec.lock`).
+- i18n : les textes sont dans `lib/features/<feature>/<feature>_fr.i18n.json`. Après modification, lancer `fvm dart run slang` pour régénérer `lib/core/i18n/translations*.g.dart`. Ne jamais éditer les fichiers `.g.dart` à la main.
 
 - Backend : projet Firebase `memory-gifts-fr`, région `europe-west9` (Paris). Cloud Functions TypeScript dans `functions/`.
 - Tests backend : `npm --prefix functions test` (calcul des `readerIds` + règles Firestore/Storage dans l'émulateur). À relancer après toute modification de `firestore.rules`, `storage.rules` ou `functions/src/readers.ts`.

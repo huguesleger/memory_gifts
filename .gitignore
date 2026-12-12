@@ -71,3 +71,6 @@ emulator-data/
 
 # Build Android généré
 /android/build/
+
+# FVM Version Cache
+.fvm/

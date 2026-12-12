@@ -185,9 +185,6 @@ class Translations$welcome$fr {
 
 	// Translations
 
-	/// fr: 'HELLO'
-	String get hello => 'HELLO';
-
 	/// fr: 'N'oublie plus jamais une idée de cadeau'
 	String get tagline => 'N\'oublie plus jamais une idée de cadeau';
 
@@ -416,7 +413,6 @@ extension on Translations {
 			'session.needsGroupMessage' => 'Prochaine étape : rejoindre ou créer un groupe familial.',
 			'session.readyTitle' => ({required Object name}) => 'Bonjour ${name}',
 			'session.readyMessage' => 'L\'accueil arrive bientôt.',
-			'welcome.hello' => 'HELLO',
 			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',
 			'welcome.signIn' => 'Se connecter',
 			'welcome.register' => 'Créer un compte',
