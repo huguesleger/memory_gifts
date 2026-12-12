@@ -11,11 +11,11 @@ class AuthFailureListener extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocListener<AuthCubit, AuthState>(
-        listenWhen: (_, current) => current is AuthFailed,
-        listener: (context, state) => switch (state) {
-          AuthFailed(:final failure) => showFailure(context, failure),
-          AuthIdle() || AuthSubmitting() || AuthResetEmailSent() => null,
-        },
-        child: child,
-      );
+    listenWhen: (_, current) => current is AuthFailed,
+    listener: (context, state) => switch (state) {
+      AuthFailed(:final failure) => showFailure(context, failure),
+      AuthIdle() || AuthSubmitting() || AuthResetEmailSent() => null,
+    },
+    child: child,
+  );
 }

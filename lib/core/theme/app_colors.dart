@@ -14,5 +14,6 @@ class AppColors {
   static const Color pink = Color(0xFFFF8FC7);
   static const Color mint = Color(0xFFD7F5E6);
   static const Color mintDark = Color(0xFF13734A);
+  static const Color error = Color(0xFFD93A5B);
   static const Color white = Color(0xFFFFFFFF);
 }

@@ -4,9 +4,9 @@ sealed class LogoTone {
   const LogoTone();
 
   String get asset => switch (this) {
-        LogoPrimary() => 'assets/logo/logo_primary.png',
-        LogoWhite() => 'assets/logo/logo_white.png',
-      };
+    LogoPrimary() => 'assets/logo/logo_primary.png',
+    LogoWhite() => 'assets/logo/logo_white.png',
+  };
 }
 
 final class LogoPrimary extends LogoTone {
@@ -25,9 +25,9 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-        tone.asset,
-        height: height,
-        fit: BoxFit.contain,
-        semanticLabel: 'MemoryGifts',
-      );
+    tone.asset,
+    height: height,
+    fit: BoxFit.contain,
+    semanticLabel: 'MemoryGifts',
+  );
 }

@@ -28,6 +28,12 @@ class AppTypo {
         color: AppColors.ink2,
       );
 
+  static TextStyle get fieldLabel => GoogleFonts.inter(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: AppColors.ink,
+      );
+
   static TextStyle get button => GoogleFonts.inter(
         fontSize: 15,
         fontWeight: FontWeight.w600,

@@ -15,7 +15,7 @@
     "invalidCredentials": "Email ou mot de passe incorrect.",
     "invalidEmail": "Cette adresse email n'est pas valide.",
     "emailAlreadyInUse": "Un compte existe déjà avec cet email.",
-    "weakPassword": "Le mot de passe doit contenir au moins 6 caractères.",
+    "weakPassword": "Choisis un mot de passe plus robuste.",
     "tooManyRequests": "Trop de tentatives, réessaie dans quelques minutes.",
     "userDisabled": "Ce compte a été désactivé.",
     "otherProvider": "Ce compte utilise une autre méthode de connexion."

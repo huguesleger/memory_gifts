@@ -12,15 +12,15 @@ class ForgotPasswordPageRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AuthFailureListener(
-        child: BlocConsumer<AuthCubit, AuthState>(
-          listenWhen: (_, current) => current is AuthResetEmailSent,
-          listener: (context, _) {
-            showMessage(context, t.auth.forgotPassword.sent);
-            context.read<AuthCubit>().reset();
-            Navigator.of(context).pop();
-          },
-          builder: (context, state) =>
-              ForgotPasswordScreen(isLoading: state is AuthSubmitting),
-        ),
-      );
+    child: BlocConsumer<AuthCubit, AuthState>(
+      listenWhen: (_, current) => current is AuthResetEmailSent,
+      listener: (context, _) {
+        showMessage(context, t.auth.forgotPassword.sent);
+        context.read<AuthCubit>().reset();
+        Navigator.of(context).pop();
+      },
+      builder: (context, state) =>
+          ForgotPasswordScreen(isLoading: state is AuthSubmitting),
+    ),
+  );
 }

@@ -13,6 +13,11 @@ class BirthdayFields extends StatelessWidget {
 
   final ProfileSetupState state;
 
+  static const EdgeInsets _padding = EdgeInsets.symmetric(
+    horizontal: 14,
+    vertical: 18,
+  );
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ProfileSetupCubit>();
@@ -28,11 +33,17 @@ class BirthdayFields extends StatelessWidget {
             Expanded(
               flex: 3,
               child: DropdownButtonFormField<int>(
+                isExpanded: true,
                 initialValue: state.day.toNullable(),
-                decoration: InputDecoration(labelText: t.profileSetup.day),
+                decoration: InputDecoration(
+                  labelText: t.profileSetup.day,
+                  contentPadding: _padding,
+                ),
                 items: List.generate(31, (index) => index + 1)
-                    .map((day) =>
-                        DropdownMenuItem(value: day, child: Text('$day')))
+                    .map(
+                      (day) =>
+                          DropdownMenuItem(value: day, child: Text('$day')),
+                    )
                     .toList(),
                 onChanged: (day) => cubit.updateDay(Option.fromNullable(day)),
               ),
@@ -41,11 +52,17 @@ class BirthdayFields extends StatelessWidget {
             Expanded(
               flex: 4,
               child: DropdownButtonFormField<int>(
+                isExpanded: true,
                 initialValue: state.month.toNullable(),
-                decoration: InputDecoration(labelText: t.profileSetup.month),
+                decoration: InputDecoration(
+                  labelText: t.profileSetup.month,
+                  contentPadding: _padding,
+                ),
                 items: t.profileSetup.months
-                    .mapWithIndex((name, index) =>
-                        DropdownMenuItem(value: index + 1, child: Text(name)))
+                    .mapWithIndex(
+                      (name, index) =>
+                          DropdownMenuItem(value: index + 1, child: Text(name)),
+                    )
                     .toList(),
                 onChanged: (month) =>
                     cubit.updateMonth(Option.fromNullable(month)),
@@ -60,7 +77,10 @@ class BirthdayFields extends StatelessWidget {
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(4),
                 ],
-                decoration: InputDecoration(labelText: t.profileSetup.year),
+                decoration: InputDecoration(
+                  labelText: t.profileSetup.year,
+                  contentPadding: _padding,
+                ),
                 onChanged: cubit.updateYear,
               ),
             ),

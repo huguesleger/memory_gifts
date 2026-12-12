@@ -10,9 +10,9 @@ class RegisterPageRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AuthFailureListener(
-        child: BlocBuilder<AuthCubit, AuthState>(
-          builder: (context, state) =>
-              RegisterScreen(isLoading: state is AuthSubmitting),
-        ),
-      );
+    child: BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, state) =>
+          RegisterScreen(isLoading: state is AuthSubmitting),
+    ),
+  );
 }

@@ -15,18 +15,18 @@ class AppPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: double.infinity,
-        child: FilledButton(
-          onPressed: isLoading ? () {} : onPressed,
-          child: isLoading
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: AppColors.white,
-                  ),
-                )
-              : Text(label),
-        ),
-      );
+    width: double.infinity,
+    child: FilledButton(
+      onPressed: isLoading ? () {} : onPressed,
+      child: isLoading
+          ? const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: AppColors.white,
+              ),
+            )
+          : Text(label),
+    ),
+  );
 }

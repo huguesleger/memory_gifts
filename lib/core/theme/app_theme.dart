@@ -7,6 +7,11 @@ import 'package:memory_gifts/core/theme/app_typo.dart';
 class AppTheme {
   static final ThemeData defaultTheme = _build();
 
+  static OutlineInputBorder _fieldBorder(Color color) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: BorderSide(color: color, width: 1.5),
+      );
+
   static ThemeData _build() {
     final ThemeData base = ThemeData.light();
     final RoundedRectangleBorder pillShape =
@@ -54,10 +59,18 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.white,
-        border: OutlineInputBorder(
-          borderRadius: AppRadius.cardBorder,
-          borderSide: BorderSide.none,
-        ),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        hintStyle: GoogleFonts.inter(fontSize: 15, color: AppColors.ink2),
+        errorStyle: GoogleFonts.inter(fontSize: 13, color: AppColors.error),
+        errorMaxLines: 2,
+        prefixIconColor: AppColors.violet600,
+        suffixIconColor: AppColors.ink2,
+        border: _fieldBorder(AppColors.violet100),
+        enabledBorder: _fieldBorder(AppColors.violet100),
+        focusedBorder: _fieldBorder(AppColors.violet600),
+        errorBorder: _fieldBorder(AppColors.error),
+        focusedErrorBorder: _fieldBorder(AppColors.error),
       ),
     );
   }

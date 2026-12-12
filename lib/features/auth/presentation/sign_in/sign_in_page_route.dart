@@ -10,9 +10,9 @@ class SignInPageRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AuthFailureListener(
-        child: BlocBuilder<AuthCubit, AuthState>(
-          builder: (context, state) =>
-              SignInScreen(isLoading: state is AuthSubmitting),
-        ),
-      );
+    child: BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, state) =>
+          SignInScreen(isLoading: state is AuthSubmitting),
+    ),
+  );
 }

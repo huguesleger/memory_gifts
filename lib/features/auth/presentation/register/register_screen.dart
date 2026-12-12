@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
-import 'package:memory_gifts/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
+import 'package:memory_gifts/features/auth/presentation/sign_in/sign_in_page_route.dart';
 import 'package:memory_gifts/features/auth/presentation/widgets/auth_scaffold.dart';
-import 'package:memory_gifts/features/auth/presentation/widgets/email_password_form.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/auth_switch_link.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/register_form.dart';
 import 'package:memory_gifts/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/or_divider.dart';
 
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key, required this.isLoading});
@@ -13,19 +15,19 @@ class RegisterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AuthScaffold(
-        title: t.auth.register.title,
-        child: Column(
-          children: [
-            EmailPasswordForm(
-              submitLabel: t.auth.register.submit,
-              isLoading: isLoading,
-              passwordHints: const [AutofillHints.newPassword],
-              onSubmit: (email, password) => context
-                  .read<AuthCubit>()
-                  .register(email: email, password: password),
-            ),
-            GoogleSignInButton(enabled: !isLoading),
-          ],
+    title: t.auth.register.title,
+    subtitle: t.auth.register.subtitle,
+    child: Column(
+      children: [
+        RegisterForm(isLoading: isLoading),
+        const OrDivider(),
+        GoogleSignInButton(enabled: !isLoading),
+        AuthSwitchLink(
+          question: t.auth.register.hasAccount,
+          action: t.auth.register.toSignIn,
+          onPressed: () => replacePage(context, const SignInPageRoute()),
         ),
-      );
+      ],
+    ),
+  );
 }

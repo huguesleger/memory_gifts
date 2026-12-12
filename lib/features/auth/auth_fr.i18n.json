@@ -1,16 +1,32 @@
 {
   "email": "Email",
+  "emailHint": "prenom@exemple.fr",
   "password": "Mot de passe",
+  "confirmPassword": "Confirmer le mot de passe",
+  "passwordMismatch": "Les mots de passe ne correspondent pas.",
+  "rules": {
+    "minLength": "Au moins 8 caractères",
+    "digit": "Un chiffre",
+    "uppercase": "Une majuscule",
+    "special": "Un caractère spécial",
+    "notMet": "Le mot de passe ne respecte pas toutes les règles."
+  },
   "or": "ou",
   "google": "Continuer avec Google",
   "signIn": {
     "title": "Content de te revoir",
+    "subtitle": "Connecte-toi pour retrouver tes idées cadeaux.",
     "submit": "Se connecter",
-    "forgotPassword": "Mot de passe oublié ?"
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Pas encore de compte ?",
+    "toRegister": "Créer un compte"
   },
   "register": {
     "title": "Créer ton compte",
-    "submit": "Créer mon compte"
+    "subtitle": "Quelques secondes et tu pourras noter tes premières idées.",
+    "submit": "Créer mon compte",
+    "hasAccount": "Déjà un compte ?",
+    "toSignIn": "Se connecter"
   },
   "forgotPassword": {
     "title": "Mot de passe oublié",

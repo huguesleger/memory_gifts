@@ -59,8 +59,19 @@ class Translations$auth$fr {
 	/// fr: 'Email'
 	String get email => 'Email';
 
+	/// fr: 'prenom@exemple.fr'
+	String get emailHint => 'prenom@exemple.fr';
+
 	/// fr: 'Mot de passe'
 	String get password => 'Mot de passe';
+
+	/// fr: 'Confirmer le mot de passe'
+	String get confirmPassword => 'Confirmer le mot de passe';
+
+	/// fr: 'Les mots de passe ne correspondent pas.'
+	String get passwordMismatch => 'Les mots de passe ne correspondent pas.';
+
+	late final Translations$auth$rules$fr rules = Translations$auth$rules$fr.internal(_root);
 
 	/// fr: 'ou'
 	String get or => 'ou';
@@ -195,6 +206,30 @@ class Translations$welcome$fr {
 	String get register => 'Créer un compte';
 }
 
+// Path: auth.rules
+class Translations$auth$rules$fr {
+	Translations$auth$rules$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Au moins 8 caractères'
+	String get minLength => 'Au moins 8 caractères';
+
+	/// fr: 'Un chiffre'
+	String get digit => 'Un chiffre';
+
+	/// fr: 'Une majuscule'
+	String get uppercase => 'Une majuscule';
+
+	/// fr: 'Un caractère spécial'
+	String get special => 'Un caractère spécial';
+
+	/// fr: 'Le mot de passe ne respecte pas toutes les règles.'
+	String get notMet => 'Le mot de passe ne respecte pas toutes les règles.';
+}
+
 // Path: auth.signIn
 class Translations$auth$signIn$fr {
 	Translations$auth$signIn$fr.internal(this._root);
@@ -206,11 +241,20 @@ class Translations$auth$signIn$fr {
 	/// fr: 'Content de te revoir'
 	String get title => 'Content de te revoir';
 
+	/// fr: 'Connecte-toi pour retrouver tes idées cadeaux.'
+	String get subtitle => 'Connecte-toi pour retrouver tes idées cadeaux.';
+
 	/// fr: 'Se connecter'
 	String get submit => 'Se connecter';
 
 	/// fr: 'Mot de passe oublié ?'
 	String get forgotPassword => 'Mot de passe oublié ?';
+
+	/// fr: 'Pas encore de compte ?'
+	String get noAccount => 'Pas encore de compte ?';
+
+	/// fr: 'Créer un compte'
+	String get toRegister => 'Créer un compte';
 }
 
 // Path: auth.register
@@ -224,8 +268,17 @@ class Translations$auth$register$fr {
 	/// fr: 'Créer ton compte'
 	String get title => 'Créer ton compte';
 
+	/// fr: 'Quelques secondes et tu pourras noter tes premières idées.'
+	String get subtitle => 'Quelques secondes et tu pourras noter tes premières idées.';
+
 	/// fr: 'Créer mon compte'
 	String get submit => 'Créer mon compte';
+
+	/// fr: 'Déjà un compte ?'
+	String get hasAccount => 'Déjà un compte ?';
+
+	/// fr: 'Se connecter'
+	String get toSignIn => 'Se connecter';
 }
 
 // Path: auth.forgotPassword
@@ -296,8 +349,8 @@ class Translations$common$error$fr {
 	/// fr: 'Un compte existe déjà avec cet email.'
 	String get emailAlreadyInUse => 'Un compte existe déjà avec cet email.';
 
-	/// fr: 'Le mot de passe doit contenir au moins 6 caractères.'
-	String get weakPassword => 'Le mot de passe doit contenir au moins 6 caractères.';
+	/// fr: 'Choisis un mot de passe plus robuste.'
+	String get weakPassword => 'Choisis un mot de passe plus robuste.';
 
 	/// fr: 'Trop de tentatives, réessaie dans quelques minutes.'
 	String get tooManyRequests => 'Trop de tentatives, réessaie dans quelques minutes.';
@@ -351,14 +404,28 @@ extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'auth.email' => 'Email',
+			'auth.emailHint' => 'prenom@exemple.fr',
 			'auth.password' => 'Mot de passe',
+			'auth.confirmPassword' => 'Confirmer le mot de passe',
+			'auth.passwordMismatch' => 'Les mots de passe ne correspondent pas.',
+			'auth.rules.minLength' => 'Au moins 8 caractères',
+			'auth.rules.digit' => 'Un chiffre',
+			'auth.rules.uppercase' => 'Une majuscule',
+			'auth.rules.special' => 'Un caractère spécial',
+			'auth.rules.notMet' => 'Le mot de passe ne respecte pas toutes les règles.',
 			'auth.or' => 'ou',
 			'auth.google' => 'Continuer avec Google',
 			'auth.signIn.title' => 'Content de te revoir',
+			'auth.signIn.subtitle' => 'Connecte-toi pour retrouver tes idées cadeaux.',
 			'auth.signIn.submit' => 'Se connecter',
 			'auth.signIn.forgotPassword' => 'Mot de passe oublié ?',
+			'auth.signIn.noAccount' => 'Pas encore de compte ?',
+			'auth.signIn.toRegister' => 'Créer un compte',
 			'auth.register.title' => 'Créer ton compte',
+			'auth.register.subtitle' => 'Quelques secondes et tu pourras noter tes premières idées.',
 			'auth.register.submit' => 'Créer mon compte',
+			'auth.register.hasAccount' => 'Déjà un compte ?',
+			'auth.register.toSignIn' => 'Se connecter',
 			'auth.forgotPassword.title' => 'Mot de passe oublié',
 			'auth.forgotPassword.message' => 'Saisis ton email, on t\'envoie un lien pour choisir un nouveau mot de passe.',
 			'auth.forgotPassword.submit' => 'Envoyer le lien',
@@ -376,7 +443,7 @@ extension on Translations {
 			'common.error.invalidCredentials' => 'Email ou mot de passe incorrect.',
 			'common.error.invalidEmail' => 'Cette adresse email n\'est pas valide.',
 			'common.error.emailAlreadyInUse' => 'Un compte existe déjà avec cet email.',
-			'common.error.weakPassword' => 'Le mot de passe doit contenir au moins 6 caractères.',
+			'common.error.weakPassword' => 'Choisis un mot de passe plus robuste.',
 			'common.error.tooManyRequests' => 'Trop de tentatives, réessaie dans quelques minutes.',
 			'common.error.userDisabled' => 'Ce compte a été désactivé.',
 			'common.error.otherProvider' => 'Ce compte utilise une autre méthode de connexion.',

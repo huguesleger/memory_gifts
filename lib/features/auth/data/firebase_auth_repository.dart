@@ -8,16 +8,16 @@ import 'package:memory_gifts/features/auth/domain/repository/auth_repository.dar
 
 class FirebaseAuthRepository implements AuthRepository {
   FirebaseAuthRepository()
-      : this.using(
-          firebaseAuth: FirebaseAuth.instance,
-          googleSignIn: GoogleSignIn.instance,
-        );
+    : this.using(
+        firebaseAuth: FirebaseAuth.instance,
+        googleSignIn: GoogleSignIn.instance,
+      );
 
   FirebaseAuthRepository.using({
     required FirebaseAuth firebaseAuth,
     required GoogleSignIn googleSignIn,
-  })  : _firebaseAuth = firebaseAuth,
-        _googleSignIn = googleSignIn;
+  }) : _firebaseAuth = firebaseAuth,
+       _googleSignIn = googleSignIn;
 
   final FirebaseAuth _firebaseAuth;
   final GoogleSignIn _googleSignIn;
@@ -30,51 +30,48 @@ class FirebaseAuthRepository implements AuthRepository {
       );
 
   @override
-  Stream<Option<AuthUser>> watchAuthUser() =>
-      _firebaseAuth.userChanges().map(
-            (user) => Option.fromNullable(user).map(
-              (user) => AuthUser(
-                uid: user.uid,
-                email: Option.fromNullable(user.email),
-                displayName: Option.fromNullable(user.displayName),
-                photoUrl: Option.fromNullable(user.photoURL),
-              ),
-            ),
-          );
+  Stream<Option<AuthUser>> watchAuthUser() => _firebaseAuth.userChanges().map(
+    (user) => Option.fromNullable(user).map(
+      (user) => AuthUser(
+        uid: user.uid,
+        email: Option.fromNullable(user.email),
+        displayName: Option.fromNullable(user.displayName),
+        photoUrl: Option.fromNullable(user.photoURL),
+      ),
+    ),
+  );
 
   @override
   TaskEither<Failure, Unit> signInWithEmailAndPassword({
     required String email,
     required String password,
-  }) =>
-      _run(
-        () => _firebaseAuth.signInWithEmailAndPassword(
-          email: email,
-          password: password,
-        ),
-      );
+  }) => _run(
+    () => _firebaseAuth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    ),
+  );
 
   @override
   TaskEither<Failure, Unit> registerWithEmailAndPassword({
     required String email,
     required String password,
-  }) =>
-      _run(
-        () => _firebaseAuth.createUserWithEmailAndPassword(
-          email: email,
-          password: password,
-        ),
-      );
+  }) => _run(
+    () => _firebaseAuth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    ),
+  );
 
   @override
   TaskEither<Failure, Unit> signInWithGoogle() => _run(() async {
-        await _googleReady;
-        final account = await _googleSignIn.authenticate();
-        final credential = GoogleAuthProvider.credential(
-          idToken: account.authentication.idToken,
-        );
-        return _firebaseAuth.signInWithCredential(credential);
-      });
+    await _googleReady;
+    final account = await _googleSignIn.authenticate();
+    final credential = GoogleAuthProvider.credential(
+      idToken: account.authentication.idToken,
+    );
+    return _firebaseAuth.signInWithCredential(credential);
+  });
 
   @override
   TaskEither<Failure, Unit> sendPasswordResetEmail({required String email}) =>
@@ -82,8 +79,8 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   TaskEither<Failure, Unit> signOut() => _run(() async {
-        await _googleReady;
-        await _googleSignIn.signOut();
-        return _firebaseAuth.signOut();
-      });
+    await _googleReady;
+    await _googleSignIn.signOut();
+    return _firebaseAuth.signOut();
+  });
 }

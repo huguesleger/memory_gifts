@@ -8,3 +8,7 @@ void popToRoot() => Option.fromNullable(appNavigatorKey.currentState)
 
 Future<void> pushPage(BuildContext context, Widget page) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+Future<void> replacePage(BuildContext context, Widget page) =>
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute<void>(builder: (_) => page));
