@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/theme/halo_input_border.dart';
 
 class AppTheme {
   static final ThemeData defaultTheme = _build();
@@ -49,11 +48,7 @@ class AppTheme {
         suffixIconColor: AppColors.ink2,
         border: _fieldBorder(AppColors.violet100),
         enabledBorder: _fieldBorder(AppColors.violet100),
-        focusedBorder: HaloInputBorder(
-          borderRadius: AppRadius.fieldBorder,
-          borderSide: const BorderSide(color: AppColors.violet600, width: 1.5),
-          haloColor: AppColors.violet100,
-        ),
+        focusedBorder: _fieldBorder(AppColors.violet600),
         errorBorder: _fieldBorder(AppColors.error),
         focusedErrorBorder: _fieldBorder(AppColors.error),
       ),
