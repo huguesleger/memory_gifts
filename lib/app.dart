@@ -13,6 +13,7 @@ import 'package:memory_gifts/features/profile/data/firestore_profile_repository.
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
 import 'package:memory_gifts/features/session/presentation/session_page_route.dart';
+import 'package:toastification/toastification.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -50,15 +51,17 @@ class _AppView extends StatelessWidget {
   const _AppView();
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: t.common.appName,
-    debugShowCheckedModeBanner: false,
-    theme: AppTheme.defaultTheme,
-    navigatorKey: appNavigatorKey,
-    locale: TranslationProvider.of(context).flutterLocale,
-    supportedLocales: AppLocaleUtils.supportedLocales,
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    navigatorObservers: [appRouteObserver],
-    home: const SessionPageRoute(),
+  Widget build(BuildContext context) => ToastificationWrapper(
+    child: MaterialApp(
+      title: t.common.appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.defaultTheme,
+      navigatorKey: appNavigatorKey,
+      locale: TranslationProvider.of(context).flutterLocale,
+      supportedLocales: AppLocaleUtils.supportedLocales,
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      navigatorObservers: [appRouteObserver],
+      home: const SessionPageRoute(),
+    ),
   );
 }

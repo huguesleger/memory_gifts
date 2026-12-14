@@ -57,6 +57,7 @@ dependencies:
   flutter_svg: ^2.3.0
   flutter_localizations:
     sdk: flutter
+  toastification: ^3.2.2
 
 dev_dependencies:
   flutter_test:
