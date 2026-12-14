@@ -18,7 +18,7 @@ final class LogoWhite extends LogoTone {
 }
 
 class AppLogo extends StatelessWidget {
-  const AppLogo({super.key, this.tone = const LogoPrimary(), this.height = 64});
+  const AppLogo({super.key, this.tone = const LogoPrimary(), this.height = 26});
 
   final LogoTone tone;
   final double height;

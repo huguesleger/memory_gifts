@@ -15,18 +15,19 @@ class ProfileSetupPageRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (context) => ProfileSetupCubit(
-          authUser: authUser,
-          profileRepository: context.read<ProfileRepository>(),
-          imagePicker: context.read<ImagePickerService>(),
-        ),
-        child: BlocConsumer<ProfileSetupCubit, ProfileSetupState>(
-          listenWhen: (_, current) => current.status is ProfileSetupFailed,
-          listener: (context, state) => switch (state.status) {
-            ProfileSetupFailed(:final failure) => showFailure(context, failure),
-            ProfileSetupEditing() || ProfileSetupSubmitting() => null,
-          },
-          builder: (context, state) => ProfileSetupScreen(state: state),
-        ),
-      );
+    key: ValueKey(authUser),
+    create: (context) => ProfileSetupCubit(
+      authUser: authUser,
+      profileRepository: context.read<ProfileRepository>(),
+      imagePicker: context.read<ImagePickerService>(),
+    ),
+    child: BlocConsumer<ProfileSetupCubit, ProfileSetupState>(
+      listenWhen: (_, current) => current.status is ProfileSetupFailed,
+      listener: (context, state) => switch (state.status) {
+        ProfileSetupFailed(:final failure) => showFailure(context, failure),
+        ProfileSetupEditing() || ProfileSetupSubmitting() => null,
+      },
+      builder: (context, state) => ProfileSetupScreen(state: state),
+    ),
+  );
 }

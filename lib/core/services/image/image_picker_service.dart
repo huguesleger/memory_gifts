@@ -31,29 +31,25 @@ class ImagePickerService {
   TaskEither<Failure, Option<Uint8List>> pick(
     PhotoSource source, {
     required int maxWidth,
-  }) =>
-      TaskEither.tryCatch(
-        () async {
-          final file = Option.fromNullable(
-            await _picker.pickImage(
-              source: switch (source) {
-                CameraSource() => ImageSource.camera,
-                GallerySource() => ImageSource.gallery,
-              },
-            ),
-          );
-          return file.match(
-            () async => const None(),
-            (file) async => Option.fromNullable(
-              await FlutterImageCompress.compressWithFile(
-                file.path,
-                minWidth: maxWidth,
-                minHeight: maxWidth,
-                quality: 82,
-              ),
-            ),
-          );
+  }) => TaskEither.tryCatch(() async {
+    final file = Option.fromNullable(
+      await _picker.pickImage(
+        source: switch (source) {
+          CameraSource() => ImageSource.camera,
+          GallerySource() => ImageSource.gallery,
         },
-        (error, _) => mapError(error),
-      );
+      ),
+    );
+    return file.match(
+      () async => const None(),
+      (file) async => Option.fromNullable(
+        await FlutterImageCompress.compressWithFile(
+          file.path,
+          minWidth: maxWidth,
+          minHeight: maxWidth,
+          quality: 82,
+        ),
+      ),
+    );
+  }, (error, _) => mapError(error));
 }

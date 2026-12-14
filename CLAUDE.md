@@ -78,4 +78,4 @@ someRepo
 ## Spécification
 
 - La spec fonctionnelle V1 est la référence : visibilité et secret des cadeaux garantis par les règles Firestore/Storage et les Cloud Functions, jamais seulement par l'interface.
-- Charte : violet profond et abricot, Outfit pour les titres, Inter pour le texte, rayons 28 (cartes héros) / 24 (cartes), boutons pilule.
+- Charte : violet profond et abricot, Outfit pour les titres, Inter pour le texte, rayons 28 (cartes héros) / 24 (cartes) / 14 (champs et boutons). Boutons à coins arrondis (14), sans ombre, jamais en pilule : toujours passer par `AppButton` (`lib/core/theme/app_button.dart`) et ses factories (`primary`, `tonal`, `outline`, `light`, `outlineLight`).

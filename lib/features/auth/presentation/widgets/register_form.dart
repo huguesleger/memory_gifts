@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/widgets/buttons/app_primary_button.dart';
+import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/widgets/form/app_password_field.dart';
-import 'package:memory_gifts/core/widgets/form/app_text_field.dart';
-import 'package:memory_gifts/core/widgets/form/validators.dart';
 import 'package:memory_gifts/features/auth/domain/rules/password_rule.dart';
 import 'package:memory_gifts/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/email_field.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/first_name_field.dart';
 import 'package:memory_gifts/features/auth/presentation/widgets/password_rules.dart';
 
 class RegisterForm extends StatefulWidget {
@@ -22,12 +22,14 @@ class RegisterForm extends StatefulWidget {
 
 class _RegisterFormState extends State<RegisterForm> {
   final _formKey = GlobalKey<FormState>();
+  final _firstName = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirmation = TextEditingController();
 
   @override
   void dispose() {
+    _firstName.dispose();
     _email.dispose();
     _password.dispose();
     _confirmation.dispose();
@@ -48,6 +50,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
   void _submit() => _isValid() && !widget.isLoading
       ? context.read<AuthCubit>().register(
+          firstName: _firstName.text.trim(),
           email: _email.text.trim(),
           password: _password.text,
         )
@@ -59,19 +62,13 @@ class _RegisterFormState extends State<RegisterForm> {
     child: AutofillGroup(
       child: Column(
         children: [
-          AppTextField(
-            controller: _email,
-            label: t.auth.email,
-            hint: Some(t.auth.emailHint),
-            icon: const Some(Icons.mail_outline_rounded),
-            validate: validateEmail,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-          ),
+          FirstNameField(controller: _firstName),
+          const SizedBox(height: AppSpacing.m),
+          EmailField(controller: _email),
           const SizedBox(height: AppSpacing.m),
           AppPasswordField(
             controller: _password,
-            label: t.auth.password,
+            hint: t.auth.passwordHint,
             validate: _validatePassword,
             autofillHints: const [AutofillHints.newPassword],
             textInputAction: TextInputAction.next,
@@ -80,16 +77,16 @@ class _RegisterFormState extends State<RegisterForm> {
           const SizedBox(height: AppSpacing.m),
           AppPasswordField(
             controller: _confirmation,
-            label: t.auth.confirmPassword,
+            hint: t.auth.confirmPasswordHint,
             validate: _validateConfirmation,
             autofillHints: const [AutofillHints.newPassword],
             onSubmitted: Some(_submit),
           ),
           const SizedBox(height: AppSpacing.l),
-          AppPrimaryButton(
+          AppButton.primary(
             label: t.auth.register.submit,
             isLoading: widget.isLoading,
-            onPressed: _submit,
+            onPressed: Some(_submit),
           ),
         ],
       ),

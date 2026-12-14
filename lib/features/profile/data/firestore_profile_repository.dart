@@ -13,16 +13,16 @@ import 'package:memory_gifts/features/profile/domain/repository/profile_reposito
 
 class FirestoreProfileRepository implements ProfileRepository {
   FirestoreProfileRepository()
-      : this.using(
-          firestore: FirebaseFirestore.instance,
-          storage: FirebaseStorage.instance,
-        );
+    : this.using(
+        firestore: FirebaseFirestore.instance,
+        storage: FirebaseStorage.instance,
+      );
 
   FirestoreProfileRepository.using({
     required FirebaseFirestore firestore,
     required FirebaseStorage storage,
-  })  : _firestore = firestore,
-        _storage = storage;
+  }) : _firestore = firestore,
+       _storage = storage;
 
   final FirebaseFirestore _firestore;
   final FirebaseStorage _storage;
@@ -36,8 +36,9 @@ class FirestoreProfileRepository implements ProfileRepository {
           .snapshots()
           .map<Either<Failure, Option<AppUser>>>(
             (snap) => Right(
-              Option.fromNullable(snap.data())
-                  .map((json) => appUserFromJson(uid, json)),
+              Option.fromNullable(
+                snap.data(),
+              ).map((json) => appUserFromJson(uid, json)),
             ),
           )
           .transform(
@@ -49,39 +50,32 @@ class FirestoreProfileRepository implements ProfileRepository {
   @override
   TaskEither<Failure, Unit> createProfile(ProfileDraft draft) =>
       _uploadAvatar(draft.uid, draft.photo).flatMap(
-        (photoUrl) => TaskEither.tryCatch(
-          () async {
-            await _userRef(draft.uid).set({
-              'displayName': draft.displayName,
-              ...photoUrl.match(() => {}, (url) => {'photoUrl': url}),
-              ...draft.birthday.match(
-                () => {},
-                (birthday) => {'birthday': birthdayToJson(birthday)},
-              ),
-              'groupIds': <String>[],
-              'fcmTokens': <String>[],
-              'remindersEnabled': true,
-              'createdAt': FieldValue.serverTimestamp(),
-            });
-            return unit;
-          },
-          (error, _) => mapError(error),
-        ),
+        (photoUrl) => TaskEither.tryCatch(() async {
+          await _userRef(draft.uid).set({
+            'displayName': draft.displayName,
+            ...photoUrl.match(() => {}, (url) => {'photoUrl': url}),
+            ...draft.birthday.match(
+              () => {},
+              (birthday) => {'birthday': birthdayToJson(birthday)},
+            ),
+            'groupIds': <String>[],
+            'fcmTokens': <String>[],
+            'remindersEnabled': true,
+            'createdAt': FieldValue.serverTimestamp(),
+          });
+          return unit;
+        }, (error, _) => mapError(error)),
       );
 
   TaskEither<Failure, Option<String>> _uploadAvatar(
     String uid,
     Option<Uint8List> photo,
-  ) =>
-      photo.match(
-        () => TaskEither.right(const None()),
-        (bytes) => TaskEither.tryCatch(
-          () async {
-            final ref = _storage.ref('users/$uid/avatar.jpg');
-            await ref.putData(bytes, SettableMetadata(contentType: 'image/jpeg'));
-            return Some(await ref.getDownloadURL());
-          },
-          (error, _) => mapError(error),
-        ),
-      );
+  ) => photo.match(
+    () => TaskEither.right(const None()),
+    (bytes) => TaskEither.tryCatch(() async {
+      final ref = _storage.ref('users/$uid/avatar.jpg');
+      await ref.putData(bytes, SettableMetadata(contentType: 'image/jpeg'));
+      return Some(await ref.getDownloadURL());
+    }, (error, _) => mapError(error)),
+  );
 }

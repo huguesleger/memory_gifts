@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/failures/failure_message.dart';
@@ -14,25 +16,25 @@ class SessionErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: Center(
-          child: Padding(
-            padding: AppSpacing.paddingAll,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  failureMessage(failure),
-                  style: AppTypo.itemTitle,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacing.l),
-                ElevatedButton(
-                  onPressed: context.read<SessionCubit>().signOut,
-                  child: Text(t.common.signOut),
-                ),
-              ],
+    body: Center(
+      child: Padding(
+        padding: AppSpacing.paddingAll,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              failureMessage(failure),
+              style: AppTypo.itemTitle,
+              textAlign: TextAlign.center,
             ),
-          ),
+            const SizedBox(height: AppSpacing.l),
+            AppButton.tonal(
+              label: t.common.signOut,
+              onPressed: Some(context.read<SessionCubit>().signOut),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

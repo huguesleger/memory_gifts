@@ -12,13 +12,14 @@ const String _hostOverride = String.fromEnvironment('EMULATOR_HOST');
 String get _host => _hostOverride.isNotEmpty
     ? _hostOverride
     : Platform.isAndroid
-        ? '10.0.2.2'
-        : '127.0.0.1';
+    ? '10.0.2.2'
+    : '127.0.0.1';
 
 Future<void> connectFirebaseEmulators() async {
   FirebaseFirestore.instance.useFirestoreEmulator(_host, 8080);
   FirebaseStorage.instance.useStorageEmulator(_host, 9199);
-  FirebaseFunctions.instanceFor(region: CloudFunction.region)
-      .useFunctionsEmulator(_host, 5001);
+  FirebaseFunctions.instanceFor(
+    region: CloudFunction.region,
+  ).useFunctionsEmulator(_host, 5001);
   await FirebaseAuth.instance.useAuthEmulator(_host, 9099);
 }

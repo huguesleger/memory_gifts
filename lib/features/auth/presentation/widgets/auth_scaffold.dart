@@ -1,46 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
-import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/auth/presentation/widgets/auth_header.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/auth_illustration.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/auth_sheet.dart';
 
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
-    required this.title,
-    required this.subtitle,
-    required this.child,
+    required this.children,
+    this.illustration = const None(),
+    this.canGoBack = false,
   });
 
-  final String title;
-  final String subtitle;
-  final Widget child;
+  final List<Widget> children;
+  final Option<AuthIllustration> illustration;
+  final bool canGoBack;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppColors.violet600,
-    body: SafeArea(
-      bottom: false,
-      child: Column(
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: SystemUiOverlayStyle.light,
+    child: Scaffold(
+      backgroundColor: AppColors.white,
+      body: Stack(
         children: [
-          AuthHeader(title: title, subtitle: subtitle),
-          Expanded(
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(AppRadius.hero),
+          SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ColoredBox(
+                  color: AppColors.violet600,
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: AuthSheet.radius),
+                      child: AuthHeader(
+                        illustration: illustration,
+                        canGoBack: canGoBack,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.l,
-                  AppSpacing.xl,
-                  AppSpacing.l,
-                  AppSpacing.l + MediaQuery.paddingOf(context).bottom,
+                Transform.translate(
+                  offset: const Offset(0, -AuthSheet.radius),
+                  child: AuthSheet(children: children),
                 ),
-                child: child,
-              ),
+              ],
             ),
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: MediaQuery.paddingOf(context).top,
+            child: const ColoredBox(color: AppColors.violet600),
           ),
         ],
       ),

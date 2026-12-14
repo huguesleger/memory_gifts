@@ -7,7 +7,7 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Scaffold(
-        backgroundColor: AppColors.violet600,
-        body: Center(child: AppLogo(tone: LogoWhite(), height: 120)),
-      );
+    backgroundColor: AppColors.violet600,
+    body: Center(child: AppLogo(tone: LogoWhite(), height: 34)),
+  );
 }

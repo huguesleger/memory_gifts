@@ -6,7 +6,7 @@ class AppPasswordField extends StatefulWidget {
   const AppPasswordField({
     super.key,
     required this.controller,
-    required this.label,
+    required this.hint,
     required this.validate,
     required this.autofillHints,
     this.textInputAction = TextInputAction.done,
@@ -14,7 +14,7 @@ class AppPasswordField extends StatefulWidget {
   });
 
   final TextEditingController controller;
-  final String label;
+  final String hint;
   final Option<String> Function(String value) validate;
   final List<String> autofillHints;
   final TextInputAction textInputAction;
@@ -30,7 +30,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
   @override
   Widget build(BuildContext context) => AppTextField(
     controller: widget.controller,
-    label: widget.label,
+    hint: widget.hint,
     validate: widget.validate,
     icon: const Some(Icons.lock_outline_rounded),
     obscureText: _hidden,

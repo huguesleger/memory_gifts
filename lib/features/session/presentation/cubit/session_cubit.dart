@@ -12,19 +12,18 @@ class SessionCubit extends SafeCubit<SessionState> {
   SessionCubit({
     required AuthRepository authRepository,
     required ProfileRepository profileRepository,
-  })  : _authRepository = authRepository,
-        _profileRepository = profileRepository,
-        super(const SessionLoading());
+  }) : _authRepository = authRepository,
+       _profileRepository = profileRepository,
+       super(const SessionLoading());
 
   final AuthRepository _authRepository;
   final ProfileRepository _profileRepository;
-  Option<StreamSubscription<Option<AuthUser>>> _authSubscription =
-      const None();
+  Option<StreamSubscription<Option<AuthUser>>> _authSubscription = const None();
   Option<StreamSubscription<SessionState>> _profileSubscription = const None();
 
   void start() => _authSubscription = Some(
-        _authRepository.watchAuthUser().listen(_onAuthUser),
-      );
+    _authRepository.watchAuthUser().listen(_onAuthUser),
+  );
 
   void _onAuthUser(Option<AuthUser> authUser) {
     _cancelProfile();

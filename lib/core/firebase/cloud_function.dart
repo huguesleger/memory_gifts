@@ -9,23 +9,19 @@ class CloudFunction {
   static TaskEither<Failure, Map<String, dynamic>> call(
     String name,
     Map<String, dynamic> data,
-  ) =>
-      TaskEither.tryCatch(
-        () async => Map<String, dynamic>.from(
-          (await FirebaseFunctions.instanceFor(region: region)
-                  .httpsCallable(name)
-                  .call(data))
-              .data as Map,
+  ) => TaskEither.tryCatch(
+    () async => Map<String, dynamic>.from(
+      (await FirebaseFunctions.instanceFor(
+            region: region,
+          ).httpsCallable(name).call(data)).data
+          as Map,
+    ),
+    (error, _) => switch (error) {
+      FirebaseFunctionsException(code: 'failed-precondition', :final message) =>
+        ValidationFailure(
+          Option.fromNullable(message).getOrElse(() => 'Erreur serveur'),
         ),
-        (error, _) => switch (error) {
-          FirebaseFunctionsException(
-            code: 'failed-precondition',
-            :final message,
-          ) =>
-            ValidationFailure(
-              Option.fromNullable(message).getOrElse(() => 'Erreur serveur'),
-            ),
-          Object() => mapError(error),
-        },
-      );
+      Object() => mapError(error),
+    },
+  );
 }

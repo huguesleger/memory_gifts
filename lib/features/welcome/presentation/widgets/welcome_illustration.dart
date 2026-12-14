@@ -6,13 +6,13 @@ class WelcomeIllustration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
-        child: Center(
-          child: Image.asset(
-            'assets/illustrations/welcome_family.png',
-            fit: BoxFit.contain,
-            excludeFromSemantics: true,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
+    child: Center(
+      child: Image.asset(
+        'assets/illustrations/welcome_family.png',
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      ),
+    ),
+  );
 }

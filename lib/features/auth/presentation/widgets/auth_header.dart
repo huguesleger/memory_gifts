@@ -1,51 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/logo/app_logo.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/auth_illustration.dart';
 
 class AuthHeader extends StatelessWidget {
-  const AuthHeader({super.key, required this.title, required this.subtitle});
+  const AuthHeader({
+    super.key,
+    required this.illustration,
+    required this.canGoBack,
+  });
 
-  final String title;
-  final String subtitle;
+  final Option<AuthIllustration> illustration;
+  final bool canGoBack;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      AppSpacing.s,
-      AppSpacing.xs,
-      AppSpacing.s,
-      AppSpacing.l,
+    padding: EdgeInsets.only(
+      top: AppSpacing.s,
+      bottom: illustration.isSome() ? 0 : AppSpacing.xl + AppSpacing.s,
     ),
     child: Column(
       children: [
-        const Align(
-          alignment: Alignment.centerLeft,
-          child: BackButton(color: AppColors.white),
-        ),
-        const AppLogo(tone: LogoWhite(), height: 56),
-        const SizedBox(height: AppSpacing.l),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.outfit(
-            fontSize: 28,
-            fontWeight: FontWeight.w600,
-            color: AppColors.white,
+        SizedBox(
+          height: 48,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              const AppLogo(tone: LogoWhite(), height: 30),
+              ...canGoBack
+                  ? const [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Padding(
+                          padding: EdgeInsets.only(left: AppSpacing.s),
+                          child: BackButton(color: AppColors.white),
+                        ),
+                      ),
+                    ]
+                  : const <Widget>[],
+            ],
           ),
         ),
-        const SizedBox(height: AppSpacing.s),
-        Padding(
-          padding: AppSpacing.paddingHorizontal,
-          child: Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
-              fontSize: 15,
-              color: AppColors.white.withValues(alpha: 0.85),
+        ...illustration.match(
+          () => const <Widget>[],
+          (illustration) => [
+            const SizedBox(height: AppSpacing.xs),
+            Align(
+              alignment: Alignment.topCenter,
+              heightFactor: illustration.visibleFraction,
+              child: Image.asset(
+                illustration.asset,
+                height: illustration.height,
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
+              ),
             ),
-          ),
+          ],
         ),
       ],
     ),

@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/theme/app_typo.dart';
 
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     required this.controller,
-    required this.label,
+    required this.hint,
     required this.validate,
-    this.hint = const None(),
     this.icon = const None(),
     this.trailing = const None(),
     this.keyboardType = TextInputType.text,
+    this.textCapitalization = TextCapitalization.none,
     this.obscureText = false,
     this.textInputAction = TextInputAction.next,
     this.autofillHints = const [],
@@ -20,37 +18,45 @@ class AppTextField extends StatelessWidget {
   });
 
   final TextEditingController controller;
-  final String label;
+  final String hint;
   final Option<String> Function(String value) validate;
-  final Option<String> hint;
   final Option<IconData> icon;
   final Option<Widget> trailing;
   final TextInputType keyboardType;
+  final TextCapitalization textCapitalization;
   final bool obscureText;
   final TextInputAction textInputAction;
   final List<String> autofillHints;
   final Option<VoidCallback> onSubmitted;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label, style: AppTypo.fieldLabel),
-      const SizedBox(height: AppSpacing.s),
-      TextFormField(
-        controller: controller,
-        keyboardType: keyboardType,
-        obscureText: obscureText,
-        textInputAction: textInputAction,
-        autofillHints: autofillHints,
-        onFieldSubmitted: (_) => onSubmitted.map((submit) => submit()),
-        decoration: InputDecoration(
-          hintText: hint.toNullable(),
-          prefixIcon: icon.map(Icon.new).toNullable(),
-          suffixIcon: trailing.toNullable(),
-        ),
-        validator: (value) => validate((value ?? '').trim()).toNullable(),
-      ),
-    ],
+  Widget build(BuildContext context) => TextFormField(
+    controller: controller,
+    keyboardType: keyboardType,
+    textCapitalization: textCapitalization,
+    obscureText: obscureText,
+    textInputAction: textInputAction,
+    autofillHints: autofillHints,
+    onFieldSubmitted: (_) => onSubmitted.map((submit) => submit()),
+    decoration: InputDecoration(
+      hintText: hint,
+      prefixIcon: icon
+          .map(
+            (data) => Padding(
+              padding: const EdgeInsets.only(left: 18, right: 10),
+              child: Icon(data, size: 22),
+            ),
+          )
+          .toNullable(),
+      suffixIcon: trailing
+          .map(
+            (widget) => Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: widget,
+            ),
+          )
+          .toNullable(),
+    ),
+    validator: (value) => validate((value ?? '').trim()).toNullable(),
   );
 }

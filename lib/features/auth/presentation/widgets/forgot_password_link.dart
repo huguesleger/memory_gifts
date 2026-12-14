@@ -13,10 +13,10 @@ class ForgotPasswordLink extends StatelessWidget {
     alignment: Alignment.centerRight,
     child: TextButton(
       onPressed: () => pushPage(context, const ForgotPasswordPageRoute()),
-      style: TextButton.styleFrom(foregroundColor: AppColors.violet700),
+      style: TextButton.styleFrom(foregroundColor: AppColors.violet600),
       child: Text(
         t.auth.signIn.forgotPassword,
-        style: AppTypo.button.copyWith(fontSize: 14),
+        style: AppTypo.button.copyWith(fontSize: 15),
       ),
     ),
   );

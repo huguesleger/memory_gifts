@@ -11,6 +11,7 @@ abstract class AuthRepository {
   });
 
   TaskEither<Failure, Unit> registerWithEmailAndPassword({
+    required String firstName,
     required String email,
     required String password,
   });

@@ -20,6 +20,12 @@ class AppUser extends Equatable {
   final bool remindersEnabled;
 
   @override
-  List<Object?> get props =>
-      [uid, displayName, photoUrl, birthday, groupIds, remindersEnabled];
+  List<Object?> get props => [
+    uid,
+    displayName,
+    photoUrl,
+    birthday,
+    groupIds,
+    remindersEnabled,
+  ];
 }

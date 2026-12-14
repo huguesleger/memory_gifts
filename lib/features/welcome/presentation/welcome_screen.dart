@@ -10,19 +10,19 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Scaffold(
-        backgroundColor: AppColors.violet600,
-        body: SafeArea(
-          child: Padding(
-            padding: AppSpacing.paddingAll,
-            child: Column(
-              children: [
-                SizedBox(height: AppSpacing.l),
-                WelcomeHeader(),
-                Expanded(child: WelcomeIllustration()),
-                WelcomeActions(),
-              ],
-            ),
-          ),
+    backgroundColor: AppColors.violet600,
+    body: SafeArea(
+      child: Padding(
+        padding: AppSpacing.paddingAll,
+        child: Column(
+          children: [
+            SizedBox(height: AppSpacing.l),
+            WelcomeHeader(),
+            Expanded(child: WelcomeIllustration()),
+            WelcomeActions(),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

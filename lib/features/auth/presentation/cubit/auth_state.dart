@@ -12,10 +12,6 @@ class AuthSubmitting extends AuthState {
   const AuthSubmitting();
 }
 
-class AuthResetEmailSent extends AuthState {
-  const AuthResetEmailSent();
-}
-
 class AuthFailed extends AuthState {
   const AuthFailed(this.failure);
 

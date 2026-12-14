@@ -54,13 +54,18 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   TaskEither<Failure, Unit> registerWithEmailAndPassword({
+    required String firstName,
     required String email,
     required String password,
   }) => _run(
-    () => _firebaseAuth.createUserWithEmailAndPassword(
-      email: email,
-      password: password,
-    ),
+    () => _firebaseAuth
+        .createUserWithEmailAndPassword(email: email, password: password)
+        .then(
+          (credential) => Option.fromNullable(credential.user).match(
+            () => Future.value(),
+            (user) => user.updateDisplayName(firstName),
+          ),
+        ),
   );
 
   @override

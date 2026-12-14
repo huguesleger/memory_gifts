@@ -19,31 +19,31 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider<AuthRepository>(
-            create: (_) => FirebaseAuthRepository(),
-          ),
-          RepositoryProvider<ProfileRepository>(
-            create: (_) => FirestoreProfileRepository(),
-          ),
-          RepositoryProvider(create: (_) => ImagePickerService()),
-        ],
-        child: MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => SessionCubit(
-                authRepository: context.read<AuthRepository>(),
-                profileRepository: context.read<ProfileRepository>(),
-              )..start(),
-            ),
-            BlocProvider(
-              create: (context) =>
-                  AuthCubit(authRepository: context.read<AuthRepository>()),
-            ),
-          ],
-          child: const _AppView(),
+    providers: [
+      RepositoryProvider<AuthRepository>(
+        create: (_) => FirebaseAuthRepository(),
+      ),
+      RepositoryProvider<ProfileRepository>(
+        create: (_) => FirestoreProfileRepository(),
+      ),
+      RepositoryProvider(create: (_) => ImagePickerService()),
+    ],
+    child: MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => SessionCubit(
+            authRepository: context.read<AuthRepository>(),
+            profileRepository: context.read<ProfileRepository>(),
+          )..start(),
         ),
-      );
+        BlocProvider(
+          create: (context) =>
+              AuthCubit(authRepository: context.read<AuthRepository>()),
+        ),
+      ],
+      child: const _AppView(),
+    ),
+  );
 }
 
 class _AppView extends StatelessWidget {
@@ -51,14 +51,14 @@ class _AppView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: t.common.appName,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.defaultTheme,
-        navigatorKey: appNavigatorKey,
-        locale: TranslationProvider.of(context).flutterLocale,
-        supportedLocales: AppLocaleUtils.supportedLocales,
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        navigatorObservers: [appRouteObserver],
-        home: const SessionPageRoute(),
-      );
+    title: t.common.appName,
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.defaultTheme,
+    navigatorKey: appNavigatorKey,
+    locale: TranslationProvider.of(context).flutterLocale,
+    supportedLocales: AppLocaleUtils.supportedLocales,
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    navigatorObservers: [appRouteObserver],
+    home: const SessionPageRoute(),
+  );
 }

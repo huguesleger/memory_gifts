@@ -22,11 +22,11 @@ class AuthSwitchLink extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(question, style: AppTypo.body.copyWith(fontSize: 14)),
+        Text(question, style: AppTypo.body.copyWith(fontSize: 15)),
         TextButton(
           onPressed: onPressed,
-          style: TextButton.styleFrom(foregroundColor: AppColors.violet700),
-          child: Text(action, style: AppTypo.button.copyWith(fontSize: 14)),
+          style: TextButton.styleFrom(foregroundColor: AppColors.violet600),
+          child: Text(action, style: AppTypo.button.copyWith(fontSize: 15)),
         ),
       ],
     ),

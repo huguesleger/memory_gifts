@@ -45,13 +45,12 @@ class ProfileSetupState {
     Option<int>? month,
     Option<int>? year,
     ProfileSetupStatus? status,
-  }) =>
-      ProfileSetupState(
-        displayName: displayName ?? this.displayName,
-        photo: photo ?? this.photo,
-        day: day ?? this.day,
-        month: month ?? this.month,
-        year: year ?? this.year,
-        status: status ?? const ProfileSetupEditing(),
-      );
+  }) => ProfileSetupState(
+    displayName: displayName ?? this.displayName,
+    photo: photo ?? this.photo,
+    day: day ?? this.day,
+    month: month ?? this.month,
+    year: year ?? this.year,
+    status: status ?? const ProfileSetupEditing(),
+  );
 }

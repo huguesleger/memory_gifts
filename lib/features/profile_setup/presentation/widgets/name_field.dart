@@ -10,10 +10,10 @@ class NameField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextFormField(
-        initialValue: initialValue,
-        textCapitalization: TextCapitalization.words,
-        autofillHints: const [AutofillHints.givenName],
-        decoration: InputDecoration(labelText: t.profileSetup.name),
-        onChanged: context.read<ProfileSetupCubit>().updateName,
-      );
+    initialValue: initialValue,
+    textCapitalization: TextCapitalization.words,
+    autofillHints: const [AutofillHints.givenName],
+    decoration: InputDecoration(labelText: t.profileSetup.name),
+    onChanged: context.read<ProfileSetupCubit>().updateName,
+  );
 }

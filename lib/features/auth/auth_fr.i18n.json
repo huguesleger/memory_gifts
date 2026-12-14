@@ -1,8 +1,8 @@
 {
-  "email": "Email",
-  "emailHint": "prenom@exemple.fr",
-  "password": "Mot de passe",
-  "confirmPassword": "Confirmer le mot de passe",
+  "firstNameHint": "Ton prénom",
+  "emailHint": "Ton email",
+  "passwordHint": "Ton mot de passe",
+  "confirmPasswordHint": "Confirme ton mot de passe",
   "passwordMismatch": "Les mots de passe ne correspondent pas.",
   "rules": {
     "minLength": "Au moins 8 caractères",
@@ -11,27 +11,37 @@
     "special": "Un caractère spécial",
     "notMet": "Le mot de passe ne respecte pas toutes les règles."
   },
-  "or": "ou",
-  "google": "Continuer avec Google",
   "signIn": {
     "title": "Content de te revoir",
     "subtitle": "Connecte-toi pour retrouver tes idées cadeaux.",
     "submit": "Se connecter",
     "forgotPassword": "Mot de passe oublié ?",
     "noAccount": "Pas encore de compte ?",
-    "toRegister": "Créer un compte"
+    "toRegister": "Créer un compte",
+    "or": "ou continue avec",
+    "google": "Se connecter avec Google"
   },
   "register": {
     "title": "Créer ton compte",
     "subtitle": "Quelques secondes et tu pourras noter tes premières idées.",
     "submit": "Créer mon compte",
     "hasAccount": "Déjà un compte ?",
-    "toSignIn": "Se connecter"
+    "toSignIn": "Se connecter",
+    "or": "ou inscris-toi avec",
+    "google": "S'inscrire avec Google"
   },
   "forgotPassword": {
     "title": "Mot de passe oublié",
     "message": "Saisis ton email, on t'envoie un lien pour choisir un nouveau mot de passe.",
     "submit": "Envoyer le lien",
-    "sent": "Email envoyé. Pense à vérifier tes spams."
+    "sent": {
+      "title": "Email envoyé !",
+      "messageStart": "On a envoyé un lien à ",
+      "messageEnd": ". Ouvre-le pour choisir un nouveau mot de passe.",
+      "resend": "Renvoyer l'email",
+      "resendIn": "Renvoyer l'email dans $time",
+      "spam": "Rien reçu ? Pense à regarder dans tes spams."
+    },
+    "backToSignIn": "Retour à la connexion"
   }
 }

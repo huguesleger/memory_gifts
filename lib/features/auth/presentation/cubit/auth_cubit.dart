@@ -32,8 +32,13 @@ class AuthCubit extends SafeCubit<AuthState> {
     const AuthIdle(),
   );
 
-  void register({required String email, required String password}) => _submit(
+  void register({
+    required String firstName,
+    required String email,
+    required String password,
+  }) => _submit(
     _authRepository.registerWithEmailAndPassword(
+      firstName: firstName,
       email: email,
       password: password,
     ),
@@ -42,11 +47,6 @@ class AuthCubit extends SafeCubit<AuthState> {
 
   void signInWithGoogle() =>
       _submit(_authRepository.signInWithGoogle(), const AuthIdle());
-
-  void sendPasswordReset({required String email}) => _submit(
-    _authRepository.sendPasswordResetEmail(email: email),
-    const AuthResetEmailSent(),
-  );
 
   void reset() => emit(const AuthIdle());
 }

@@ -14,15 +14,15 @@ class ProfileSetupCubit extends SafeCubit<ProfileSetupState> {
     required this.authUser,
     required ProfileRepository profileRepository,
     required ImagePickerService imagePicker,
-  })  : _profileRepository = profileRepository,
-        _imagePicker = imagePicker,
-        super(
-          ProfileSetupState(
-            displayName: authUser.displayName
-                .map((name) => name.trim().split(' ').first)
-                .getOrElse(() => ''),
-          ),
-        );
+  }) : _profileRepository = profileRepository,
+       _imagePicker = imagePicker,
+       super(
+         ProfileSetupState(
+           displayName: authUser.displayName
+               .map((name) => name.trim().split(' ').first)
+               .getOrElse(() => ''),
+         ),
+       );
 
   final AuthUser authUser;
   final ProfileRepository _profileRepository;
@@ -73,10 +73,9 @@ class ProfileSetupCubit extends SafeCubit<ProfileSetupState> {
         ),
       );
 
-  Either<Failure, String> _validatedName() =>
-      state.displayName.trim().isEmpty
-          ? Left(ValidationFailure(t.profileSetup.errors.nameRequired))
-          : Right(state.displayName.trim());
+  Either<Failure, String> _validatedName() => state.displayName.trim().isEmpty
+      ? Left(ValidationFailure(t.profileSetup.errors.nameRequired))
+      : Right(state.displayName.trim());
 
   Either<Failure, Option<Birthday>> _validatedBirthday() =>
       switch ((state.day, state.month)) {
@@ -84,23 +83,20 @@ class ProfileSetupCubit extends SafeCubit<ProfileSetupState> {
         (Some(value: final day), Some(value: final month)) =>
           _isValidDate(day, month)
               ? _validatedYear().map(
-                  (year) =>
-                      Some(Birthday(day: day, month: month, year: year)),
+                  (year) => Some(Birthday(day: day, month: month, year: year)),
                 )
-              : Left(ValidationFailure(
-                  t.profileSetup.errors.invalidBirthday,
-                )),
+              : Left(ValidationFailure(t.profileSetup.errors.invalidBirthday)),
         (Some(), None()) || (None(), Some()) => Left(
-            ValidationFailure(t.profileSetup.errors.incompleteBirthday),
-          ),
+          ValidationFailure(t.profileSetup.errors.incompleteBirthday),
+        ),
       };
 
   Either<Failure, Option<int>> _validatedYear() => state.year.match(
-        () => const Right(None()),
-        (year) => year >= 1900 && year <= DateTime.now().year
-            ? Right(Some(year))
-            : Left(ValidationFailure(t.profileSetup.errors.invalidYear)),
-      );
+    () => const Right(None()),
+    (year) => year >= 1900 && year <= DateTime.now().year
+        ? Right(Some(year))
+        : Left(ValidationFailure(t.profileSetup.errors.invalidYear)),
+  );
 
   bool _isValidDate(int day, int month) =>
       DateTime(2000, month, day).month == month;

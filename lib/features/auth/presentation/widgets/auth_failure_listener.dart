@@ -14,7 +14,7 @@ class AuthFailureListener extends StatelessWidget {
     listenWhen: (_, current) => current is AuthFailed,
     listener: (context, state) => switch (state) {
       AuthFailed(:final failure) => showFailure(context, failure),
-      AuthIdle() || AuthSubmitting() || AuthResetEmailSent() => null,
+      AuthIdle() || AuthSubmitting() => null,
     },
     child: child,
   );

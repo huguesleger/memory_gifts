@@ -56,29 +56,22 @@ class Translations$auth$fr {
 
 	// Translations
 
-	/// fr: 'Email'
-	String get email => 'Email';
+	/// fr: 'Ton prénom'
+	String get firstNameHint => 'Ton prénom';
 
-	/// fr: 'prenom@exemple.fr'
-	String get emailHint => 'prenom@exemple.fr';
+	/// fr: 'Ton email'
+	String get emailHint => 'Ton email';
 
-	/// fr: 'Mot de passe'
-	String get password => 'Mot de passe';
+	/// fr: 'Ton mot de passe'
+	String get passwordHint => 'Ton mot de passe';
 
-	/// fr: 'Confirmer le mot de passe'
-	String get confirmPassword => 'Confirmer le mot de passe';
+	/// fr: 'Confirme ton mot de passe'
+	String get confirmPasswordHint => 'Confirme ton mot de passe';
 
 	/// fr: 'Les mots de passe ne correspondent pas.'
 	String get passwordMismatch => 'Les mots de passe ne correspondent pas.';
 
 	late final Translations$auth$rules$fr rules = Translations$auth$rules$fr.internal(_root);
-
-	/// fr: 'ou'
-	String get or => 'ou';
-
-	/// fr: 'Continuer avec Google'
-	String get google => 'Continuer avec Google';
-
 	late final Translations$auth$signIn$fr signIn = Translations$auth$signIn$fr.internal(_root);
 	late final Translations$auth$register$fr register = Translations$auth$register$fr.internal(_root);
 	late final Translations$auth$forgotPassword$fr forgotPassword = Translations$auth$forgotPassword$fr.internal(_root);
@@ -255,6 +248,12 @@ class Translations$auth$signIn$fr {
 
 	/// fr: 'Créer un compte'
 	String get toRegister => 'Créer un compte';
+
+	/// fr: 'ou continue avec'
+	String get or => 'ou continue avec';
+
+	/// fr: 'Se connecter avec Google'
+	String get google => 'Se connecter avec Google';
 }
 
 // Path: auth.register
@@ -279,6 +278,12 @@ class Translations$auth$register$fr {
 
 	/// fr: 'Se connecter'
 	String get toSignIn => 'Se connecter';
+
+	/// fr: 'ou inscris-toi avec'
+	String get or => 'ou inscris-toi avec';
+
+	/// fr: 'S'inscrire avec Google'
+	String get google => 'S\'inscrire avec Google';
 }
 
 // Path: auth.forgotPassword
@@ -298,8 +303,10 @@ class Translations$auth$forgotPassword$fr {
 	/// fr: 'Envoyer le lien'
 	String get submit => 'Envoyer le lien';
 
-	/// fr: 'Email envoyé. Pense à vérifier tes spams.'
-	String get sent => 'Email envoyé. Pense à vérifier tes spams.';
+	late final Translations$auth$forgotPassword$sent$fr sent = Translations$auth$forgotPassword$sent$fr.internal(_root);
+
+	/// fr: 'Retour à la connexion'
+	String get backToSignIn => 'Retour à la connexion';
 }
 
 // Path: common.status
@@ -395,6 +402,33 @@ class Translations$profileSetup$errors$fr {
 	String get nameRequired => 'Indique ton prénom.';
 }
 
+// Path: auth.forgotPassword.sent
+class Translations$auth$forgotPassword$sent$fr {
+	Translations$auth$forgotPassword$sent$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Email envoyé !'
+	String get title => 'Email envoyé !';
+
+	/// fr: 'On a envoyé un lien à '
+	String get messageStart => 'On a envoyé un lien à ';
+
+	/// fr: '. Ouvre-le pour choisir un nouveau mot de passe.'
+	String get messageEnd => '. Ouvre-le pour choisir un nouveau mot de passe.';
+
+	/// fr: 'Renvoyer l'email'
+	String get resend => 'Renvoyer l\'email';
+
+	/// fr: 'Renvoyer l'email dans $time'
+	String resendIn({required Object time}) => 'Renvoyer l\'email dans ${time}';
+
+	/// fr: 'Rien reçu ? Pense à regarder dans tes spams.'
+	String get spam => 'Rien reçu ? Pense à regarder dans tes spams.';
+}
+
 /// The flat map containing all translations for locale <fr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -403,33 +437,41 @@ class Translations$profileSetup$errors$fr {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'auth.email' => 'Email',
-			'auth.emailHint' => 'prenom@exemple.fr',
-			'auth.password' => 'Mot de passe',
-			'auth.confirmPassword' => 'Confirmer le mot de passe',
+			'auth.firstNameHint' => 'Ton prénom',
+			'auth.emailHint' => 'Ton email',
+			'auth.passwordHint' => 'Ton mot de passe',
+			'auth.confirmPasswordHint' => 'Confirme ton mot de passe',
 			'auth.passwordMismatch' => 'Les mots de passe ne correspondent pas.',
 			'auth.rules.minLength' => 'Au moins 8 caractères',
 			'auth.rules.digit' => 'Un chiffre',
 			'auth.rules.uppercase' => 'Une majuscule',
 			'auth.rules.special' => 'Un caractère spécial',
 			'auth.rules.notMet' => 'Le mot de passe ne respecte pas toutes les règles.',
-			'auth.or' => 'ou',
-			'auth.google' => 'Continuer avec Google',
 			'auth.signIn.title' => 'Content de te revoir',
 			'auth.signIn.subtitle' => 'Connecte-toi pour retrouver tes idées cadeaux.',
 			'auth.signIn.submit' => 'Se connecter',
 			'auth.signIn.forgotPassword' => 'Mot de passe oublié ?',
 			'auth.signIn.noAccount' => 'Pas encore de compte ?',
 			'auth.signIn.toRegister' => 'Créer un compte',
+			'auth.signIn.or' => 'ou continue avec',
+			'auth.signIn.google' => 'Se connecter avec Google',
 			'auth.register.title' => 'Créer ton compte',
 			'auth.register.subtitle' => 'Quelques secondes et tu pourras noter tes premières idées.',
 			'auth.register.submit' => 'Créer mon compte',
 			'auth.register.hasAccount' => 'Déjà un compte ?',
 			'auth.register.toSignIn' => 'Se connecter',
+			'auth.register.or' => 'ou inscris-toi avec',
+			'auth.register.google' => 'S\'inscrire avec Google',
 			'auth.forgotPassword.title' => 'Mot de passe oublié',
 			'auth.forgotPassword.message' => 'Saisis ton email, on t\'envoie un lien pour choisir un nouveau mot de passe.',
 			'auth.forgotPassword.submit' => 'Envoyer le lien',
-			'auth.forgotPassword.sent' => 'Email envoyé. Pense à vérifier tes spams.',
+			'auth.forgotPassword.sent.title' => 'Email envoyé !',
+			'auth.forgotPassword.sent.messageStart' => 'On a envoyé un lien à ',
+			'auth.forgotPassword.sent.messageEnd' => '. Ouvre-le pour choisir un nouveau mot de passe.',
+			'auth.forgotPassword.sent.resend' => 'Renvoyer l\'email',
+			'auth.forgotPassword.sent.resendIn' => ({required Object time}) => 'Renvoyer l\'email dans ${time}',
+			'auth.forgotPassword.sent.spam' => 'Rien reçu ? Pense à regarder dans tes spams.',
+			'auth.forgotPassword.backToSignIn' => 'Retour à la connexion',
 			'common.appName' => 'MemoryGifts',
 			'common.signOut' => 'Se déconnecter',
 			'common.retry' => 'Réessayer',

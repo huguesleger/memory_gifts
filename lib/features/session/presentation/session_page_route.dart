@@ -22,18 +22,18 @@ class SessionPageRoute extends StatelessWidget {
         builder: (context, state) => switch (state) {
           SessionLoading() => const SplashScreen(),
           SessionSignedOut() => const WelcomePageRoute(),
-          SessionNeedsProfile(:final authUser) =>
-            ProfileSetupPageRoute(authUser: authUser),
+          SessionNeedsProfile(:final authUser) => ProfileSetupPageRoute(
+            authUser: authUser,
+          ),
           SessionNeedsGroup(:final user) => PendingScreen(
-              title: t.session.needsGroupTitle(name: user.displayName),
-              message: t.session.needsGroupMessage,
-            ),
+            title: t.session.needsGroupTitle(name: user.displayName),
+            message: t.session.needsGroupMessage,
+          ),
           SessionReady(:final user) => PendingScreen(
-              title: t.session.readyTitle(name: user.displayName),
-              message: t.session.readyMessage,
-            ),
-          SessionFailed(:final failure) =>
-            SessionErrorScreen(failure: failure),
+            title: t.session.readyTitle(name: user.displayName),
+            message: t.session.readyMessage,
+          ),
+          SessionFailed(:final failure) => SessionErrorScreen(failure: failure),
         },
       );
 }

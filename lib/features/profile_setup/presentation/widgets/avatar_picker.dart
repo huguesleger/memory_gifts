@@ -14,29 +14,29 @@ class AvatarPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: GestureDetector(
-          onTap: () => showPhotoSourceSheet(context),
-          child: Column(
-            children: [
-              CircleAvatar(
-                radius: 52,
-                backgroundColor: AppColors.violet100,
-                foregroundImage: photo
-                    .map<ImageProvider>(MemoryImage.new)
-                    .toNullable(),
-                child: const Icon(
-                  Icons.add_a_photo_outlined,
-                  color: AppColors.violet600,
-                  size: 32,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                t.profileSetup.photo,
-                style: AppTypo.body.copyWith(color: AppColors.violet700),
-              ),
-            ],
+    child: GestureDetector(
+      onTap: () => showPhotoSourceSheet(context),
+      child: Column(
+        children: [
+          CircleAvatar(
+            radius: 52,
+            backgroundColor: AppColors.violet100,
+            foregroundImage: photo
+                .map<ImageProvider>(MemoryImage.new)
+                .toNullable(),
+            child: const Icon(
+              Icons.add_a_photo_outlined,
+              color: AppColors.violet600,
+              size: 32,
+            ),
           ),
-        ),
-      );
+          const SizedBox(height: 8),
+          Text(
+            t.profileSetup.photo,
+            style: AppTypo.body.copyWith(color: AppColors.violet700),
+          ),
+        ],
+      ),
+    ),
+  );
 }

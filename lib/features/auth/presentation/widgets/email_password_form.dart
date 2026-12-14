@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/widgets/buttons/app_primary_button.dart';
+import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/widgets/form/app_password_field.dart';
-import 'package:memory_gifts/core/widgets/form/app_text_field.dart';
+import 'package:memory_gifts/features/auth/presentation/widgets/email_field.dart';
 import 'package:memory_gifts/core/widgets/form/validators.dart';
 
 class EmailPasswordForm extends StatefulWidget {
@@ -53,19 +53,11 @@ class _EmailPasswordFormState extends State<EmailPasswordForm> {
     child: AutofillGroup(
       child: Column(
         children: [
-          AppTextField(
-            controller: _email,
-            label: t.auth.email,
-            hint: Some(t.auth.emailHint),
-            icon: const Some(Icons.mail_outline_rounded),
-            validate: validateEmail,
-            keyboardType: TextInputType.emailAddress,
-            autofillHints: const [AutofillHints.email],
-          ),
+          EmailField(controller: _email),
           const SizedBox(height: AppSpacing.m),
           AppPasswordField(
             controller: _password,
-            label: t.auth.password,
+            hint: t.auth.passwordHint,
             validate: validateRequired,
             autofillHints: widget.passwordHints,
             onSubmitted: Some(_submit),
@@ -73,10 +65,10 @@ class _EmailPasswordFormState extends State<EmailPasswordForm> {
           widget.belowPassword.getOrElse(
             () => const SizedBox(height: AppSpacing.l),
           ),
-          AppPrimaryButton(
+          AppButton.primary(
             label: widget.submitLabel,
             isLoading: widget.isLoading,
-            onPressed: _submit,
+            onPressed: Some(_submit),
           ),
         ],
       ),

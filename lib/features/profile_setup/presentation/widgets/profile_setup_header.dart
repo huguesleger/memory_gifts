@@ -9,13 +9,13 @@ class ProfileSetupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const AppLogo(),
-          const SizedBox(height: AppSpacing.l),
-          Text(t.profileSetup.title, style: AppTypo.displayTitle),
-          const SizedBox(height: AppSpacing.s),
-          Text(t.profileSetup.subtitle, style: AppTypo.body),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const AppLogo(),
+      const SizedBox(height: AppSpacing.l),
+      Text(t.profileSetup.title, style: AppTypo.displayTitle),
+      const SizedBox(height: AppSpacing.s),
+      Text(t.profileSetup.subtitle, style: AppTypo.body),
+    ],
+  );
 }
