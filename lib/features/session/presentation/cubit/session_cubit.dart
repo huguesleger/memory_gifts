@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
 import 'package:memory_gifts/features/auth/domain/entities/auth_user.dart';
 import 'package:memory_gifts/features/auth/domain/repository/auth_repository.dart';
+import 'package:memory_gifts/features/onboarding/domain/repository/onboarding_repository.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_state.dart';
@@ -12,12 +13,15 @@ class SessionCubit extends SafeCubit<SessionState> {
   SessionCubit({
     required AuthRepository authRepository,
     required ProfileRepository profileRepository,
+    required OnboardingRepository onboardingRepository,
   }) : _authRepository = authRepository,
        _profileRepository = profileRepository,
+       _onboardingRepository = onboardingRepository,
        super(const SessionLoading());
 
   final AuthRepository _authRepository;
   final ProfileRepository _profileRepository;
+  final OnboardingRepository _onboardingRepository;
   Option<StreamSubscription<Option<AuthUser>>> _authSubscription = const None();
   Option<StreamSubscription<SessionState>> _profileSubscription = const None();
 
@@ -28,7 +32,7 @@ class SessionCubit extends SafeCubit<SessionState> {
   void _onAuthUser(Option<AuthUser> authUser) {
     _cancelProfile();
     authUser.match(
-      () => emit(const SessionSignedOut()),
+      _emitSignedOut,
       (authUser) => _profileSubscription = Some(
         _profileRepository
             .watchProfile(authUser.uid)
@@ -45,6 +49,16 @@ class SessionCubit extends SafeCubit<SessionState> {
       ),
     );
   }
+
+  void _emitSignedOut() => _onboardingRepository
+      .hasSeenOnboarding()
+      .match(
+        (_) => const SessionSignedOut(),
+        (seen) =>
+            seen ? const SessionSignedOut() : const SessionNeedsOnboarding(),
+      )
+      .map(emit)
+      .run();
 
   SessionState _stateForUser(AppUser user) =>
       user.groupIds.isEmpty ? SessionNeedsGroup(user) : SessionReady(user);

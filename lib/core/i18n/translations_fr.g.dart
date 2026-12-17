@@ -43,6 +43,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
+	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
 	late final Translations$session$fr session = Translations$session$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
@@ -97,6 +98,30 @@ class Translations$common$fr {
 	late final Translations$common$status$fr status = Translations$common$status$fr.internal(_root);
 	late final Translations$common$error$fr error = Translations$common$error$fr.internal(_root);
 	late final Translations$common$validation$fr validation = Translations$common$validation$fr.internal(_root);
+}
+
+// Path: onboarding
+class Translations$onboarding$fr {
+	Translations$onboarding$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$onboarding$idea$fr idea = Translations$onboarding$idea$fr.internal(_root);
+	late final Translations$onboarding$surprise$fr surprise = Translations$onboarding$surprise$fr.internal(_root);
+	late final Translations$onboarding$noDuplicate$fr noDuplicate = Translations$onboarding$noDuplicate$fr.internal(_root);
+
+	/// fr: 'Suivant'
+	String get next => 'Suivant';
+
+	/// fr: 'Passer'
+	String get skip => 'Passer';
+
+	/// fr: 'Créer mon compte'
+	String get register => 'Créer mon compte';
+
+	/// fr: 'J'ai déjà un compte'
+	String get signIn => 'J\'ai déjà un compte';
 }
 
 // Path: profileSetup
@@ -381,6 +406,51 @@ class Translations$common$validation$fr {
 	String get required => 'Ce champ est obligatoire.';
 }
 
+// Path: onboarding.idea
+class Translations$onboarding$idea$fr {
+	Translations$onboarding$idea$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Note l'idée avant d'oublier'
+	String get title => 'Note l\'idée avant d\'oublier';
+
+	/// fr: 'Un proche parle d'un livre ou d'un jouet qui lui plaît ? Note l'idée en quelques secondes : un texte, un lien ou une photo.'
+	String get body => 'Un proche parle d\'un livre ou d\'un jouet qui lui plaît ? Note l\'idée en quelques secondes : un texte, un lien ou une photo.';
+}
+
+// Path: onboarding.surprise
+class Translations$onboarding$surprise$fr {
+	Translations$onboarding$surprise$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Chut, c'est une surprise'
+	String get title => 'Chut, c\'est une surprise';
+
+	/// fr: 'Les idées notées pour quelqu'un restent invisibles pour lui. Toute la famille les voit, sauf la personne concernée.'
+	String get body => 'Les idées notées pour quelqu\'un restent invisibles pour lui. Toute la famille les voit, sauf la personne concernée.';
+}
+
+// Path: onboarding.noDuplicate
+class Translations$onboarding$noDuplicate$fr {
+	Translations$onboarding$noDuplicate$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Plus jamais de doublon'
+	String get title => 'Plus jamais de doublon';
+
+	/// fr: 'Quand quelqu'un réserve un cadeau, la famille est prévenue. Chacun sait ce qui est déjà pris.'
+	String get body => 'Quand quelqu\'un réserve un cadeau, la famille est prévenue. Chacun sait ce qui est déjà pris.';
+}
+
 // Path: profileSetup.errors
 class Translations$profileSetup$errors$fr {
 	Translations$profileSetup$errors$fr.internal(this._root);
@@ -490,6 +560,16 @@ extension on Translations {
 			'common.error.userDisabled' => 'Ce compte a été désactivé.',
 			'common.error.otherProvider' => 'Ce compte utilise une autre méthode de connexion.',
 			'common.validation.required' => 'Ce champ est obligatoire.',
+			'onboarding.idea.title' => 'Note l\'idée avant d\'oublier',
+			'onboarding.idea.body' => 'Un proche parle d\'un livre ou d\'un jouet qui lui plaît ? Note l\'idée en quelques secondes : un texte, un lien ou une photo.',
+			'onboarding.surprise.title' => 'Chut, c\'est une surprise',
+			'onboarding.surprise.body' => 'Les idées notées pour quelqu\'un restent invisibles pour lui. Toute la famille les voit, sauf la personne concernée.',
+			'onboarding.noDuplicate.title' => 'Plus jamais de doublon',
+			'onboarding.noDuplicate.body' => 'Quand quelqu\'un réserve un cadeau, la famille est prévenue. Chacun sait ce qui est déjà pris.',
+			'onboarding.next' => 'Suivant',
+			'onboarding.skip' => 'Passer',
+			'onboarding.register' => 'Créer mon compte',
+			'onboarding.signIn' => 'J\'ai déjà un compte',
 			'profileSetup.title' => 'Faisons connaissance',
 			'profileSetup.subtitle' => 'Ta famille te reconnaîtra plus facilement.',
 			'profileSetup.name' => 'Prénom',

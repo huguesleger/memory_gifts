@@ -10,6 +10,10 @@ class SessionLoading extends SessionState {
   const SessionLoading();
 }
 
+class SessionNeedsOnboarding extends SessionState {
+  const SessionNeedsOnboarding();
+}
+
 class SessionSignedOut extends SessionState {
   const SessionSignedOut();
 }

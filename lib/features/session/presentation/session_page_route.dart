@@ -8,6 +8,7 @@ import 'package:memory_gifts/features/session/presentation/widgets/pending_scree
 import 'package:memory_gifts/features/session/presentation/widgets/session_error_screen.dart';
 import 'package:memory_gifts/features/session/presentation/widgets/splash_screen.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/features/onboarding/presentation/onboarding_page_route.dart';
 import 'package:memory_gifts/features/welcome/presentation/welcome_page_route.dart';
 
 class SessionPageRoute extends StatelessWidget {
@@ -21,6 +22,7 @@ class SessionPageRoute extends StatelessWidget {
         listener: (_, _) => popToRoot(),
         builder: (context, state) => switch (state) {
           SessionLoading() => const SplashScreen(),
+          SessionNeedsOnboarding() => const OnboardingPageRoute(),
           SessionSignedOut() => const WelcomePageRoute(),
           SessionNeedsProfile(:final authUser) => ProfileSetupPageRoute(
             authUser: authUser,

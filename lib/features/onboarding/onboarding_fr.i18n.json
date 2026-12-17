@@ -1,0 +1,18 @@
+{
+  "idea": {
+    "title": "Note l'idée avant d'oublier",
+    "body": "Un proche parle d'un livre ou d'un jouet qui lui plaît ? Note l'idée en quelques secondes : un texte, un lien ou une photo."
+  },
+  "surprise": {
+    "title": "Chut, c'est une surprise",
+    "body": "Les idées notées pour quelqu'un restent invisibles pour lui. Toute la famille les voit, sauf la personne concernée."
+  },
+  "noDuplicate": {
+    "title": "Plus jamais de doublon",
+    "body": "Quand quelqu'un réserve un cadeau, la famille est prévenue. Chacun sait ce qui est déjà pris."
+  },
+  "next": "Suivant",
+  "skip": "Passer",
+  "register": "Créer mon compte",
+  "signIn": "J'ai déjà un compte"
+}

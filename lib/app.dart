@@ -9,6 +9,8 @@ import 'package:memory_gifts/core/util/navigation/app_route_observer.dart';
 import 'package:memory_gifts/features/auth/data/firebase_auth_repository.dart';
 import 'package:memory_gifts/features/auth/domain/repository/auth_repository.dart';
 import 'package:memory_gifts/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:memory_gifts/features/onboarding/data/shared_preferences_onboarding_repository.dart';
+import 'package:memory_gifts/features/onboarding/domain/repository/onboarding_repository.dart';
 import 'package:memory_gifts/features/profile/data/firestore_profile_repository.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
@@ -27,6 +29,9 @@ class MyApp extends StatelessWidget {
       RepositoryProvider<ProfileRepository>(
         create: (_) => FirestoreProfileRepository(),
       ),
+      RepositoryProvider<OnboardingRepository>(
+        create: (_) => SharedPreferencesOnboardingRepository(),
+      ),
       RepositoryProvider(create: (_) => ImagePickerService()),
     ],
     child: MultiBlocProvider(
@@ -35,6 +40,7 @@ class MyApp extends StatelessWidget {
           create: (context) => SessionCubit(
             authRepository: context.read<AuthRepository>(),
             profileRepository: context.read<ProfileRepository>(),
+            onboardingRepository: context.read<OnboardingRepository>(),
           )..start(),
         ),
         BlocProvider(
