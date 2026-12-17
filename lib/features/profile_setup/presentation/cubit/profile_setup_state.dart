@@ -25,32 +25,25 @@ class ProfileSetupState {
   const ProfileSetupState({
     required this.displayName,
     this.photo = const None(),
-    this.day = const None(),
-    this.month = const None(),
-    this.year = const None(),
+    this.birthday = const None(),
     this.status = const ProfileSetupEditing(),
   });
 
   final String displayName;
   final Option<Uint8List> photo;
-  final Option<int> day;
-  final Option<int> month;
-  final Option<int> year;
+  final Option<DateTime> birthday;
   final ProfileSetupStatus status;
 
+  bool get isSubmitting => status is ProfileSetupSubmitting;
+
   ProfileSetupState copyWith({
-    String? displayName,
     Option<Uint8List>? photo,
-    Option<int>? day,
-    Option<int>? month,
-    Option<int>? year,
+    Option<DateTime>? birthday,
     ProfileSetupStatus? status,
   }) => ProfileSetupState(
-    displayName: displayName ?? this.displayName,
+    displayName: displayName,
     photo: photo ?? this.photo,
-    day: day ?? this.day,
-    month: month ?? this.month,
-    year: year ?? this.year,
+    birthday: birthday ?? this.birthday,
     status: status ?? const ProfileSetupEditing(),
   );
 }

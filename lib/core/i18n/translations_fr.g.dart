@@ -98,6 +98,12 @@ class Translations$common$fr {
 	late final Translations$common$status$fr status = Translations$common$status$fr.internal(_root);
 	late final Translations$common$error$fr error = Translations$common$error$fr.internal(_root);
 	late final Translations$common$validation$fr validation = Translations$common$validation$fr.internal(_root);
+
+	/// fr: 'Étape ${step} sur ${total} · ${label}'
+	String setupStep({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} · ${label}';
+
+	/// fr: 'Plus tard'
+	String get later => 'Plus tard';
 }
 
 // Path: onboarding
@@ -132,17 +138,23 @@ class Translations$profileSetup$fr {
 
 	// Translations
 
-	/// fr: 'Faisons connaissance'
-	String get title => 'Faisons connaissance';
+	/// fr: 'Ton profil'
+	String get step => 'Ton profil';
 
-	/// fr: 'Ta famille te reconnaîtra plus facilement.'
-	String get subtitle => 'Ta famille te reconnaîtra plus facilement.';
+	/// fr: 'Ravi de te rencontrer, ${name} !'
+	String title({required Object name}) => 'Ravi de te rencontrer, ${name} !';
 
-	/// fr: 'Prénom'
-	String get name => 'Prénom';
+	/// fr: 'Ravi de te rencontrer !'
+	String get titleAnonymous => 'Ravi de te rencontrer !';
+
+	/// fr: 'Une photo et ta date d'anniversaire, et ta famille te reconnaîtra tout de suite.'
+	String get subtitle => 'Une photo et ta date d\'anniversaire, et ta famille te reconnaîtra tout de suite.';
 
 	/// fr: 'Ajouter une photo'
 	String get photo => 'Ajouter une photo';
+
+	/// fr: 'Changer la photo'
+	String get changePhoto => 'Changer la photo';
 
 	/// fr: 'Prendre une photo'
 	String get camera => 'Prendre une photo';
@@ -150,23 +162,29 @@ class Translations$profileSetup$fr {
 	/// fr: 'Choisir dans la galerie'
 	String get gallery => 'Choisir dans la galerie';
 
-	/// fr: 'Date d'anniversaire'
-	String get birthday => 'Date d\'anniversaire';
+	/// fr: 'Ta date d'anniversaire'
+	String get birthday => 'Ta date d\'anniversaire';
 
-	/// fr: 'Pour que ta famille pense à toi. L'année est facultative.'
-	String get birthdayHint => 'Pour que ta famille pense à toi. L\'année est facultative.';
+	/// fr: 'JJ / MM / AAAA'
+	String get birthdayHint => 'JJ / MM / AAAA';
 
-	/// fr: 'Jour'
-	String get day => 'Jour';
+	/// fr: 'Ta famille sera prévenue un mois avant, pour avoir le temps de te trouver un beau cadeau.'
+	String get reminder => 'Ta famille sera prévenue un mois avant, pour avoir le temps de te trouver un beau cadeau.';
 
-	/// fr: 'Mois'
-	String get month => 'Mois';
+	/// fr: 'Continuer'
+	String get submit => 'Continuer';
 
-	/// fr: 'Année'
-	String get year => 'Année';
+	/// fr: 'Annuler'
+	String get cancel => 'Annuler';
 
-	/// fr: 'C'est parti'
-	String get submit => 'C\'est parti';
+	/// fr: 'Valider'
+	String get confirm => 'Valider';
+
+	/// fr: 'Mois précédent'
+	String get previousMonth => 'Mois précédent';
+
+	/// fr: 'Mois suivant'
+	String get nextMonth => 'Mois suivant';
 
 	late final Translations$profileSetup$errors$fr errors = Translations$profileSetup$errors$fr.internal(_root);
 	List<String> get months => [
@@ -182,6 +200,15 @@ class Translations$profileSetup$fr {
 		'Octobre',
 		'Novembre',
 		'Décembre',
+	];
+	List<String> get weekdays => [
+		'L',
+		'M',
+		'M',
+		'J',
+		'V',
+		'S',
+		'D',
 	];
 }
 
@@ -459,15 +486,6 @@ class Translations$profileSetup$errors$fr {
 
 	// Translations
 
-	/// fr: 'Indique le jour et le mois de ton anniversaire.'
-	String get incompleteBirthday => 'Indique le jour et le mois de ton anniversaire.';
-
-	/// fr: 'Cette date n'existe pas.'
-	String get invalidBirthday => 'Cette date n\'existe pas.';
-
-	/// fr: 'Cette année ne semble pas valide.'
-	String get invalidYear => 'Cette année ne semble pas valide.';
-
 	/// fr: 'Indique ton prénom.'
 	String get nameRequired => 'Indique ton prénom.';
 }
@@ -560,6 +578,8 @@ extension on Translations {
 			'common.error.userDisabled' => 'Ce compte a été désactivé.',
 			'common.error.otherProvider' => 'Ce compte utilise une autre méthode de connexion.',
 			'common.validation.required' => 'Ce champ est obligatoire.',
+			'common.setupStep' => ({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} · ${label}',
+			'common.later' => 'Plus tard',
 			'onboarding.idea.title' => 'Note l\'idée avant d\'oublier',
 			'onboarding.idea.body' => 'Un proche parle d\'un livre ou d\'un jouet qui lui plaît ? Note l\'idée en quelques secondes : un texte, un lien ou une photo.',
 			'onboarding.surprise.title' => 'Chut, c\'est une surprise',
@@ -570,21 +590,22 @@ extension on Translations {
 			'onboarding.skip' => 'Passer',
 			'onboarding.register' => 'Créer mon compte',
 			'onboarding.signIn' => 'J\'ai déjà un compte',
-			'profileSetup.title' => 'Faisons connaissance',
-			'profileSetup.subtitle' => 'Ta famille te reconnaîtra plus facilement.',
-			'profileSetup.name' => 'Prénom',
+			'profileSetup.step' => 'Ton profil',
+			'profileSetup.title' => ({required Object name}) => 'Ravi de te rencontrer, ${name} !',
+			'profileSetup.titleAnonymous' => 'Ravi de te rencontrer !',
+			'profileSetup.subtitle' => 'Une photo et ta date d\'anniversaire, et ta famille te reconnaîtra tout de suite.',
 			'profileSetup.photo' => 'Ajouter une photo',
+			'profileSetup.changePhoto' => 'Changer la photo',
 			'profileSetup.camera' => 'Prendre une photo',
 			'profileSetup.gallery' => 'Choisir dans la galerie',
-			'profileSetup.birthday' => 'Date d\'anniversaire',
-			'profileSetup.birthdayHint' => 'Pour que ta famille pense à toi. L\'année est facultative.',
-			'profileSetup.day' => 'Jour',
-			'profileSetup.month' => 'Mois',
-			'profileSetup.year' => 'Année',
-			'profileSetup.submit' => 'C\'est parti',
-			'profileSetup.errors.incompleteBirthday' => 'Indique le jour et le mois de ton anniversaire.',
-			'profileSetup.errors.invalidBirthday' => 'Cette date n\'existe pas.',
-			'profileSetup.errors.invalidYear' => 'Cette année ne semble pas valide.',
+			'profileSetup.birthday' => 'Ta date d\'anniversaire',
+			'profileSetup.birthdayHint' => 'JJ / MM / AAAA',
+			'profileSetup.reminder' => 'Ta famille sera prévenue un mois avant, pour avoir le temps de te trouver un beau cadeau.',
+			'profileSetup.submit' => 'Continuer',
+			'profileSetup.cancel' => 'Annuler',
+			'profileSetup.confirm' => 'Valider',
+			'profileSetup.previousMonth' => 'Mois précédent',
+			'profileSetup.nextMonth' => 'Mois suivant',
 			'profileSetup.errors.nameRequired' => 'Indique ton prénom.',
 			'profileSetup.months.0' => 'Janvier',
 			'profileSetup.months.1' => 'Février',
@@ -598,6 +619,13 @@ extension on Translations {
 			'profileSetup.months.9' => 'Octobre',
 			'profileSetup.months.10' => 'Novembre',
 			'profileSetup.months.11' => 'Décembre',
+			'profileSetup.weekdays.0' => 'L',
+			'profileSetup.weekdays.1' => 'M',
+			'profileSetup.weekdays.2' => 'M',
+			'profileSetup.weekdays.3' => 'J',
+			'profileSetup.weekdays.4' => 'V',
+			'profileSetup.weekdays.5' => 'S',
+			'profileSetup.weekdays.6' => 'D',
 			'session.needsGroupTitle' => ({required Object name}) => 'Bienvenue ${name} !',
 			'session.needsGroupMessage' => 'Prochaine étape : rejoindre ou créer un groupe familial.',
 			'session.readyTitle' => ({required Object name}) => 'Bonjour ${name}',

@@ -1,20 +1,21 @@
 {
-  "title": "Faisons connaissance",
-  "subtitle": "Ta famille te reconnaîtra plus facilement.",
-  "name": "Prénom",
+  "step": "Ton profil",
+  "title": "Ravi de te rencontrer, ${name} !",
+  "titleAnonymous": "Ravi de te rencontrer !",
+  "subtitle": "Une photo et ta date d'anniversaire, et ta famille te reconnaîtra tout de suite.",
   "photo": "Ajouter une photo",
+  "changePhoto": "Changer la photo",
   "camera": "Prendre une photo",
   "gallery": "Choisir dans la galerie",
-  "birthday": "Date d'anniversaire",
-  "birthdayHint": "Pour que ta famille pense à toi. L'année est facultative.",
-  "day": "Jour",
-  "month": "Mois",
-  "year": "Année",
-  "submit": "C'est parti",
+  "birthday": "Ta date d'anniversaire",
+  "birthdayHint": "JJ / MM / AAAA",
+  "reminder": "Ta famille sera prévenue un mois avant, pour avoir le temps de te trouver un beau cadeau.",
+  "submit": "Continuer",
+  "cancel": "Annuler",
+  "confirm": "Valider",
+  "previousMonth": "Mois précédent",
+  "nextMonth": "Mois suivant",
   "errors": {
-    "incompleteBirthday": "Indique le jour et le mois de ton anniversaire.",
-    "invalidBirthday": "Cette date n'existe pas.",
-    "invalidYear": "Cette année ne semble pas valide.",
     "nameRequired": "Indique ton prénom."
   },
   "months": [
@@ -30,5 +31,14 @@
     "Octobre",
     "Novembre",
     "Décembre"
+  ],
+  "weekdays": [
+    "L",
+    "M",
+    "M",
+    "J",
+    "V",
+    "S",
+    "D"
   ]
 }

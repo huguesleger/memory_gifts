@@ -2,9 +2,10 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
-import 'package:memory_gifts/core/theme/app_typo.dart';
+import 'package:memory_gifts/features/profile_setup/presentation/widgets/avatar_preview.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/widgets/photo_source_sheet.dart';
 
 class AvatarPicker extends StatelessWidget {
@@ -13,30 +14,25 @@ class AvatarPicker extends StatelessWidget {
   final Option<Uint8List> photo;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: GestureDetector(
-      onTap: () => showPhotoSourceSheet(context),
-      child: Column(
-        children: [
-          CircleAvatar(
-            radius: 52,
-            backgroundColor: AppColors.violet100,
-            foregroundImage: photo
-                .map<ImageProvider>(MemoryImage.new)
-                .toNullable(),
-            child: const Icon(
-              Icons.add_a_photo_outlined,
-              color: AppColors.violet600,
-              size: 32,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            t.profileSetup.photo,
-            style: AppTypo.body.copyWith(color: AppColors.violet700),
-          ),
-        ],
+  Widget build(BuildContext context) => Column(
+    children: [
+      GestureDetector(
+        onTap: () => showPhotoSourceSheet(context),
+        child: AvatarPreview(photo: photo),
       ),
-    ),
+      TextButton(
+        onPressed: () => showPhotoSourceSheet(context),
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.violet600,
+          textStyle: GoogleFonts.inter(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        child: Text(
+          photo.isSome() ? t.profileSetup.changePhoto : t.profileSetup.photo,
+        ),
+      ),
+    ],
   );
 }

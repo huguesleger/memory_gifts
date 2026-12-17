@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
-import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_button.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/cubit/profile_setup_cubit.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/cubit/profile_setup_state.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/widgets/avatar_picker.dart';
-import 'package:memory_gifts/features/profile_setup/presentation/widgets/birthday_fields.dart';
-import 'package:memory_gifts/features/profile_setup/presentation/widgets/name_field.dart';
+import 'package:memory_gifts/features/profile_setup/presentation/widgets/birthday_field.dart';
+import 'package:memory_gifts/features/profile_setup/presentation/widgets/birthday_reminder_note.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/widgets/profile_setup_header.dart';
 
 class ProfileSetupScreen extends StatelessWidget {
@@ -19,21 +19,29 @@ class ProfileSetupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: ListView(
-        padding: AppSpacing.paddingAll,
+      child: Column(
         children: [
-          const ProfileSetupHeader(),
-          const SizedBox(height: AppSpacing.l),
-          AvatarPicker(photo: state.photo),
-          const SizedBox(height: AppSpacing.l),
-          NameField(initialValue: state.displayName),
-          const SizedBox(height: AppSpacing.l),
-          BirthdayFields(state: state),
-          const SizedBox(height: AppSpacing.xl),
-          AppButton.primary(
-            label: t.profileSetup.submit,
-            isLoading: state.status is ProfileSetupSubmitting,
-            onPressed: Some(context.read<ProfileSetupCubit>().submit),
+          Expanded(
+            child: ListView(
+              padding: AppSpacing.paddingAll,
+              children: [
+                ProfileSetupHeader(state: state),
+                const SizedBox(height: AppSpacing.xl),
+                AvatarPicker(photo: state.photo),
+                const SizedBox(height: AppSpacing.xl),
+                BirthdayField(birthday: state.birthday),
+                const SizedBox(height: AppSpacing.m),
+                const BirthdayReminderNote(),
+              ],
+            ),
+          ),
+          Padding(
+            padding: AppSpacing.paddingAll,
+            child: AppButton.primary(
+              label: t.profileSetup.submit,
+              isLoading: state.isSubmitting,
+              onPressed: Some(context.read<ProfileSetupCubit>().submit),
+            ),
           ),
         ],
       ),

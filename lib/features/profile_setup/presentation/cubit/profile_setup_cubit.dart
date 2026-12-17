@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -28,14 +30,8 @@ class ProfileSetupCubit extends SafeCubit<ProfileSetupState> {
   final ProfileRepository _profileRepository;
   final ImagePickerService _imagePicker;
 
-  void updateName(String name) => emit(state.copyWith(displayName: name));
-
-  void updateDay(Option<int> day) => emit(state.copyWith(day: day));
-
-  void updateMonth(Option<int> month) => emit(state.copyWith(month: month));
-
-  void updateYear(String year) =>
-      emit(state.copyWith(year: Option.fromNullable(int.tryParse(year))));
+  void updateBirthday(DateTime birthday) =>
+      emit(state.copyWith(birthday: Some(birthday)));
 
   void pickPhoto(PhotoSource source) => _imagePicker
       .pick(source, maxWidth: ImagePickerService.avatarWidth)
@@ -49,9 +45,24 @@ class ProfileSetupCubit extends SafeCubit<ProfileSetupState> {
       .map(emit)
       .run();
 
-  void submit() {
+  void submit() => _createProfile(photo: state.photo, birthday: state.birthday);
+
+  void skip() => _createProfile(photo: const None(), birthday: const None());
+
+  void _createProfile({
+    required Option<Uint8List> photo,
+    required Option<DateTime> birthday,
+  }) {
     emit(state.copyWith(status: const ProfileSetupSubmitting()));
-    _validatedDraft()
+    _validatedName()
+        .map(
+          (name) => ProfileDraft(
+            uid: authUser.uid,
+            displayName: name,
+            photo: photo,
+            birthday: birthday.map(_toBirthday),
+          ),
+        )
         .toTaskEither()
         .flatMap(_profileRepository.createProfile)
         .match(
@@ -62,42 +73,10 @@ class ProfileSetupCubit extends SafeCubit<ProfileSetupState> {
         .run();
   }
 
-  Either<Failure, ProfileDraft> _validatedDraft() => _validatedName()
-      .flatMap((_) => _validatedBirthday())
-      .map(
-        (birthday) => ProfileDraft(
-          uid: authUser.uid,
-          displayName: state.displayName.trim(),
-          photo: state.photo,
-          birthday: birthday,
-        ),
-      );
-
   Either<Failure, String> _validatedName() => state.displayName.trim().isEmpty
       ? Left(ValidationFailure(t.profileSetup.errors.nameRequired))
       : Right(state.displayName.trim());
 
-  Either<Failure, Option<Birthday>> _validatedBirthday() =>
-      switch ((state.day, state.month)) {
-        (None(), None()) => const Right(None()),
-        (Some(value: final day), Some(value: final month)) =>
-          _isValidDate(day, month)
-              ? _validatedYear().map(
-                  (year) => Some(Birthday(day: day, month: month, year: year)),
-                )
-              : Left(ValidationFailure(t.profileSetup.errors.invalidBirthday)),
-        (Some(), None()) || (None(), Some()) => Left(
-          ValidationFailure(t.profileSetup.errors.incompleteBirthday),
-        ),
-      };
-
-  Either<Failure, Option<int>> _validatedYear() => state.year.match(
-    () => const Right(None()),
-    (year) => year >= 1900 && year <= DateTime.now().year
-        ? Right(Some(year))
-        : Left(ValidationFailure(t.profileSetup.errors.invalidYear)),
-  );
-
-  bool _isValidDate(int day, int month) =>
-      DateTime(2000, month, day).month == month;
+  Birthday _toBirthday(DateTime date) =>
+      Birthday(day: date.day, month: date.month, year: Some(date.year));
 }

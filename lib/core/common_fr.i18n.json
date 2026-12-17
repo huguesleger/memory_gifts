@@ -22,5 +22,7 @@
   },
   "validation": {
     "required": "Ce champ est obligatoire."
-  }
+  },
+  "setupStep": "Étape ${step} sur ${total} · ${label}",
+  "later": "Plus tard"
 }
