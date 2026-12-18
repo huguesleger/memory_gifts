@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
-import 'package:memory_gifts/features/profile_setup/presentation/widgets/dashed_circle_painter.dart';
+import 'package:memory_gifts/core/widgets/dashed/dashed_border_painter.dart';
 
 class AvatarPreview extends StatelessWidget {
   const AvatarPreview({super.key, required this.photo});
@@ -21,9 +21,13 @@ class AvatarPreview extends StatelessWidget {
         Positioned.fill(
           child: photo.match(
             () => const CustomPaint(
-              painter: DashedCirclePainter(
+              painter: DashedBorderPainter(
                 color: AppColors.violet300,
                 fill: AppColors.violet100,
+                radius: _size / 2,
+                strokeWidth: 3,
+                dash: 9,
+                gap: 7,
               ),
               child: Icon(
                 Icons.person_outline_rounded,

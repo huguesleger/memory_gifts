@@ -1,6 +1,4 @@
 {
-  "needsGroupTitle": "Bienvenue $name !",
-  "needsGroupMessage": "Prochaine étape : rejoindre ou créer un groupe familial.",
   "readyTitle": "Bonjour $name",
   "readyMessage": "L'accueil arrive bientôt."
 }

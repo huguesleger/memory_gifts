@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
+import 'package:memory_gifts/features/group_setup/presentation/choice/group_choice_page_route.dart';
+import 'package:memory_gifts/features/group_setup/presentation/group_ready/group_ready_page_route.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/profile_setup_page_route.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_state.dart';
@@ -27,10 +29,8 @@ class SessionPageRoute extends StatelessWidget {
           SessionNeedsProfile(:final authUser) => ProfileSetupPageRoute(
             authUser: authUser,
           ),
-          SessionNeedsGroup(:final user) => PendingScreen(
-            title: t.session.needsGroupTitle(name: user.displayName),
-            message: t.session.needsGroupMessage,
-          ),
+          SessionNeedsGroup() => const GroupChoicePageRoute(),
+          SessionGroupJoined(:final user) => GroupReadyPageRoute(user: user),
           SessionReady(:final user) => PendingScreen(
             title: t.session.readyTitle(name: user.displayName),
             message: t.session.readyMessage,

@@ -43,6 +43,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
+	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
 	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
 	late final Translations$session$fr session = Translations$session$fr.internal(_root);
@@ -104,6 +105,29 @@ class Translations$common$fr {
 
 	/// fr: 'Plus tard'
 	String get later => 'Plus tard';
+
+	/// fr: 'Étape ${step} sur ${total}'
+	String setupStepShort({required Object step, required Object total}) => 'Étape ${step} sur ${total}';
+
+	/// fr: 'Retour'
+	String get back => 'Retour';
+}
+
+// Path: groupSetup
+class Translations$groupSetup$fr {
+	Translations$groupSetup$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ta famille'
+	String get step => 'Ta famille';
+
+	late final Translations$groupSetup$choice$fr choice = Translations$groupSetup$choice$fr.internal(_root);
+	late final Translations$groupSetup$create$fr create = Translations$groupSetup$create$fr.internal(_root);
+	late final Translations$groupSetup$join$fr join = Translations$groupSetup$join$fr.internal(_root);
+	late final Translations$groupSetup$ready$fr ready = Translations$groupSetup$ready$fr.internal(_root);
 }
 
 // Path: onboarding
@@ -219,12 +243,6 @@ class Translations$session$fr {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-
-	/// fr: 'Bienvenue $name !'
-	String needsGroupTitle({required Object name}) => 'Bienvenue ${name} !';
-
-	/// fr: 'Prochaine étape : rejoindre ou créer un groupe familial.'
-	String get needsGroupMessage => 'Prochaine étape : rejoindre ou créer un groupe familial.';
 
 	/// fr: 'Bonjour $name'
 	String readyTitle({required Object name}) => 'Bonjour ${name}';
@@ -433,6 +451,149 @@ class Translations$common$validation$fr {
 	String get required => 'Ce champ est obligatoire.';
 }
 
+// Path: groupSetup.choice
+class Translations$groupSetup$choice$fr {
+	Translations$groupSetup$choice$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ta famille sur MemoryGifts'
+	String get title => 'Ta famille sur MemoryGifts';
+
+	/// fr: 'Les idées cadeaux se partagent au sein d'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.'
+	String get subtitle => 'Les idées cadeaux se partagent au sein d\'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.';
+
+	/// fr: 'Créer un groupe'
+	String get createTitle => 'Créer un groupe';
+
+	/// fr: 'Tu es le premier de ta famille sur l'app ? Crée le groupe et invite les autres.'
+	String get createBody => 'Tu es le premier de ta famille sur l\'app ? Crée le groupe et invite les autres.';
+
+	/// fr: 'Rejoindre avec un code'
+	String get joinTitle => 'Rejoindre avec un code';
+
+	/// fr: 'Un proche t'a envoyé un code à 6 caractères ? Entre-le pour rejoindre sa famille.'
+	String get joinBody => 'Un proche t\'a envoyé un code à 6 caractères ? Entre-le pour rejoindre sa famille.';
+
+	/// fr: 'Tu pourras faire partie de plusieurs groupes, par exemple ta famille et ta belle-famille.'
+	String get note => 'Tu pourras faire partie de plusieurs groupes, par exemple ta famille et ta belle-famille.';
+}
+
+// Path: groupSetup.create
+class Translations$groupSetup$create$fr {
+	Translations$groupSetup$create$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Comment s'appelle ta famille ?'
+	String get title => 'Comment s\'appelle ta famille ?';
+
+	/// fr: 'C'est le nom que verront tous les membres du groupe.'
+	String get subtitle => 'C\'est le nom que verront tous les membres du groupe.';
+
+	/// fr: 'Nom du groupe'
+	String get label => 'Nom du groupe';
+
+	/// fr: 'Famille Martin'
+	String get hint => 'Famille Martin';
+
+	/// fr: 'Suggestions'
+	String get suggestionsLabel => 'Suggestions';
+
+	List<String> get suggestions => [
+		'Ma famille',
+		'Côté papa',
+		'Côté maman',
+		'Belle-famille',
+	];
+
+	/// fr: 'Créer le groupe'
+	String get submit => 'Créer le groupe';
+}
+
+// Path: groupSetup.join
+class Translations$groupSetup$join$fr {
+	Translations$groupSetup$join$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Entre le code de ta famille'
+	String get title => 'Entre le code de ta famille';
+
+	/// fr: 'Demande-le à un proche déjà inscrit : il le trouve dans l'onglet Groupes de son app.'
+	String get subtitle => 'Demande-le à un proche déjà inscrit : il le trouve dans l\'onglet Groupes de son app.';
+
+	/// fr: '6 caractères, lettres et chiffres.'
+	String get hint => '6 caractères, lettres et chiffres.';
+
+	/// fr: 'Le nom de la famille s'affichera ici dès que le code sera complet.'
+	String get previewIdle => 'Le nom de la famille s\'affichera ici dès que le code sera complet.';
+
+	/// fr: 'Recherche de la famille…'
+	String get previewLoading => 'Recherche de la famille…';
+
+	/// fr: 'Famille trouvée'
+	String get previewFound => 'Famille trouvée';
+
+	/// fr: 'Rejoindre la famille'
+	String get submit => 'Rejoindre la famille';
+}
+
+// Path: groupSetup.ready
+class Translations$groupSetup$ready$fr {
+	Translations$groupSetup$ready$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ton groupe est prêt !'
+	String get createdTitle => 'Ton groupe est prêt !';
+
+	/// fr: 'Bienvenue dans la famille !'
+	String get joinedTitle => 'Bienvenue dans la famille !';
+
+	/// fr: '${name} a été créée. Partage ce code avec tes proches pour qu'ils te rejoignent.'
+	TextSpan created({required InlineSpan name}) => TextSpan(children: [
+		name,
+		const TextSpan(text: ' a été créée. Partage ce code avec tes proches pour qu\'ils te rejoignent.'),
+	]);
+
+	/// fr: 'Tu as rejoint ${name}. Partage ce code pour inviter d'autres proches.'
+	TextSpan joined({required InlineSpan name}) => TextSpan(children: [
+		const TextSpan(text: 'Tu as rejoint '),
+		name,
+		const TextSpan(text: '. Partage ce code pour inviter d\'autres proches.'),
+	]);
+
+	/// fr: 'Code du groupe'
+	String get codeLabel => 'Code du groupe';
+
+	/// fr: 'Copier'
+	String get copy => 'Copier';
+
+	/// fr: 'Code copié'
+	String get copied => 'Code copié';
+
+	/// fr: 'Tu le retrouveras à tout moment dans l'onglet Groupes.'
+	String get note => 'Tu le retrouveras à tout moment dans l\'onglet Groupes.';
+
+	/// fr: 'Partager le code'
+	String get share => 'Partager le code';
+
+	/// fr: 'Rejoins la famille « ${name} » sur MemoryGifts avec le code ${code}.'
+	String shareMessage({required Object name, required Object code}) => 'Rejoins la famille « ${name} » sur MemoryGifts avec le code ${code}.';
+
+	/// fr: 'Continuer'
+	String get done => 'Continuer';
+}
+
 // Path: onboarding.idea
 class Translations$onboarding$idea$fr {
 	Translations$onboarding$idea$fr.internal(this._root);
@@ -580,6 +741,44 @@ extension on Translations {
 			'common.validation.required' => 'Ce champ est obligatoire.',
 			'common.setupStep' => ({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} · ${label}',
 			'common.later' => 'Plus tard',
+			'common.setupStepShort' => ({required Object step, required Object total}) => 'Étape ${step} sur ${total}',
+			'common.back' => 'Retour',
+			'groupSetup.step' => 'Ta famille',
+			'groupSetup.choice.title' => 'Ta famille sur MemoryGifts',
+			'groupSetup.choice.subtitle' => 'Les idées cadeaux se partagent au sein d\'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.',
+			'groupSetup.choice.createTitle' => 'Créer un groupe',
+			'groupSetup.choice.createBody' => 'Tu es le premier de ta famille sur l\'app ? Crée le groupe et invite les autres.',
+			'groupSetup.choice.joinTitle' => 'Rejoindre avec un code',
+			'groupSetup.choice.joinBody' => 'Un proche t\'a envoyé un code à 6 caractères ? Entre-le pour rejoindre sa famille.',
+			'groupSetup.choice.note' => 'Tu pourras faire partie de plusieurs groupes, par exemple ta famille et ta belle-famille.',
+			'groupSetup.create.title' => 'Comment s\'appelle ta famille ?',
+			'groupSetup.create.subtitle' => 'C\'est le nom que verront tous les membres du groupe.',
+			'groupSetup.create.label' => 'Nom du groupe',
+			'groupSetup.create.hint' => 'Famille Martin',
+			'groupSetup.create.suggestionsLabel' => 'Suggestions',
+			'groupSetup.create.suggestions.0' => 'Ma famille',
+			'groupSetup.create.suggestions.1' => 'Côté papa',
+			'groupSetup.create.suggestions.2' => 'Côté maman',
+			'groupSetup.create.suggestions.3' => 'Belle-famille',
+			'groupSetup.create.submit' => 'Créer le groupe',
+			'groupSetup.join.title' => 'Entre le code de ta famille',
+			'groupSetup.join.subtitle' => 'Demande-le à un proche déjà inscrit : il le trouve dans l\'onglet Groupes de son app.',
+			'groupSetup.join.hint' => '6 caractères, lettres et chiffres.',
+			'groupSetup.join.previewIdle' => 'Le nom de la famille s\'affichera ici dès que le code sera complet.',
+			'groupSetup.join.previewLoading' => 'Recherche de la famille…',
+			'groupSetup.join.previewFound' => 'Famille trouvée',
+			'groupSetup.join.submit' => 'Rejoindre la famille',
+			'groupSetup.ready.createdTitle' => 'Ton groupe est prêt !',
+			'groupSetup.ready.joinedTitle' => 'Bienvenue dans la famille !',
+			'groupSetup.ready.created' => ({required InlineSpan name}) => TextSpan(children: [ name, const TextSpan(text: ' a été créée. Partage ce code avec tes proches pour qu\'ils te rejoignent.'), ]), 
+			'groupSetup.ready.joined' => ({required InlineSpan name}) => TextSpan(children: [ const TextSpan(text: 'Tu as rejoint '), name, const TextSpan(text: '. Partage ce code pour inviter d\'autres proches.'), ]), 
+			'groupSetup.ready.codeLabel' => 'Code du groupe',
+			'groupSetup.ready.copy' => 'Copier',
+			'groupSetup.ready.copied' => 'Code copié',
+			'groupSetup.ready.note' => 'Tu le retrouveras à tout moment dans l\'onglet Groupes.',
+			'groupSetup.ready.share' => 'Partager le code',
+			'groupSetup.ready.shareMessage' => ({required Object name, required Object code}) => 'Rejoins la famille « ${name} » sur MemoryGifts avec le code ${code}.',
+			'groupSetup.ready.done' => 'Continuer',
 			'onboarding.idea.title' => 'Note l\'idée avant d\'oublier',
 			'onboarding.idea.body' => 'Un proche parle d\'un livre ou d\'un jouet qui lui plaît ? Note l\'idée en quelques secondes : un texte, un lien ou une photo.',
 			'onboarding.surprise.title' => 'Chut, c\'est une surprise',
@@ -626,8 +825,6 @@ extension on Translations {
 			'profileSetup.weekdays.4' => 'V',
 			'profileSetup.weekdays.5' => 'S',
 			'profileSetup.weekdays.6' => 'D',
-			'session.needsGroupTitle' => ({required Object name}) => 'Bienvenue ${name} !',
-			'session.needsGroupMessage' => 'Prochaine étape : rejoindre ou créer un groupe familial.',
 			'session.readyTitle' => ({required Object name}) => 'Bonjour ${name}',
 			'session.readyMessage' => 'L\'accueil arrive bientôt.',
 			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',

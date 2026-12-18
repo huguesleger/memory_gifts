@@ -1,0 +1,48 @@
+{
+  "step": "Ta famille",
+  "choice": {
+    "title": "Ta famille sur MemoryGifts",
+    "subtitle": "Les idées cadeaux se partagent au sein d'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.",
+    "createTitle": "Créer un groupe",
+    "createBody": "Tu es le premier de ta famille sur l'app ? Crée le groupe et invite les autres.",
+    "joinTitle": "Rejoindre avec un code",
+    "joinBody": "Un proche t'a envoyé un code à 6 caractères ? Entre-le pour rejoindre sa famille.",
+    "note": "Tu pourras faire partie de plusieurs groupes, par exemple ta famille et ta belle-famille."
+  },
+  "create": {
+    "title": "Comment s'appelle ta famille ?",
+    "subtitle": "C'est le nom que verront tous les membres du groupe.",
+    "label": "Nom du groupe",
+    "hint": "Famille Martin",
+    "suggestionsLabel": "Suggestions",
+    "suggestions": [
+      "Ma famille",
+      "Côté papa",
+      "Côté maman",
+      "Belle-famille"
+    ],
+    "submit": "Créer le groupe"
+  },
+  "join": {
+    "title": "Entre le code de ta famille",
+    "subtitle": "Demande-le à un proche déjà inscrit : il le trouve dans l'onglet Groupes de son app.",
+    "hint": "6 caractères, lettres et chiffres.",
+    "previewIdle": "Le nom de la famille s'affichera ici dès que le code sera complet.",
+    "previewLoading": "Recherche de la famille…",
+    "previewFound": "Famille trouvée",
+    "submit": "Rejoindre la famille"
+  },
+  "ready": {
+    "createdTitle": "Ton groupe est prêt !",
+    "joinedTitle": "Bienvenue dans la famille !",
+    "created(rich)": "${name} a été créée. Partage ce code avec tes proches pour qu'ils te rejoignent.",
+    "joined(rich)": "Tu as rejoint ${name}. Partage ce code pour inviter d'autres proches.",
+    "codeLabel": "Code du groupe",
+    "copy": "Copier",
+    "copied": "Code copié",
+    "note": "Tu le retrouveras à tout moment dans l'onglet Groupes.",
+    "share": "Partager le code",
+    "shareMessage": "Rejoins la famille « ${name} » sur MemoryGifts avec le code ${code}.",
+    "done": "Continuer"
+  }
+}

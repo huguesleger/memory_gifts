@@ -4,6 +4,7 @@ export {
   createGroup,
   joinGroup,
   onGroupMembersChange,
+  previewGroup,
   regenerateGroupCode,
   removeGroupMember,
 } from "./groups.js";

@@ -24,6 +24,7 @@ class SessionCubit extends SafeCubit<SessionState> {
   final OnboardingRepository _onboardingRepository;
   Option<StreamSubscription<Option<AuthUser>>> _authSubscription = const None();
   Option<StreamSubscription<SessionState>> _profileSubscription = const None();
+  bool _groupSetupSkipped = false;
 
   void start() => _authSubscription = Some(
     _authRepository.watchAuthUser().listen(_onAuthUser),
@@ -31,6 +32,7 @@ class SessionCubit extends SafeCubit<SessionState> {
 
   void _onAuthUser(Option<AuthUser> authUser) {
     _cancelProfile();
+    _groupSetupSkipped = false;
     authUser.match(
       _emitSignedOut,
       (authUser) => _profileSubscription = Some(
@@ -60,8 +62,34 @@ class SessionCubit extends SafeCubit<SessionState> {
       .map(emit)
       .run();
 
-  SessionState _stateForUser(AppUser user) =>
-      user.groupIds.isEmpty ? SessionNeedsGroup(user) : SessionReady(user);
+  SessionState _stateForUser(AppUser user) => user.groupIds.isEmpty
+      ? (_groupSetupSkipped ? SessionReady(user) : SessionNeedsGroup(user))
+      : switch (state) {
+          SessionNeedsGroup() ||
+          SessionGroupJoined() => SessionGroupJoined(user),
+          SessionLoading() ||
+          SessionNeedsOnboarding() ||
+          SessionSignedOut() ||
+          SessionNeedsProfile() ||
+          SessionReady() ||
+          SessionFailed() => SessionReady(user),
+        };
+
+  void skipGroupSetup() {
+    _groupSetupSkipped = true;
+    finishGroupSetup();
+  }
+
+  void finishGroupSetup() => switch (state) {
+    SessionNeedsGroup(:final user) ||
+    SessionGroupJoined(:final user) => emit(SessionReady(user)),
+    SessionLoading() ||
+    SessionNeedsOnboarding() ||
+    SessionSignedOut() ||
+    SessionNeedsProfile() ||
+    SessionReady() ||
+    SessionFailed() => null,
+  };
 
   void signOut() => _authRepository.signOut().run();
 

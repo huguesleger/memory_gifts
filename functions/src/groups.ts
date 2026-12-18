@@ -22,12 +22,27 @@ const uniqueCode = async (): Promise<string> => {
   return taken.empty ? code : uniqueCode();
 };
 
+const NAME_MAX_LENGTH = 30;
+
 const normalizeCode = (value: unknown): string =>
   asString(value, "code").toUpperCase().replace(/\s/g, "");
 
+const groupName = (value: unknown): string => {
+  const name = asString(value, "nom");
+  return name.length <= NAME_MAX_LENGTH
+    ? name
+    : fail(`Le nom du groupe ne doit pas dépasser ${NAME_MAX_LENGTH} caractères.`);
+};
+
+const groupByCode = async (code: string) => {
+  const found = await db.collection("groups").where("code", "==", code)
+    .limit(1).get();
+  return found.empty ? fail("Code de groupe inconnu.") : found.docs[0];
+};
+
 export const createGroup = onCall(async (request) => {
   const uid = requireUid(request);
-  const name = asString(request.data?.name, "nom");
+  const name = groupName(request.data?.name);
   const ref = db.collection("groups").doc();
   const batch = db.batch();
   batch.set(ref, {
@@ -47,10 +62,7 @@ export const createGroup = onCall(async (request) => {
 
 export const joinGroup = onCall(async (request) => {
   const uid = requireUid(request);
-  const code = normalizeCode(request.data?.code);
-  const found = await db.collection("groups").where("code", "==", code)
-    .limit(1).get();
-  const group = found.empty ? fail("Code de groupe inconnu.") : found.docs[0];
+  const group = await groupByCode(normalizeCode(request.data?.code));
   const batch = db.batch();
   batch.update(group.ref, { memberIds: FieldValue.arrayUnion(uid) });
   batch.update(db.collection("users").doc(uid), {
@@ -58,6 +70,12 @@ export const joinGroup = onCall(async (request) => {
   });
   await batch.commit();
   return { groupId: group.id };
+});
+
+export const previewGroup = onCall(async (request) => {
+  requireUid(request);
+  const group = await groupByCode(normalizeCode(request.data?.code));
+  return { name: asString(group.get("name"), "nom") };
 });
 
 const adminGroup = async (uid: string, groupId: string) => {

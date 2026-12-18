@@ -30,6 +30,12 @@ class SessionNeedsGroup extends SessionState {
   final AppUser user;
 }
 
+class SessionGroupJoined extends SessionState {
+  const SessionGroupJoined(this.user);
+
+  final AppUser user;
+}
+
 class SessionReady extends SessionState {
   const SessionReady(this.user);
 

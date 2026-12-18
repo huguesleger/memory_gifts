@@ -16,11 +16,13 @@ class AppButton extends StatelessWidget {
   factory AppButton.primary({
     required String label,
     required Option<VoidCallback> onPressed,
+    Option<Widget> icon = const None(),
     bool isLoading = false,
   }) => AppButton._(
     variant: const AppButtonPrimary(),
     label: label,
     onPressed: onPressed,
+    icon: icon,
     isLoading: isLoading,
   );
 

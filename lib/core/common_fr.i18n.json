@@ -24,5 +24,7 @@
     "required": "Ce champ est obligatoire."
   },
   "setupStep": "Étape ${step} sur ${total} · ${label}",
-  "later": "Plus tard"
+  "later": "Plus tard",
+  "setupStepShort": "Étape ${step} sur ${total}",
+  "back": "Retour"
 }
