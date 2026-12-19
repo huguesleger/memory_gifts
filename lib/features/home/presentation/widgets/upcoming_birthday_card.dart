@@ -80,10 +80,10 @@ class UpcomingBirthdayCard extends StatelessWidget {
                     ? AppColors.apricotDark
                     : AppColors.violet700,
               ),
-              const SizedBox(height: AppSpacing.s + 2),
               ...birthday.availableIdeas.match(
                 () => const <Widget>[],
                 (count) => [
+                  const SizedBox(height: AppSpacing.s + 2),
                   Text(
                     shortIdeasLabel(count),
                     style: AppTypo.body.copyWith(fontSize: 15),

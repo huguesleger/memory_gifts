@@ -56,7 +56,7 @@ class UpcomingBirthdays extends StatelessWidget {
               child: Text(t.home.noBirthdays, style: AppTypo.body),
             )
           : SizedBox(
-              height: 196,
+              height: 214,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: AppSpacing.paddingHorizontal,
