@@ -10,6 +10,7 @@ import 'package:memory_gifts/features/session/presentation/widgets/pending_scree
 import 'package:memory_gifts/features/session/presentation/widgets/session_error_screen.dart';
 import 'package:memory_gifts/features/session/presentation/widgets/splash_screen.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/features/notifications_setup/presentation/notifications_setup_page_route.dart';
 import 'package:memory_gifts/features/onboarding/presentation/onboarding_page_route.dart';
 import 'package:memory_gifts/features/welcome/presentation/welcome_page_route.dart';
 
@@ -31,6 +32,9 @@ class SessionPageRoute extends StatelessWidget {
           ),
           SessionNeedsGroup() => const GroupChoicePageRoute(),
           SessionGroupJoined(:final user) => GroupReadyPageRoute(user: user),
+          SessionNeedsNotifications(:final user) => NotificationsSetupPageRoute(
+            user: user,
+          ),
           SessionReady(:final user) => PendingScreen(
             title: t.session.readyTitle(name: user.displayName),
             message: t.session.readyMessage,

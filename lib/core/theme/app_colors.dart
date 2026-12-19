@@ -12,6 +12,8 @@ class AppColors {
   static const Color apricotLight = Color(0xFFFFE9D1);
   static const Color apricotDark = Color(0xFF8A4A00);
   static const Color pink = Color(0xFFFF8FC7);
+  static const Color pinkLight = Color(0xFFFFE4F1);
+  static const Color pinkDark = Color(0xFFC72C6B);
   static const Color mint = Color(0xFFD7F5E6);
   static const Color mintDark = Color(0xFF13734A);
   static const Color error = Color(0xFFD93A5B);

@@ -44,6 +44,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
+	late final Translations$notificationsSetup$fr notificationsSetup = Translations$notificationsSetup$fr.internal(_root);
 	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
 	late final Translations$session$fr session = Translations$session$fr.internal(_root);
@@ -128,6 +129,51 @@ class Translations$groupSetup$fr {
 	late final Translations$groupSetup$create$fr create = Translations$groupSetup$create$fr.internal(_root);
 	late final Translations$groupSetup$join$fr join = Translations$groupSetup$join$fr.internal(_root);
 	late final Translations$groupSetup$ready$fr ready = Translations$groupSetup$ready$fr.internal(_root);
+}
+
+// Path: notificationsSetup
+class Translations$notificationsSetup$fr {
+	Translations$notificationsSetup$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Notifications'
+	String get step => 'Notifications';
+
+	/// fr: 'Ne rate aucun anniversaire'
+	String get title => 'Ne rate aucun anniversaire';
+
+	/// fr: 'Active les notifications pour être prévenu au bon moment.'
+	String get subtitle => 'Active les notifications pour être prévenu au bon moment.';
+
+	/// fr: 'Un anniversaire approche'
+	String get birthdayTitle => 'Un anniversaire approche';
+
+	/// fr: 'Un mois avant, pour trouver le bon cadeau'
+	String get birthdayBody => 'Un mois avant, pour trouver le bon cadeau';
+
+	/// fr: 'Un cadeau est réservé'
+	String get reservedTitle => 'Un cadeau est réservé';
+
+	/// fr: 'Pour ne jamais offrir la même chose'
+	String get reservedBody => 'Pour ne jamais offrir la même chose';
+
+	/// fr: 'Un proche rejoint ta famille'
+	String get memberTitle => 'Un proche rejoint ta famille';
+
+	/// fr: 'Pour l'accueillir et voir ses envies'
+	String get memberBody => 'Pour l\'accueillir et voir ses envies';
+
+	/// fr: 'Tu pourras les régler à tout moment dans ton profil.'
+	String get note => 'Tu pourras les régler à tout moment dans ton profil.';
+
+	/// fr: 'Activer les notifications'
+	String get enable => 'Activer les notifications';
+
+	/// fr: 'Pas maintenant'
+	String get notNow => 'Pas maintenant';
 }
 
 // Path: onboarding
@@ -779,6 +825,18 @@ extension on Translations {
 			'groupSetup.ready.share' => 'Partager le code',
 			'groupSetup.ready.shareMessage' => ({required Object name, required Object code}) => 'Rejoins la famille « ${name} » sur MemoryGifts avec le code ${code}.',
 			'groupSetup.ready.done' => 'Continuer',
+			'notificationsSetup.step' => 'Notifications',
+			'notificationsSetup.title' => 'Ne rate aucun anniversaire',
+			'notificationsSetup.subtitle' => 'Active les notifications pour être prévenu au bon moment.',
+			'notificationsSetup.birthdayTitle' => 'Un anniversaire approche',
+			'notificationsSetup.birthdayBody' => 'Un mois avant, pour trouver le bon cadeau',
+			'notificationsSetup.reservedTitle' => 'Un cadeau est réservé',
+			'notificationsSetup.reservedBody' => 'Pour ne jamais offrir la même chose',
+			'notificationsSetup.memberTitle' => 'Un proche rejoint ta famille',
+			'notificationsSetup.memberBody' => 'Pour l\'accueillir et voir ses envies',
+			'notificationsSetup.note' => 'Tu pourras les régler à tout moment dans ton profil.',
+			'notificationsSetup.enable' => 'Activer les notifications',
+			'notificationsSetup.notNow' => 'Pas maintenant',
 			'onboarding.idea.title' => 'Note l\'idée avant d\'oublier',
 			'onboarding.idea.body' => 'Un proche parle d\'un livre ou d\'un jouet qui lui plaît ? Note l\'idée en quelques secondes : un texte, un lien ou une photo.',
 			'onboarding.surprise.title' => 'Chut, c\'est une surprise',

@@ -11,6 +11,8 @@ import 'package:memory_gifts/features/auth/domain/repository/auth_repository.dar
 import 'package:memory_gifts/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:memory_gifts/features/group/data/firebase_group_repository.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
+import 'package:memory_gifts/features/notifications/data/firebase_notification_repository.dart';
+import 'package:memory_gifts/features/notifications/domain/repository/notification_repository.dart';
 import 'package:memory_gifts/features/onboarding/data/shared_preferences_onboarding_repository.dart';
 import 'package:memory_gifts/features/onboarding/domain/repository/onboarding_repository.dart';
 import 'package:memory_gifts/features/profile/data/firestore_profile_repository.dart';
@@ -34,6 +36,9 @@ class MyApp extends StatelessWidget {
       RepositoryProvider<GroupRepository>(
         create: (_) => FirebaseGroupRepository(),
       ),
+      RepositoryProvider<NotificationRepository>(
+        create: (_) => FirebaseNotificationRepository(),
+      ),
       RepositoryProvider<OnboardingRepository>(
         create: (_) => SharedPreferencesOnboardingRepository(),
       ),
@@ -46,6 +51,7 @@ class MyApp extends StatelessWidget {
             authRepository: context.read<AuthRepository>(),
             profileRepository: context.read<ProfileRepository>(),
             onboardingRepository: context.read<OnboardingRepository>(),
+            notificationRepository: context.read<NotificationRepository>(),
           )..start(),
         ),
         BlocProvider(
