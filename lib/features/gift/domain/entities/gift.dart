@@ -13,6 +13,22 @@ final class GiftWish extends GiftKind {
   const GiftWish();
 }
 
+sealed class GiftOccasion {
+  const GiftOccasion();
+}
+
+final class BirthdayOccasion extends GiftOccasion {
+  const BirthdayOccasion();
+}
+
+final class ChristmasOccasion extends GiftOccasion {
+  const ChristmasOccasion();
+}
+
+final class OtherOccasion extends GiftOccasion {
+  const OtherOccasion();
+}
+
 class Gift extends Equatable {
   const Gift({
     required this.id,
@@ -25,6 +41,8 @@ class Gift extends Equatable {
     required this.imageUrl,
     required this.note,
     required this.archived,
+    required this.occasion,
+    required this.readerIds,
   });
 
   final String id;
@@ -37,6 +55,10 @@ class Gift extends Equatable {
   final Option<String> imageUrl;
   final Option<String> note;
   final bool archived;
+  final Option<GiftOccasion> occasion;
+  final List<String> readerIds;
+
+  bool get isWish => kind is GiftWish;
 
   @override
   List<Object?> get props => [
@@ -50,5 +72,7 @@ class Gift extends Equatable {
     imageUrl,
     note,
     archived,
+    occasion,
+    readerIds,
   ];
 }

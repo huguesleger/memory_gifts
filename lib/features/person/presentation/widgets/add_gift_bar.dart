@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/theme/app_button.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/people/domain/entities/person.dart';
+
+class AddGiftBar extends StatelessWidget {
+  const AddGiftBar({super.key, required this.person, required this.isMe});
+
+  final Person person;
+  final bool isMe;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    minimum: const EdgeInsets.fromLTRB(20, 0, 20, AppSpacing.m),
+    child: SizedBox(
+      height: 64,
+      child: AppButton.primary(
+        label: isMe
+            ? t.person.addWish
+            : t.person.addFor(name: person.displayName.trim().split(' ').first),
+        icon: const Some(Icon(Icons.add_rounded, size: 28)),
+        // TODO: ouvrir le formulaire d'ajout pour cette personne.
+        onPressed: Some(() => showInfo(context, t.shell.comingSoon)),
+      ),
+    ),
+  );
+}

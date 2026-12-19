@@ -26,7 +26,7 @@ class ShellScreen extends StatelessWidget {
       children: [
         HomePageRoute(user: user),
         TabPlaceholder(
-          icon: Icons.shopping_cart_outlined,
+          icon: Icons.card_giftcard_rounded,
           title: t.shell.reservationsTitle,
           message: t.shell.reservationsMessage,
         ),

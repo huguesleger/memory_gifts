@@ -21,6 +21,7 @@ class Person extends Equatable {
     required this.displayName,
     required this.photoUrl,
     required this.birthday,
+    required this.groupNames,
   });
 
   final String id;
@@ -28,11 +29,19 @@ class Person extends Equatable {
   final String displayName;
   final Option<String> photoUrl;
   final Option<Birthday> birthday;
+  final List<String> groupNames;
 
   String get initial => displayName.trim().isEmpty
       ? '?'
       : String.fromCharCode(displayName.trim().runes.first).toUpperCase();
 
   @override
-  List<Object?> get props => [id, kind, displayName, photoUrl, birthday];
+  List<Object?> get props => [
+    id,
+    kind,
+    displayName,
+    photoUrl,
+    birthday,
+    groupNames,
+  ];
 }

@@ -50,7 +50,7 @@ class AppBottomBar extends StatelessWidget {
             item(const HomeTab(), Icons.home_outlined, t.shell.home),
             item(
               const ReservationsTab(),
-              Icons.shopping_cart_outlined,
+              Icons.card_giftcard_rounded,
               t.shell.reservations,
             ),
             const AddIdeaButton(),

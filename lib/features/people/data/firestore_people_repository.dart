@@ -19,18 +19,24 @@ class FirestorePeopleRepository implements PeopleRepository {
   TaskEither<Failure, List<Person>> loadPeople(List<String> groupIds) =>
       TaskEither.tryCatch(() async {
         final groups = await _documents('groups', groupIds.toSet());
-        final families = groups.entries.map(
-          (entry) => familyGroupFromJson(entry.key, entry.value),
-        );
+        final families = groups.entries
+            .map((entry) => familyGroupFromJson(entry.key, entry.value))
+            .toList();
+        List<String> namesOf(String id) => families
+            .where((g) => g.memberIds.contains(id) || g.childIds.contains(id))
+            .map((g) => g.name)
+            .toList();
         final adults = await _people(
           'users',
           families.expand((group) => group.memberIds).toSet(),
           const AdultPerson(),
+          namesOf,
         );
         final children = await _people(
           'children',
           families.expand((FamilyGroup group) => group.childIds).toSet(),
           const ChildPerson(),
+          namesOf,
         );
         return [...adults, ...children];
       }, (error, _) => mapError(error));
@@ -39,8 +45,12 @@ class FirestorePeopleRepository implements PeopleRepository {
     String collection,
     Set<String> ids,
     PersonKind kind,
+    List<String> Function(String id) groupNames,
   ) async => (await _documents(collection, ids)).entries
-      .map((entry) => personFromJson(entry.key, kind, entry.value))
+      .map(
+        (entry) =>
+            personFromJson(entry.key, kind, entry.value, groupNames(entry.key)),
+      )
       .toList();
 
   Future<Map<String, Map<String, dynamic>>> _documents(

@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/features/people/domain/entities/person.dart';
+
+class SecretNote extends StatelessWidget {
+  const SecretNote({super.key, required this.person, required this.isMe});
+
+  final Person person;
+  final bool isMe;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Icon(
+        isMe ? Icons.favorite_border_rounded : Icons.lock_outline_rounded,
+        size: 22,
+        color: AppColors.violet600,
+      ),
+      const SizedBox(width: AppSpacing.m - 4),
+      Expanded(
+        child: Text(
+          isMe
+              ? t.person.mine
+              : t.person.secret(
+                  name: person.displayName.trim().split(' ').first,
+                ),
+          style: GoogleFonts.inter(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: AppColors.violet600,
+          ),
+        ),
+      ),
+    ],
+  );
+}

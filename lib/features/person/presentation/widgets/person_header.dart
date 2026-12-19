@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.dart';
+import 'package:memory_gifts/features/people/domain/entities/person.dart';
+import 'package:memory_gifts/features/person/presentation/widgets/header_square_button.dart';
+import 'package:memory_gifts/features/person/presentation/widgets/person_identity.dart';
+
+class PersonHeader extends StatelessWidget {
+  const PersonHeader({super.key, required this.person});
+
+  final Person person;
+
+  String get _details => [
+    ...person.birthday.match(
+      () => const <String>[],
+      (birthday) => [birthdayDateLabel(birthday)],
+    ),
+    ...person.groupNames,
+  ].join(' · ');
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: AppColors.violet600,
+    child: Column(
+      children: [
+        SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, AppSpacing.m, 20, 0),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    HeaderSquareButton(
+                      icon: Icons.chevron_left_rounded,
+                      tooltip: t.person.back,
+                      onTap: () => Navigator.of(context).pop(),
+                    ),
+                    HeaderSquareButton(
+                      icon: Icons.more_horiz_rounded,
+                      tooltip: t.person.more,
+                      // TODO: options de la fiche (modifier un profil enfant…).
+                      onTap: () => showInfo(context, t.shell.comingSoon),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.m),
+                PersonIdentity(person: person, details: _details),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.l + 4),
+        Container(
+          height: AppRadius.hero,
+          decoration: BoxDecoration(
+            color: AppColors.violet50,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(AppRadius.hero),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}

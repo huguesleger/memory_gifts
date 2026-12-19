@@ -14,7 +14,7 @@ import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.user, required this.overview});
 
-  static const double _bottomBarSpace = 112;
+  static const double _bottomBarSpace = 120;
 
   final AppUser user;
   final HomeOverview overview;
@@ -40,25 +40,28 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   HomeHeader(user: user),
-                  const SizedBox(height: AppSpacing.l),
-                  const QuickNoteField(),
                   ...overview.next.match(
                     () => const <Widget>[],
                     (next) => [
                       const SizedBox(height: AppSpacing.l),
-                      NextBirthdayCard(birthday: next),
+                      NextBirthdayCard(birthday: next, user: user),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.m),
-                  HomeStats(
-                    reservationCount: overview.reservationCount,
-                    wishCount: overview.wishCount,
-                  ),
+                  const QuickNoteField(),
                 ],
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            UpcomingBirthdays(upcoming: overview.upcoming),
+            UpcomingBirthdays(upcoming: overview.upcoming, user: user),
+            const SizedBox(height: AppSpacing.l),
+            Padding(
+              padding: AppSpacing.paddingHorizontal,
+              child: HomeStats(
+                reservationCount: overview.reservationCount,
+                wishCount: overview.wishCount,
+              ),
+            ),
           ],
         ),
       ),

@@ -24,6 +24,18 @@ Gift giftFromJson(String id, Map<String, dynamic> json) => Gift(
   imageUrl: _read<String>(json, 'imageUrl'),
   note: _read<String>(json, 'note'),
   archived: _read<bool>(json, 'archived').getOrElse(() => false),
+  occasion: _read<String>(json, 'occasion').flatMap(
+    (occasion) => switch (occasion) {
+      'birthday' => const Some(BirthdayOccasion()),
+      'christmas' => const Some(ChristmasOccasion()),
+      'other' => const Some(OtherOccasion()),
+      _ => const None(),
+    },
+  ),
+  readerIds: _read<List<dynamic>>(
+    json,
+    'readerIds',
+  ).map((ids) => ids.whereType<String>().toList()).getOrElse(() => const []),
 );
 
 Reservation reservationFromJson(String giftId, Map<String, dynamic> json) =>

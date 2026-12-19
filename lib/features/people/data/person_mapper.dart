@@ -2,17 +2,22 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
 
-Person personFromJson(String id, PersonKind kind, Map<String, dynamic> json) =>
-    Person(
-      id: id,
-      kind: kind,
-      displayName: switch (json['displayName']) {
-        final String name => name,
-        _ => '',
-      },
-      photoUrl: switch (json['photoUrl']) {
-        final String url => Some(url),
-        _ => const None(),
-      },
-      birthday: birthdayFromJson(json),
-    );
+Person personFromJson(
+  String id,
+  PersonKind kind,
+  Map<String, dynamic> json,
+  List<String> groupNames,
+) => Person(
+  id: id,
+  kind: kind,
+  displayName: switch (json['displayName']) {
+    final String name => name,
+    _ => '',
+  },
+  photoUrl: switch (json['photoUrl']) {
+    final String url => Some(url),
+    _ => const None(),
+  },
+  birthday: birthdayFromJson(json),
+  groupNames: groupNames,
+);

@@ -25,6 +25,32 @@ class FirestoreGiftRepository implements GiftRepository {
     String uid,
   ) => _watch('reservations', uid, reservationFromJson);
 
+  @override
+  TaskEither<Failure, Unit> reserve({
+    required Gift gift,
+    required String uid,
+  }) => TaskEither.tryCatch(
+    () => _firestore.collection('reservations').doc(gift.id).set({
+      'status': 'reserved',
+      'reservedBy': uid,
+      'reservedAt': FieldValue.serverTimestamp(),
+      'readerIds': gift.readerIds
+          .where((id) => id != gift.recipientId)
+          .toList(),
+    }),
+    (error, _) => switch (mapError(error)) {
+      PermissionFailure() => const GiftAlreadyReservedFailure(),
+      final Failure failure => failure,
+    },
+  ).map((_) => unit);
+
+  @override
+  TaskEither<Failure, Unit> cancelReservation(String giftId) =>
+      TaskEither.tryCatch(
+        () => _firestore.collection('reservations').doc(giftId).delete(),
+        (error, _) => mapError(error),
+      ).map((_) => unit);
+
   Stream<Either<Failure, List<T>>> _watch<T>(
     String collection,
     String uid,

@@ -4,7 +4,6 @@ import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/home/presentation/model/home_overview.dart';
 import 'package:memory_gifts/features/home/presentation/model/upcoming_birthday.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
-import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 
 class HomeSources {
   const HomeSources({
@@ -58,7 +57,7 @@ class HomeSources {
                     .map(
                       (birthday) => UpcomingBirthday(
                         person: person,
-                        daysLeft: _daysUntil(birthday, today),
+                        daysLeft: birthday.daysUntilNext(today),
                         isMe: person.id == uid,
                         availableIdeas: person.id == uid
                             ? const None()
@@ -76,15 +75,5 @@ class HomeSources {
           .where((g) => g.kind is GiftWish && g.recipientId == uid)
           .length,
     );
-  }
-
-  static int _daysUntil(Birthday birthday, DateTime today) {
-    final start = DateTime.utc(today.year, today.month, today.day);
-    final thisYear = DateTime.utc(today.year, birthday.month, birthday.day);
-    return (thisYear.isBefore(start)
-            ? DateTime.utc(today.year + 1, birthday.month, birthday.day)
-            : thisYear)
-        .difference(start)
-        .inDays;
   }
 }

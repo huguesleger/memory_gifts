@@ -25,12 +25,15 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Material(
     color: AppColors.white,
-    borderRadius: AppRadius.cardBorder,
+    shape: RoundedRectangleBorder(
+      borderRadius: AppRadius.cardBorder,
+      side: const BorderSide(color: AppColors.violet100, width: 1.5),
+    ),
     child: InkWell(
       onTap: onTap,
       borderRadius: AppRadius.cardBorder,
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.m),
+        padding: const EdgeInsets.all(AppSpacing.m - 2),
         child: Row(
           children: [
             Container(
@@ -50,7 +53,7 @@ class StatCard extends StatelessWidget {
                   Text(
                     '$count',
                     style: GoogleFonts.outfit(
-                      fontSize: 22,
+                      fontSize: 24,
                       fontWeight: FontWeight.w600,
                       color: AppColors.ink,
                       height: 1.1,
@@ -58,9 +61,8 @@ class StatCard extends StatelessWidget {
                   ),
                   Text(
                     label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypo.body,
+                    maxLines: 2,
+                    style: AppTypo.body.copyWith(fontSize: 14),
                   ),
                 ],
               ),

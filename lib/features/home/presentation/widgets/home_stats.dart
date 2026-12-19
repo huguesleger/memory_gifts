@@ -24,7 +24,7 @@ class HomeStats extends StatelessWidget {
       children: [
         Expanded(
           child: StatCard(
-            icon: Icons.shopping_cart_outlined,
+            icon: Icons.card_giftcard_rounded,
             iconColor: AppColors.apricotDark,
             iconBackground: AppColors.apricotLight,
             count: reservationCount,
@@ -38,8 +38,8 @@ class HomeStats extends StatelessWidget {
         Expanded(
           child: StatCard(
             icon: Icons.favorite_border_rounded,
-            iconColor: AppColors.pinkDark,
-            iconBackground: AppColors.pinkLight,
+            iconColor: AppColors.violet600,
+            iconBackground: AppColors.violet100,
             count: wishCount,
             label: wishCount > 1 ? t.home.wishesMany : t.home.wishesOne,
             onTap: () => shell.select(const WishesTab()),

@@ -10,7 +10,9 @@ class AppButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon = const None(),
+    this.trailing = const None(),
     this.isLoading = false,
+    this.isExpanded = true,
   });
 
   factory AppButton.primary({
@@ -49,10 +51,14 @@ class AppButton extends StatelessWidget {
   factory AppButton.light({
     required String label,
     required Option<VoidCallback> onPressed,
+    Option<Widget> trailing = const None(),
+    bool isExpanded = true,
   }) => AppButton._(
     variant: const AppButtonLight(),
     label: label,
     onPressed: onPressed,
+    trailing: trailing,
+    isExpanded: isExpanded,
   );
 
   factory AppButton.outlineLight({
@@ -77,19 +83,40 @@ class AppButton extends StatelessWidget {
   final String label;
   final Option<VoidCallback> onPressed;
   final Option<Widget> icon;
+  final Option<Widget> trailing;
   final bool isLoading;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
+    width: isExpanded ? double.infinity : null,
     child: FilledButton(
-      style: variant.style,
+      style: isExpanded
+          ? variant.style
+          : variant.style.copyWith(
+              minimumSize: const WidgetStatePropertyAll(Size(0, 52)),
+              padding: const WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: AppSpacing.l - 4),
+              ),
+            ),
       onPressed: isLoading ? () {} : onPressed.toNullable(),
       child: isLoading ? AppButtonSpinner(color: variant.foreground) : _content,
     ),
   );
 
-  Widget get _content => icon.match(
+  Widget get _content => trailing.match(
+    () => _leading,
+    (trailing) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(label)),
+        const SizedBox(width: AppSpacing.s + 2),
+        trailing,
+      ],
+    ),
+  );
+
+  Widget get _leading => icon.match(
     () => Text(label),
     (icon) => Row(
       mainAxisSize: MainAxisSize.min,

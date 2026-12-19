@@ -9,4 +9,8 @@ abstract class GiftRepository {
   Stream<Either<Failure, List<Reservation>>> watchVisibleReservations(
     String uid,
   );
+
+  TaskEither<Failure, Unit> reserve({required Gift gift, required String uid});
+
+  TaskEither<Failure, Unit> cancelReservation(String giftId);
 }
