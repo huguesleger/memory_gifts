@@ -6,6 +6,7 @@ import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/setup/setup_header_mode.dart';
 import 'package:memory_gifts/core/widgets/setup/setup_intro.dart';
+import 'package:memory_gifts/core/widgets/navigation/back_square_button.dart';
 import 'package:memory_gifts/core/widgets/setup/setup_step_header.dart';
 import 'package:memory_gifts/features/group_setup/presentation/join_group/cubit/join_group_cubit.dart';
 import 'package:memory_gifts/features/group_setup/presentation/join_group/cubit/join_group_state.dart';
@@ -13,7 +14,13 @@ import 'package:memory_gifts/features/group_setup/presentation/join_group/widget
 import 'package:memory_gifts/features/group_setup/presentation/join_group/widgets/group_preview_card.dart';
 
 class JoinGroupScreen extends StatelessWidget {
-  const JoinGroupScreen({super.key, required this.state});
+  const JoinGroupScreen({
+    super.key,
+    required this.state,
+    required this.isOnboarding,
+  });
+
+  final bool isOnboarding;
 
   final JoinGroupState state;
 
@@ -26,11 +33,16 @@ class JoinGroupScreen extends StatelessWidget {
             child: ListView(
               padding: AppSpacing.paddingAll,
               children: [
-                const SetupStepHeader(
-                  step: 2,
-                  total: 3,
-                  mode: SetupHeaderBack(),
-                ),
+                isOnboarding
+                    ? const SetupStepHeader(
+                        step: 2,
+                        total: 3,
+                        mode: SetupHeaderBack(),
+                      )
+                    : const Align(
+                        alignment: Alignment.centerLeft,
+                        child: BackSquareButton(),
+                      ),
                 const SizedBox(height: AppSpacing.xl),
                 SetupIntro(
                   title: t.groupSetup.join.title,

@@ -9,6 +9,8 @@ import 'package:memory_gifts/core/util/navigation/app_route_observer.dart';
 import 'package:memory_gifts/features/auth/data/firebase_auth_repository.dart';
 import 'package:memory_gifts/features/auth/domain/repository/auth_repository.dart';
 import 'package:memory_gifts/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:memory_gifts/features/child/data/firestore_child_repository.dart';
+import 'package:memory_gifts/features/child/domain/repository/child_repository.dart';
 import 'package:memory_gifts/features/gift/data/firestore_gift_repository.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/people/data/firestore_people_repository.dart';
@@ -51,6 +53,9 @@ class MyApp extends StatelessWidget {
       ),
       RepositoryProvider<GiftRepository>(
         create: (_) => FirestoreGiftRepository(),
+      ),
+      RepositoryProvider<ChildRepository>(
+        create: (_) => FirestoreChildRepository(),
       ),
       RepositoryProvider(create: (_) => ImagePickerService()),
     ],

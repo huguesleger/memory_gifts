@@ -37,6 +37,10 @@ class JoinGroupSubmitting extends JoinGroupStatus {
   const JoinGroupSubmitting();
 }
 
+class JoinGroupDone extends JoinGroupStatus {
+  const JoinGroupDone();
+}
+
 class JoinGroupFailed extends JoinGroupStatus {
   const JoinGroupFailed(this.failure);
 
@@ -56,7 +60,8 @@ class JoinGroupState {
 
   bool get isComplete => code.length == GroupRepository.codeLength;
 
-  bool get isSubmitting => status is JoinGroupSubmitting;
+  bool get isSubmitting =>
+      status is JoinGroupSubmitting || status is JoinGroupDone;
 
   bool get canSubmit => preview is PreviewFound && !isSubmitting;
 

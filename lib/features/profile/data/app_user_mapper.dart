@@ -28,6 +28,14 @@ AppUser appUserFromJson(String uid, Map<String, dynamic> json) => AppUser(
     'groupIds',
   ).map((ids) => ids.whereType<String>().toList()).getOrElse(() => const []),
   remindersEnabled: _read<bool>(json, 'remindersEnabled').getOrElse(() => true),
+  reservationAlertsEnabled: _read<bool>(
+    json,
+    'reservationAlertsEnabled',
+  ).getOrElse(() => true),
+  newMemberAlertsEnabled: _read<bool>(
+    json,
+    'newMemberAlertsEnabled',
+  ).getOrElse(() => false),
 );
 
 Map<String, dynamic> birthdayToJson(Birthday birthday) => {

@@ -6,13 +6,20 @@ import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/setup/setup_header_mode.dart';
 import 'package:memory_gifts/core/widgets/setup/setup_intro.dart';
+import 'package:memory_gifts/core/widgets/navigation/back_square_button.dart';
 import 'package:memory_gifts/core/widgets/setup/setup_step_header.dart';
 import 'package:memory_gifts/features/group_setup/presentation/create_group/cubit/create_group_cubit.dart';
 import 'package:memory_gifts/features/group_setup/presentation/create_group/cubit/create_group_state.dart';
 import 'package:memory_gifts/features/group_setup/presentation/create_group/widgets/group_name_form.dart';
 
 class CreateGroupScreen extends StatelessWidget {
-  const CreateGroupScreen({super.key, required this.state});
+  const CreateGroupScreen({
+    super.key,
+    required this.state,
+    required this.isOnboarding,
+  });
+
+  final bool isOnboarding;
 
   final CreateGroupState state;
 
@@ -25,11 +32,16 @@ class CreateGroupScreen extends StatelessWidget {
             child: ListView(
               padding: AppSpacing.paddingAll,
               children: [
-                const SetupStepHeader(
-                  step: 2,
-                  total: 3,
-                  mode: SetupHeaderBack(),
-                ),
+                isOnboarding
+                    ? const SetupStepHeader(
+                        step: 2,
+                        total: 3,
+                        mode: SetupHeaderBack(),
+                      )
+                    : const Align(
+                        alignment: Alignment.centerLeft,
+                        child: BackSquareButton(),
+                      ),
                 const SizedBox(height: AppSpacing.xl),
                 SetupIntro(
                   title: t.groupSetup.create.title,

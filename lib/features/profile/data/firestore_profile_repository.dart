@@ -8,6 +8,7 @@ import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/failures/failure_mapper.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/features/profile/domain/entities/notification_setting.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_draft.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
 
@@ -66,6 +67,22 @@ class FirestoreProfileRepository implements ProfileRepository {
           return unit;
         }, (error, _) => mapError(error)),
       );
+
+  @override
+  TaskEither<Failure, Unit> updateNotification({
+    required String uid,
+    required NotificationSetting setting,
+    required bool enabled,
+  }) => TaskEither.tryCatch(() async {
+    await _userRef(uid).update({
+      switch (setting) {
+        ReminderSetting() => 'remindersEnabled',
+        ReservationSetting() => 'reservationAlertsEnabled',
+        NewMemberSetting() => 'newMemberAlertsEnabled',
+      }: enabled,
+    });
+    return unit;
+  }, (error, _) => mapError(error));
 
   TaskEither<Failure, Option<String>> _uploadAvatar(
     String uid,

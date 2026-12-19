@@ -43,6 +43,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
+	late final Translations$family$fr family = Translations$family$fr.internal(_root);
 	late final Translations$giftDetail$fr giftDetail = Translations$giftDetail$fr.internal(_root);
 	late final Translations$giftForm$fr giftForm = Translations$giftForm$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
@@ -118,6 +119,106 @@ class Translations$common$fr {
 
 	/// fr: 'Retour'
 	String get back => 'Retour';
+}
+
+// Path: family
+class Translations$family$fr {
+	Translations$family$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ma famille'
+	String get title => 'Ma famille';
+
+	/// fr: 'Mon profil'
+	String get myProfile => 'Mon profil';
+
+	/// fr: '${date} · Mon profil'
+	String profileLine({required Object date}) => '${date} · Mon profil';
+
+	/// fr: 'Mes groupes'
+	String get groupsTitle => 'Mes groupes';
+
+	/// fr: '1 membre'
+	String get membersOne => '1 membre';
+
+	/// fr: '${n} membres'
+	String membersMany({required Object n}) => '${n} membres';
+
+	/// fr: 'Administrateur'
+	String get roleAdmin => 'Administrateur';
+
+	/// fr: 'Membre'
+	String get roleMember => 'Membre';
+
+	/// fr: 'Copier le code ${code}'
+	String copyCode({required Object code}) => 'Copier le code ${code}';
+
+	/// fr: 'Code copié'
+	String get codeCopied => 'Code copié';
+
+	/// fr: 'Rejoindre ou créer un groupe'
+	String get joinOrCreate => 'Rejoindre ou créer un groupe';
+
+	/// fr: 'Créer un groupe'
+	String get createGroup => 'Créer un groupe';
+
+	/// fr: 'Tu deviens administrateur et tu partages le code.'
+	String get createGroupHint => 'Tu deviens administrateur et tu partages le code.';
+
+	/// fr: 'Rejoindre avec un code'
+	String get joinGroup => 'Rejoindre avec un code';
+
+	/// fr: 'Un proche t'a donné un code à 6 caractères.'
+	String get joinGroupHint => 'Un proche t\'a donné un code à 6 caractères.';
+
+	/// fr: 'Tu ne fais partie d'aucun groupe pour l'instant.'
+	String get noGroups => 'Tu ne fais partie d\'aucun groupe pour l\'instant.';
+
+	/// fr: 'Mes enfants'
+	String get childrenTitle => 'Mes enfants';
+
+	/// fr: 'avec ${name}'
+	String childWith({required Object name}) => 'avec ${name}';
+
+	/// fr: '1 groupe'
+	String get groupsOne => '1 groupe';
+
+	/// fr: '${n} groupes'
+	String groupsMany({required Object n}) => '${n} groupes';
+
+	/// fr: 'Ajouter un enfant'
+	String get addChild => 'Ajouter un enfant';
+
+	/// fr: 'Paramètres'
+	String get settingsTitle => 'Paramètres';
+
+	/// fr: 'Notifications'
+	String get notifications => 'Notifications';
+
+	/// fr: 'Aucune active'
+	String get activeNone => 'Aucune active';
+
+	/// fr: '1 active'
+	String get activeOne => '1 active';
+
+	/// fr: '${n} actives'
+	String activeMany({required Object n}) => '${n} actives';
+
+	/// fr: 'Se déconnecter'
+	String get signOut => 'Se déconnecter';
+
+	/// fr: 'Impossible de charger ta famille.'
+	String get loadError => 'Impossible de charger ta famille.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
+
+	late final Translations$family$group$fr group = Translations$family$group$fr.internal(_root);
+	late final Translations$family$settings$fr settings = Translations$family$settings$fr.internal(_root);
+	late final Translations$family$child$fr child = Translations$family$child$fr.internal(_root);
 }
 
 // Path: giftDetail
@@ -935,12 +1036,6 @@ class Translations$shell$fr {
 
 	/// fr: 'Bientôt disponible'
 	String get comingSoon => 'Bientôt disponible';
-
-	/// fr: 'Groupes'
-	String get groupsTitle => 'Groupes';
-
-	/// fr: 'Tes groupes, leurs membres et les paramètres arrivent bientôt.'
-	String get groupsMessage => 'Tes groupes, leurs membres et les paramètres arrivent bientôt.';
 }
 
 // Path: welcome
@@ -1186,6 +1281,216 @@ class Translations$common$validation$fr {
 
 	/// fr: 'Ce champ est obligatoire.'
 	String get required => 'Ce champ est obligatoire.';
+}
+
+// Path: family.group
+class Translations$family$group$fr {
+	Translations$family$group$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Renommer'
+	String get rename => 'Renommer';
+
+	/// fr: 'Renommer le groupe'
+	String get renameTitle => 'Renommer le groupe';
+
+	/// fr: 'Nom du groupe'
+	String get renameHint => 'Nom du groupe';
+
+	/// fr: 'Groupe renommé'
+	String get renamed => 'Groupe renommé';
+
+	/// fr: 'Enregistrer'
+	String get save => 'Enregistrer';
+
+	/// fr: 'Annuler'
+	String get cancel => 'Annuler';
+
+	/// fr: '${members} · tu es administrateur'
+	String youAreAdmin({required Object members}) => '${members} · tu es administrateur';
+
+	/// fr: 'Code du groupe'
+	String get codeTitle => 'Code du groupe';
+
+	/// fr: 'Régénérer le code'
+	String get regenerate => 'Régénérer le code';
+
+	/// fr: 'Nouveau code créé'
+	String get regenerated => 'Nouveau code créé';
+
+	/// fr: 'Partager'
+	String get share => 'Partager';
+
+	/// fr: 'Copier'
+	String get copy => 'Copier';
+
+	/// fr: 'Rejoins « ${name} » sur MemoryGifts avec le code ${code}'
+	String shareMessage({required Object name, required Object code}) => 'Rejoins « ${name} » sur MemoryGifts avec le code ${code}';
+
+	/// fr: 'À donner de vive voix ou par message. Seul l'admin peut le régénérer.'
+	String get codeHint => 'À donner de vive voix ou par message. Seul l\'admin peut le régénérer.';
+
+	/// fr: 'Membres'
+	String get membersTitle => 'Membres';
+
+	/// fr: '${name} (toi)'
+	String you({required Object name}) => '${name} (toi)';
+
+	/// fr: 'Admin'
+	String get admin => 'Admin';
+
+	/// fr: 'Enfant'
+	String get child => 'Enfant';
+
+	/// fr: 'toi'
+	String get youLower => 'toi';
+
+	/// fr: 'parents : ${names}'
+	String parents({required Object names}) => 'parents : ${names}';
+
+	/// fr: ' et '
+	String get and => ' et ';
+
+	/// fr: 'Nommer administrateur'
+	String get makeAdmin => 'Nommer administrateur';
+
+	/// fr: 'Retirer du groupe'
+	String get removeMember => 'Retirer du groupe';
+
+	/// fr: '${name} est maintenant administrateur'
+	String promoted({required Object name}) => '${name} est maintenant administrateur';
+
+	/// fr: '${name} a été retiré du groupe'
+	String removed({required Object name}) => '${name} a été retiré du groupe';
+
+	/// fr: 'Quitter le groupe'
+	String get leave => 'Quitter le groupe';
+
+	/// fr: 'Tu es le seul admin : tu devras en nommer un autre avant de partir.'
+	String get soleAdmin => 'Tu es le seul admin : tu devras en nommer un autre avant de partir.';
+
+	/// fr: 'Tu es le dernier membre : le groupe sera supprimé si tu pars.'
+	String get lastMember => 'Tu es le dernier membre : le groupe sera supprimé si tu pars.';
+
+	/// fr: 'Quitter « ${name} » ?'
+	String leaveTitle({required Object name}) => 'Quitter « ${name} » ?';
+
+	/// fr: 'Tu ne verras plus les idées et les souhaits partagés dans ce groupe.'
+	String get leaveBody => 'Tu ne verras plus les idées et les souhaits partagés dans ce groupe.';
+
+	/// fr: 'Quitter'
+	String get leaveConfirm => 'Quitter';
+
+	/// fr: 'Tu as quitté le groupe'
+	String get left => 'Tu as quitté le groupe';
+
+	/// fr: 'Ce groupe n'est plus disponible.'
+	String get gone => 'Ce groupe n\'est plus disponible.';
+
+	/// fr: 'Retour'
+	String get back => 'Retour';
+}
+
+// Path: family.settings
+class Translations$family$settings$fr {
+	Translations$family$settings$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Notifications'
+	String get title => 'Notifications';
+
+	/// fr: 'Choisis ce qui mérite de te déranger.'
+	String get subtitle => 'Choisis ce qui mérite de te déranger.';
+
+	/// fr: 'Rappels d'anniversaire et de Noël'
+	String get reminders => 'Rappels d\'anniversaire et de Noël';
+
+	/// fr: 'Un mois et une semaine avant, avec le nombre d'idées dispo'
+	String get remindersHint => 'Un mois et une semaine avant, avec le nombre d\'idées dispo';
+
+	/// fr: 'Réservations et annulations'
+	String get reservations => 'Réservations et annulations';
+
+	/// fr: 'Quand un proche prend ou relâche un cadeau'
+	String get reservationsHint => 'Quand un proche prend ou relâche un cadeau';
+
+	/// fr: 'Nouveaux membres'
+	String get newMembers => 'Nouveaux membres';
+
+	/// fr: 'Quand quelqu'un rejoint un de tes groupes'
+	String get newMembersHint => 'Quand quelqu\'un rejoint un de tes groupes';
+
+	/// fr: 'Le rappel d'une réservation non achetée reste toujours actif : il ne concerne que toi.'
+	String get info => 'Le rappel d\'une réservation non achetée reste toujours actif : il ne concerne que toi.';
+}
+
+// Path: family.child
+class Translations$family$child$fr {
+	Translations$family$child$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Ajouter un enfant'
+	String get addTitle => 'Ajouter un enfant';
+
+	/// fr: 'Modifier le profil'
+	String get editTitle => 'Modifier le profil';
+
+	/// fr: 'Il n'a pas de compte : ce sont ses parents qui gèrent son profil.'
+	String get intro => 'Il n\'a pas de compte : ce sont ses parents qui gèrent son profil.';
+
+	/// fr: 'Ajouter une photo'
+	String get addPhoto => 'Ajouter une photo';
+
+	/// fr: 'Changer la photo'
+	String get changePhoto => 'Changer la photo';
+
+	/// fr: 'Prénom'
+	String get name => 'Prénom';
+
+	/// fr: 'Son prénom'
+	String get nameHint => 'Son prénom';
+
+	/// fr: 'Date d'anniversaire'
+	String get birthday => 'Date d\'anniversaire';
+
+	/// fr: 'Autre parent'
+	String get otherParent => 'Autre parent';
+
+	/// fr: 'Facultatif'
+	String get optional => 'Facultatif';
+
+	/// fr: 'Parmi les adultes de tes groupes. Il pourra modifier le profil comme toi.'
+	String get otherParentHint => 'Parmi les adultes de tes groupes. Il pourra modifier le profil comme toi.';
+
+	/// fr: 'Personne d'autre dans tes groupes pour l'instant.'
+	String get noAdults => 'Personne d\'autre dans tes groupes pour l\'instant.';
+
+	/// fr: 'Dans quels groupes ?'
+	String get groupsTitle => 'Dans quels groupes ?';
+
+	/// fr: 'Ajouter ${name}'
+	String submitNamed({required Object name}) => 'Ajouter ${name}';
+
+	/// fr: 'Ajouter l'enfant'
+	String get submit => 'Ajouter l\'enfant';
+
+	/// fr: 'Enregistrer'
+	String get save => 'Enregistrer';
+
+	/// fr: '${name} a été ajouté'
+	String added({required Object name}) => '${name} a été ajouté';
+
+	/// fr: 'Modifications enregistrées'
+	String get saved => 'Modifications enregistrées';
 }
 
 // Path: groupSetup.choice
@@ -1480,6 +1785,96 @@ extension on Translations {
 			'common.later' => 'Plus tard',
 			'common.setupStepShort' => ({required Object step, required Object total}) => 'Étape ${step} sur ${total}',
 			'common.back' => 'Retour',
+			'family.title' => 'Ma famille',
+			'family.myProfile' => 'Mon profil',
+			'family.profileLine' => ({required Object date}) => '${date} · Mon profil',
+			'family.groupsTitle' => 'Mes groupes',
+			'family.membersOne' => '1 membre',
+			'family.membersMany' => ({required Object n}) => '${n} membres',
+			'family.roleAdmin' => 'Administrateur',
+			'family.roleMember' => 'Membre',
+			'family.copyCode' => ({required Object code}) => 'Copier le code ${code}',
+			'family.codeCopied' => 'Code copié',
+			'family.joinOrCreate' => 'Rejoindre ou créer un groupe',
+			'family.createGroup' => 'Créer un groupe',
+			'family.createGroupHint' => 'Tu deviens administrateur et tu partages le code.',
+			'family.joinGroup' => 'Rejoindre avec un code',
+			'family.joinGroupHint' => 'Un proche t\'a donné un code à 6 caractères.',
+			'family.noGroups' => 'Tu ne fais partie d\'aucun groupe pour l\'instant.',
+			'family.childrenTitle' => 'Mes enfants',
+			'family.childWith' => ({required Object name}) => 'avec ${name}',
+			'family.groupsOne' => '1 groupe',
+			'family.groupsMany' => ({required Object n}) => '${n} groupes',
+			'family.addChild' => 'Ajouter un enfant',
+			'family.settingsTitle' => 'Paramètres',
+			'family.notifications' => 'Notifications',
+			'family.activeNone' => 'Aucune active',
+			'family.activeOne' => '1 active',
+			'family.activeMany' => ({required Object n}) => '${n} actives',
+			'family.signOut' => 'Se déconnecter',
+			'family.loadError' => 'Impossible de charger ta famille.',
+			'family.retry' => 'Réessayer',
+			'family.group.rename' => 'Renommer',
+			'family.group.renameTitle' => 'Renommer le groupe',
+			'family.group.renameHint' => 'Nom du groupe',
+			'family.group.renamed' => 'Groupe renommé',
+			'family.group.save' => 'Enregistrer',
+			'family.group.cancel' => 'Annuler',
+			'family.group.youAreAdmin' => ({required Object members}) => '${members} · tu es administrateur',
+			'family.group.codeTitle' => 'Code du groupe',
+			'family.group.regenerate' => 'Régénérer le code',
+			'family.group.regenerated' => 'Nouveau code créé',
+			'family.group.share' => 'Partager',
+			'family.group.copy' => 'Copier',
+			'family.group.shareMessage' => ({required Object name, required Object code}) => 'Rejoins « ${name} » sur MemoryGifts avec le code ${code}',
+			'family.group.codeHint' => 'À donner de vive voix ou par message. Seul l\'admin peut le régénérer.',
+			'family.group.membersTitle' => 'Membres',
+			'family.group.you' => ({required Object name}) => '${name} (toi)',
+			'family.group.admin' => 'Admin',
+			'family.group.child' => 'Enfant',
+			'family.group.youLower' => 'toi',
+			'family.group.parents' => ({required Object names}) => 'parents : ${names}',
+			'family.group.and' => ' et ',
+			'family.group.makeAdmin' => 'Nommer administrateur',
+			'family.group.removeMember' => 'Retirer du groupe',
+			'family.group.promoted' => ({required Object name}) => '${name} est maintenant administrateur',
+			'family.group.removed' => ({required Object name}) => '${name} a été retiré du groupe',
+			'family.group.leave' => 'Quitter le groupe',
+			'family.group.soleAdmin' => 'Tu es le seul admin : tu devras en nommer un autre avant de partir.',
+			'family.group.lastMember' => 'Tu es le dernier membre : le groupe sera supprimé si tu pars.',
+			'family.group.leaveTitle' => ({required Object name}) => 'Quitter « ${name} » ?',
+			'family.group.leaveBody' => 'Tu ne verras plus les idées et les souhaits partagés dans ce groupe.',
+			'family.group.leaveConfirm' => 'Quitter',
+			'family.group.left' => 'Tu as quitté le groupe',
+			'family.group.gone' => 'Ce groupe n\'est plus disponible.',
+			'family.group.back' => 'Retour',
+			'family.settings.title' => 'Notifications',
+			'family.settings.subtitle' => 'Choisis ce qui mérite de te déranger.',
+			'family.settings.reminders' => 'Rappels d\'anniversaire et de Noël',
+			'family.settings.remindersHint' => 'Un mois et une semaine avant, avec le nombre d\'idées dispo',
+			'family.settings.reservations' => 'Réservations et annulations',
+			'family.settings.reservationsHint' => 'Quand un proche prend ou relâche un cadeau',
+			'family.settings.newMembers' => 'Nouveaux membres',
+			'family.settings.newMembersHint' => 'Quand quelqu\'un rejoint un de tes groupes',
+			'family.settings.info' => 'Le rappel d\'une réservation non achetée reste toujours actif : il ne concerne que toi.',
+			'family.child.addTitle' => 'Ajouter un enfant',
+			'family.child.editTitle' => 'Modifier le profil',
+			'family.child.intro' => 'Il n\'a pas de compte : ce sont ses parents qui gèrent son profil.',
+			'family.child.addPhoto' => 'Ajouter une photo',
+			'family.child.changePhoto' => 'Changer la photo',
+			'family.child.name' => 'Prénom',
+			'family.child.nameHint' => 'Son prénom',
+			'family.child.birthday' => 'Date d\'anniversaire',
+			'family.child.otherParent' => 'Autre parent',
+			'family.child.optional' => 'Facultatif',
+			'family.child.otherParentHint' => 'Parmi les adultes de tes groupes. Il pourra modifier le profil comme toi.',
+			'family.child.noAdults' => 'Personne d\'autre dans tes groupes pour l\'instant.',
+			'family.child.groupsTitle' => 'Dans quels groupes ?',
+			'family.child.submitNamed' => ({required Object name}) => 'Ajouter ${name}',
+			'family.child.submit' => 'Ajouter l\'enfant',
+			'family.child.save' => 'Enregistrer',
+			'family.child.added' => ({required Object name}) => '${name} a été ajouté',
+			'family.child.saved' => 'Modifications enregistrées',
 			'giftDetail.back' => 'Retour',
 			'giftDetail.more' => 'Plus d\'options',
 			'giftDetail.available' => 'Disponible',
@@ -1781,8 +2176,6 @@ extension on Translations {
 			'shell.groups' => 'Groupes',
 			'shell.add' => 'Noter une idée',
 			'shell.comingSoon' => 'Bientôt disponible',
-			'shell.groupsTitle' => 'Groupes',
-			'shell.groupsMessage' => 'Tes groupes, leurs membres et les paramètres arrivent bientôt.',
 			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',
 			'welcome.signIn' => 'Se connecter',
 			'welcome.register' => 'Créer un compte',

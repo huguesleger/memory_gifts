@@ -13,4 +13,21 @@ abstract class GroupRepository {
   TaskEither<Failure, String> previewGroup(String code);
 
   TaskEither<Failure, String> joinGroup(String code);
+
+  TaskEither<Failure, Unit> renameGroup({
+    required String groupId,
+    required String name,
+  });
+
+  TaskEither<Failure, Unit> regenerateCode(String groupId);
+
+  TaskEither<Failure, Unit> removeMember({
+    required String groupId,
+    required String memberId,
+  });
+
+  TaskEither<Failure, Unit> promoteMember({
+    required String groupId,
+    required String memberId,
+  });
 }

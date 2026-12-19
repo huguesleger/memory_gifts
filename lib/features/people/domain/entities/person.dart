@@ -22,6 +22,7 @@ class Person extends Equatable {
     required this.photoUrl,
     required this.birthday,
     required this.groupNames,
+    this.parentIds = const [],
   });
 
   final String id;
@@ -30,6 +31,9 @@ class Person extends Equatable {
   final Option<String> photoUrl;
   final Option<Birthday> birthday;
   final List<String> groupNames;
+  final List<String> parentIds;
+
+  bool get isChild => kind is ChildPerson;
 
   String get initial => displayName.trim().isEmpty
       ? '?'
@@ -43,5 +47,6 @@ class Person extends Equatable {
     photoUrl,
     birthday,
     groupNames,
+    parentIds,
   ];
 }

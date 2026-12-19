@@ -20,4 +20,8 @@ Person personFromJson(
   },
   birthday: birthdayFromJson(json),
   groupNames: groupNames,
+  parentIds: switch (json['parentIds']) {
+    final List<dynamic> ids => ids.whereType<String>().toList(),
+    _ => const [],
+  },
 );

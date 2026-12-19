@@ -47,7 +47,11 @@ void main() {
   final today = DateTime(2026, 12, 10);
   final sources = ReservationsSources(
     people: Some([
-      _person('ludmila', 'Ludmila', const Birthday(day: 22, month: 12, year: None())),
+      _person(
+        'ludmila',
+        'Ludmila',
+        const Birthday(day: 22, month: 12, year: None()),
+      ),
       _person('sacha', 'Sacha', const Birthday(day: 3, month: 5, year: None())),
     ]),
     gifts: Some([
@@ -68,20 +72,23 @@ void main() {
     ]),
   );
 
-  test('groups my active reservations by person and occasion, soonest first', () {
-    final overview = sources.overview(uid: 'me', today: today).toNullable()!;
-    expect(
-      overview.groups.map((g) => (g.recipient.toNullable()!.id, g.daysLeft)),
-      [('ludmila', const Some(12)), ('sacha', const Some(15))],
-    );
-    expect(
-      overview.groups.first.items.map((i) => i.gift.id),
-      ['liseuse', 'atelier'],
-    );
-    expect(overview.count(const AllReservations()), 4);
-    expect(overview.count(const ToBuyReservations()), 3);
-    expect(overview.count(const BoughtReservations()), 1);
-  });
+  test(
+    'groups my active reservations by person and occasion, soonest first',
+    () {
+      final overview = sources.overview(uid: 'me', today: today).toNullable()!;
+      expect(
+        overview.groups.map((g) => (g.recipient.toNullable()!.id, g.daysLeft)),
+        [('ludmila', const Some(12)), ('sacha', const Some(15))],
+      );
+      expect(overview.groups.first.items.map((i) => i.gift.id), [
+        'liseuse',
+        'atelier',
+      ]);
+      expect(overview.count(const AllReservations()), 4);
+      expect(overview.count(const ToBuyReservations()), 3);
+      expect(overview.count(const BoughtReservations()), 1);
+    },
+  );
 
   test('the bought filter keeps only groups with a bought gift', () {
     final overview = sources.overview(uid: 'me', today: today).toNullable()!;

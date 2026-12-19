@@ -6,19 +6,16 @@ class BirthdayPickerCubit extends SafeCubit<BirthdayPickerState> {
   BirthdayPickerCubit({
     required Option<DateTime> initial,
     required DateTime today,
+    int defaultAge = 30,
   }) : super(
          BirthdayPickerState(
            today: today,
            visibleMonth: initial
                .map((date) => DateTime(date.year, date.month))
-               .getOrElse(
-                 () => DateTime(today.year - _defaultAge, today.month),
-               ),
+               .getOrElse(() => DateTime(today.year - defaultAge, today.month)),
            selected: initial,
          ),
        );
-
-  static const int _defaultAge = 30;
 
   DateTime get _visible => state.visibleMonth;
 
@@ -32,13 +29,23 @@ class BirthdayPickerCubit extends SafeCubit<BirthdayPickerState> {
 
   void selectDay(DateTime day) => emit(state.copyWith(selected: Some(day)));
 
-  void _show(DateTime month) => emit(
-    state.copyWith(
-      visibleMonth: month.isBefore(state.firstMonth)
-          ? state.firstMonth
-          : month.isAfter(state.lastMonth)
-          ? state.lastMonth
-          : month,
-    ),
-  );
+  void _show(DateTime month) {
+    final visible = month.isBefore(state.firstMonth)
+        ? state.firstMonth
+        : month.isAfter(state.lastMonth)
+        ? state.lastMonth
+        : month;
+    emit(
+      state.copyWith(
+        visibleMonth: visible,
+        selected: state.selected.map((day) => _moveTo(day, visible)),
+      ),
+    );
+  }
+
+  DateTime _moveTo(DateTime day, DateTime month) {
+    final lastDay = DateTime(month.year, month.month + 1, 0).day;
+    final moved = DateTime(month.year, month.month, day.day.clamp(1, lastDay));
+    return moved.isAfter(state.today) ? state.today : moved;
+  }
 }

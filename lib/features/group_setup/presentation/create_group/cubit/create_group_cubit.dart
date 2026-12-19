@@ -17,7 +17,7 @@ class CreateGroupCubit extends SafeCubit<CreateGroupState> {
         .createGroup(state.name.trim())
         .match(
           (failure) => state.copyWith(status: CreateGroupFailed(failure)),
-          (_) => state.copyWith(status: const CreateGroupSubmitting()),
+          (_) => state.copyWith(status: const CreateGroupDone()),
         )
         .map(emit)
         .run();

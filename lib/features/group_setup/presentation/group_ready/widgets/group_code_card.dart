@@ -55,21 +55,11 @@ class GroupCodeCard extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Row(
-          children: code.characters
-              .toList()
-              .asMap()
-              .entries
-              .map(
-                (entry) => Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: entry.key == 0 ? 0 : AppSpacing.s,
-                    ),
-                    child: CodeTile(character: entry.value),
-                  ),
-                ),
-              )
-              .toList(),
+          spacing: AppSpacing.s,
+          children: [
+            for (final character in code.characters)
+              Expanded(child: CodeTile(character: character)),
+          ],
         ),
       ],
     ),

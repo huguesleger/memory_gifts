@@ -75,6 +75,8 @@ class SessionCubit extends SafeCubit<SessionState> {
     _notificationRepository.syncToken(user.uid).run();
   }
 
+  Option<AppUser> get user => _userOf(state);
+
   Option<AppUser> _userOf(SessionState state) => switch (state) {
     SessionNeedsGroup(:final user) ||
     SessionGroupJoined(:final user) ||

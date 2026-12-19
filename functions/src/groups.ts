@@ -5,6 +5,7 @@ import { onCall } from "firebase-functions/v2/https";
 import { db } from "./config.js";
 import { recomputeGift } from "./gift_readers.js";
 import { asString, asStringList, fail, requireUid } from "./helpers.js";
+import { childrenToDetach, promoteMember, removeMember } from "./membership.js";
 
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const CODE_LENGTH = 6;
@@ -100,23 +101,43 @@ export const removeGroupMember = onCall(async (request) => {
   const group = memberId === uid
     ? await db.collection("groups").doc(groupId).get()
     : await adminGroup(uid, groupId);
-  const members = asStringList(group.get("memberIds"));
-  const remaining = members.filter((id) => id !== memberId);
-  const admins = asStringList(group.get("adminIds"))
-    .filter((id) => id !== memberId);
+  const removal = removeMember(
+    asStringList(group.get("memberIds")),
+    asStringList(group.get("adminIds")),
+    memberId,
+  );
   const batch = db.batch();
-  if (remaining.length === 0) {
-    batch.delete(group.ref);
-  } else {
-    batch.update(group.ref, {
-      memberIds: remaining,
-      adminIds: admins.length > 0 ? admins : [remaining[0]],
-    });
+  switch (removal.kind) {
+    case "refused":
+      return fail(removal.reason);
+    case "delete":
+      batch.delete(group.ref);
+      break;
+    case "update":
+      batch.update(group.ref, {
+        memberIds: removal.memberIds,
+        adminIds: removal.adminIds,
+      });
+      break;
   }
   batch.update(db.collection("users").doc(memberId), {
     groupIds: FieldValue.arrayRemove(groupId),
   });
   await batch.commit();
+  return { groupId };
+});
+
+export const promoteGroupMember = onCall(async (request) => {
+  const uid = requireUid(request);
+  const groupId = asString(request.data?.groupId, "groupId");
+  const memberId = asString(request.data?.memberId, "memberId");
+  const group = await adminGroup(uid, groupId);
+  const adminIds = promoteMember(
+    asStringList(group.get("memberIds")),
+    asStringList(group.get("adminIds")),
+    memberId,
+  ) ?? fail("Cette personne ne fait pas partie du groupe.");
+  await group.ref.update({ adminIds });
   return { groupId };
 });
 
@@ -150,6 +171,34 @@ export const onGroupMembersChange = onDocumentWritten(
       ...after.filter((id) => !before.includes(id)),
     ];
     const refs = await affectedGiftRefs(event.params.groupId, changed);
-    await Promise.all(refs.map(recomputeGift));
+    await Promise.all([
+      ...refs.map(recomputeGift),
+      before.some((id) => !after.includes(id))
+        ? detachOrphanChildren(event.params.groupId, after)
+        : Promise.resolve(),
+    ]);
   },
 );
+
+const detachOrphanChildren = async (groupId: string, memberIds: string[]) => {
+  const children = await db.collection("children")
+    .where("groupIds", "array-contains", groupId).get();
+  const detached = childrenToDetach(
+    children.docs.map((doc) => ({
+      id: doc.id,
+      parentIds: asStringList(doc.get("parentIds")),
+    })),
+    memberIds,
+  );
+  if (detached.length === 0) return;
+  const group = db.collection("groups").doc(groupId);
+  const batch = db.batch();
+  detached.forEach((id) =>
+    batch.update(db.collection("children").doc(id), {
+      groupIds: FieldValue.arrayRemove(groupId),
+    }));
+  if ((await group.get()).exists) {
+    batch.update(group, { childIds: FieldValue.arrayRemove(...detached) });
+  }
+  await batch.commit();
+};

@@ -7,19 +7,25 @@ import 'package:memory_gifts/features/group_setup/presentation/create_group/cubi
 import 'package:memory_gifts/features/group_setup/presentation/create_group/cubit/create_group_state.dart';
 
 class CreateGroupPageRoute extends StatelessWidget {
-  const CreateGroupPageRoute({super.key});
+  const CreateGroupPageRoute({super.key, this.isOnboarding = true});
+
+  final bool isOnboarding;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (context) =>
         CreateGroupCubit(groupRepository: context.read<GroupRepository>()),
     child: BlocConsumer<CreateGroupCubit, CreateGroupState>(
-      listenWhen: (_, current) => current.status is CreateGroupFailed,
+      listenWhen: (_, current) =>
+          current.status is CreateGroupFailed ||
+          (!isOnboarding && current.status is CreateGroupDone),
       listener: (context, state) => switch (state.status) {
         CreateGroupFailed(:final failure) => showFailure(context, failure),
+        CreateGroupDone() => Navigator.of(context).pop(),
         CreateGroupEditing() || CreateGroupSubmitting() => null,
       },
-      builder: (context, state) => CreateGroupScreen(state: state),
+      builder: (context, state) =>
+          CreateGroupScreen(state: state, isOnboarding: isOnboarding),
     ),
   );
 }

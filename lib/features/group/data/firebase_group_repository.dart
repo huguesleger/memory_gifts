@@ -47,6 +47,39 @@ class FirebaseGroupRepository implements GroupRepository {
   TaskEither<Failure, String> joinGroup(String code) =>
       _callForString('joinGroup', {'code': code}, 'groupId');
 
+  @override
+  TaskEither<Failure, Unit> renameGroup({
+    required String groupId,
+    required String name,
+  }) => TaskEither.tryCatch(() async {
+    await _firestore.collection('groups').doc(groupId).update({'name': name});
+    return unit;
+  }, (error, _) => mapError(error));
+
+  @override
+  TaskEither<Failure, Unit> regenerateCode(String groupId) =>
+      CloudFunction.call('regenerateGroupCode', {
+        'groupId': groupId,
+      }).map((_) => unit);
+
+  @override
+  TaskEither<Failure, Unit> removeMember({
+    required String groupId,
+    required String memberId,
+  }) => CloudFunction.call('removeGroupMember', {
+    'groupId': groupId,
+    'memberId': memberId,
+  }).map((_) => unit);
+
+  @override
+  TaskEither<Failure, Unit> promoteMember({
+    required String groupId,
+    required String memberId,
+  }) => CloudFunction.call('promoteGroupMember', {
+    'groupId': groupId,
+    'memberId': memberId,
+  }).map((_) => unit);
+
   TaskEither<Failure, String> _callForString(
     String function,
     Map<String, dynamic> data,

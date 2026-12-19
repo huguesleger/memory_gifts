@@ -10,6 +10,8 @@ class AppUser extends Equatable {
     required this.birthday,
     required this.groupIds,
     required this.remindersEnabled,
+    required this.reservationAlertsEnabled,
+    required this.newMemberAlertsEnabled,
   });
 
   final String uid;
@@ -18,6 +20,8 @@ class AppUser extends Equatable {
   final Option<Birthday> birthday;
   final List<String> groupIds;
   final bool remindersEnabled;
+  final bool reservationAlertsEnabled;
+  final bool newMemberAlertsEnabled;
 
   @override
   List<Object?> get props => [
@@ -27,5 +31,7 @@ class AppUser extends Equatable {
     birthday,
     groupIds,
     remindersEnabled,
+    reservationAlertsEnabled,
+    newMemberAlertsEnabled,
   ];
 }

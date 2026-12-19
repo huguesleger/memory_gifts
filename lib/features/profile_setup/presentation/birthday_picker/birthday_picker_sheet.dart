@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/birthday_picker/cubit/birthday_picker_cubit.dart';
@@ -13,6 +12,8 @@ import 'package:memory_gifts/features/profile_setup/presentation/birthday_picker
 Future<Option<DateTime>> showBirthdayPicker(
   BuildContext context, {
   required Option<DateTime> initial,
+  required String title,
+  int defaultAge = 30,
 }) => showModalBottomSheet<DateTime>(
   context: context,
   isScrollControlled: true,
@@ -22,13 +23,19 @@ Future<Option<DateTime>> showBirthdayPicker(
     borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.hero)),
   ),
   builder: (_) => BlocProvider(
-    create: (_) => BirthdayPickerCubit(initial: initial, today: DateTime.now()),
-    child: const BirthdayPickerSheet(),
+    create: (_) => BirthdayPickerCubit(
+      initial: initial,
+      today: DateTime.now(),
+      defaultAge: defaultAge,
+    ),
+    child: BirthdayPickerSheet(title: title),
   ),
 ).then(Option.fromNullable);
 
 class BirthdayPickerSheet extends StatelessWidget {
-  const BirthdayPickerSheet({super.key});
+  const BirthdayPickerSheet({super.key, required this.title});
+
+  final String title;
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -46,7 +53,7 @@ class BirthdayPickerSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
             child: Text(
-              t.profileSetup.birthday,
+              title,
               style: GoogleFonts.outfit(
                 fontSize: 20,
                 fontWeight: FontWeight.w600,

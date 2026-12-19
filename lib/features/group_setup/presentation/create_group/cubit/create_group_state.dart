@@ -12,6 +12,10 @@ class CreateGroupSubmitting extends CreateGroupStatus {
   const CreateGroupSubmitting();
 }
 
+class CreateGroupDone extends CreateGroupStatus {
+  const CreateGroupDone();
+}
+
 class CreateGroupFailed extends CreateGroupStatus {
   const CreateGroupFailed(this.failure);
 
@@ -27,7 +31,8 @@ class CreateGroupState {
   final String name;
   final CreateGroupStatus status;
 
-  bool get isSubmitting => status is CreateGroupSubmitting;
+  bool get isSubmitting =>
+      status is CreateGroupSubmitting || status is CreateGroupDone;
 
   bool get canSubmit => name.trim().isNotEmpty && !isSubmitting;
 

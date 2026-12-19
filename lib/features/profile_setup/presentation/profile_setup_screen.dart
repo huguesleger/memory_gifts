@@ -27,9 +27,16 @@ class ProfileSetupScreen extends StatelessWidget {
               children: [
                 ProfileSetupHeader(state: state),
                 const SizedBox(height: AppSpacing.xl),
-                AvatarPicker(photo: state.photo),
+                AvatarPicker(
+                  photo: state.photo,
+                  onPick: context.read<ProfileSetupCubit>().pickPhoto,
+                ),
                 const SizedBox(height: AppSpacing.xl),
-                BirthdayField(birthday: state.birthday),
+                BirthdayField(
+                  label: t.profileSetup.birthday,
+                  birthday: state.birthday,
+                  onPicked: context.read<ProfileSetupCubit>().updateBirthday,
+                ),
                 const SizedBox(height: AppSpacing.m),
                 const BirthdayReminderNote(),
               ],

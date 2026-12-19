@@ -6,6 +6,13 @@ import { asStringList, userGroupIds } from "./helpers.js";
 const parentsGroupIds = async (parentIds: string[]): Promise<string[]> =>
   [...new Set((await Promise.all(parentIds.map(userGroupIds))).flat())];
 
+const existingGroupIds = async (ids: string[]): Promise<string[]> =>
+  ids.length === 0
+    ? []
+    : (await db.getAll(...ids.map((id) => db.collection("groups").doc(id))))
+      .filter((snap) => snap.exists)
+      .map((snap) => snap.id);
+
 export const onChildWrite = onDocumentWritten(
   "children/{childId}",
   async (event) => {
@@ -17,12 +24,15 @@ export const onChildWrite = onDocumentWritten(
       ? await parentsGroupIds(asStringList(after.get("parentIds")))
       : [];
     const groupIds = requested.filter((id) => allowed.includes(id));
+    const removed = before.filter((id) => !groupIds.includes(id));
+    const added = groupIds.filter((id) => !before.includes(id));
+    const existing = await existingGroupIds([...removed, ...added]);
     const batch = db.batch();
-    before.filter((id) => !groupIds.includes(id)).forEach((id) =>
+    removed.filter((id) => existing.includes(id)).forEach((id) =>
       batch.update(db.collection("groups").doc(id), {
         childIds: FieldValue.arrayRemove(childId),
       }));
-    groupIds.filter((id) => !before.includes(id)).forEach((id) =>
+    added.filter((id) => existing.includes(id)).forEach((id) =>
       batch.update(db.collection("groups").doc(id), {
         childIds: FieldValue.arrayUnion(childId),
       }));

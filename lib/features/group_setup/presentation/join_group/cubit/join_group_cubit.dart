@@ -20,7 +20,7 @@ class JoinGroupCubit extends SafeCubit<JoinGroupState> {
         .joinGroup(state.code)
         .match(
           (failure) => state.copyWith(status: JoinGroupFailed(failure)),
-          (_) => state.copyWith(status: const JoinGroupSubmitting()),
+          (_) => state.copyWith(status: const JoinGroupDone()),
         )
         .map(emit)
         .run();
