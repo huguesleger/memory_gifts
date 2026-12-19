@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 
 class HeaderSquareButton extends StatelessWidget {
@@ -20,7 +21,7 @@ class HeaderSquareButton extends StatelessWidget {
     style: IconButton.styleFrom(
       backgroundColor: AppColors.white.withValues(alpha: 0.16),
       fixedSize: const Size.square(52),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: AppRadius.fieldBorder),
     ),
     icon: Icon(icon, size: 30, color: AppColors.white),
   );

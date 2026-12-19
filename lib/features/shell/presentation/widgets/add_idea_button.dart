@@ -6,24 +6,38 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
 
 class AddIdeaButton extends StatelessWidget {
-  const AddIdeaButton({super.key});
+  const AddIdeaButton({super.key, required this.size});
+
+  final double size;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-    child: Tooltip(
-      message: t.shell.add,
+  Widget build(BuildContext context) => Tooltip(
+    message: t.shell.add,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.cardBorder,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.violet600.withValues(alpha: 0.3),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
       child: Material(
         color: AppColors.violet600,
-        borderRadius: BorderRadius.circular(18),
-        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: AppRadius.cardBorder,
           // TODO: ouvrir le formulaire d'ajout d'une idée.
           onTap: () => showInfo(context, t.shell.comingSoon),
-          child: const SizedBox.square(
-            dimension: 56,
-            child: Icon(LucideIcons.plus, size: 30, color: AppColors.white),
+          child: SizedBox.square(
+            dimension: size,
+            child: const Icon(
+              LucideIcons.plus,
+              size: 30,
+              color: AppColors.white,
+            ),
           ),
         ),
       ),

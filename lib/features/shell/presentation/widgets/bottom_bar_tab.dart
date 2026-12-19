@@ -19,18 +19,17 @@ class BottomBarTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Expanded(
-    flex: isSelected ? 2 : 1,
+    flex: isSelected ? 5 : 2,
     child: Semantics(
       selected: isSelected,
       button: true,
       label: label,
+      excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
         borderRadius: AppRadius.cardBorder,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          height: 52,
-          margin: const EdgeInsets.symmetric(horizontal: 2),
           decoration: BoxDecoration(
             color: isSelected ? AppColors.violet100 : Colors.transparent,
             borderRadius: AppRadius.cardBorder,
@@ -44,7 +43,7 @@ class BottomBarTab extends StatelessWidget {
                 color: isSelected ? AppColors.violet700 : AppColors.ink2,
               ),
               if (isSelected) ...[
-                const SizedBox(width: AppSpacing.s),
+                const SizedBox(width: AppSpacing.s + 2),
                 Flexible(
                   child: Text(
                     label,
@@ -52,7 +51,7 @@ class BottomBarTab extends StatelessWidget {
                     overflow: TextOverflow.fade,
                     softWrap: false,
                     style: GoogleFonts.inter(
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: AppColors.violet700,
                     ),

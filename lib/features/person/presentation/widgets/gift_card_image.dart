@@ -29,7 +29,7 @@ class GiftCardImage extends StatelessWidget {
       child: Center(child: Icon(LucideIcons.gift, size: 44, color: foreground)),
     );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: AppRadius.fieldBorder,
       child: SizedBox(
         height: 120,
         width: double.infinity,

@@ -22,7 +22,7 @@ class DaysChip extends StatelessWidget {
     ),
     decoration: BoxDecoration(
       color: background,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: AppRadius.chipBorder,
     ),
     child: Text(
       label,

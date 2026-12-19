@@ -31,7 +31,7 @@ class OriginLabel extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppRadius.chipBorder,
       ),
       child: Text(
         label,

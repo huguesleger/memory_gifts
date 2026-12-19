@@ -70,7 +70,7 @@ class CountdownCard extends StatelessWidget {
                 if (!overview.isMe && _total > 0) ...[
                   const SizedBox(height: AppSpacing.s + 2),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: AppRadius.pillBorder,
                     child: LinearProgressIndicator(
                       value: overview.reservedCount / _total,
                       minHeight: 10,

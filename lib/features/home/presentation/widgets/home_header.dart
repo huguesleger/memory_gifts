@@ -28,11 +28,11 @@ class HomeHeader extends StatelessWidget {
       Material(
         color: AppColors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: AppRadius.fieldBorder,
           side: const BorderSide(color: AppColors.violet100, width: 1.5),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: AppRadius.fieldBorder,
           // TODO: ouvrir le centre de notifications (hors V1).
           onTap: () => showInfo(context, t.shell.comingSoon),
           child: Tooltip(

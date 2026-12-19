@@ -22,7 +22,7 @@ class PasswordRuleChip extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: checked ? AppColors.mint : AppColors.violet50,
-          borderRadius: AppRadius.pillBorder,
+          borderRadius: AppRadius.chipBorder,
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(

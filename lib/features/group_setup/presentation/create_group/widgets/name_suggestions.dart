@@ -33,7 +33,7 @@ class NameSuggestions extends StatelessWidget {
                 backgroundColor: AppColors.white,
                 side: const BorderSide(color: AppColors.violet100, width: 1.5),
                 shape: RoundedRectangleBorder(
-                  borderRadius: AppRadius.pillBorder,
+                  borderRadius: AppRadius.fieldBorder,
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.s,

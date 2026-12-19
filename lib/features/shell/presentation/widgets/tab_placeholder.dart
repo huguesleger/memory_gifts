@@ -31,7 +31,7 @@ class TabPlaceholder extends StatelessWidget {
               height: 72,
               decoration: BoxDecoration(
                 color: AppColors.violet100,
-                borderRadius: AppRadius.cardBorder,
+                borderRadius: AppRadius.fieldBorder,
               ),
               child: Icon(icon, size: 34, color: AppColors.violet600),
             ),

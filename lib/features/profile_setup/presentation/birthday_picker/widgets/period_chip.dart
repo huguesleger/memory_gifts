@@ -37,7 +37,7 @@ class PeriodChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.violet100,
-        borderRadius: AppRadius.pillBorder,
+        borderRadius: AppRadius.fieldBorder,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
