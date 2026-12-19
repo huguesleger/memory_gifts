@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fpdart/fpdart.dart' hide State;
 import 'package:memory_gifts/core/widgets/form/app_text_field.dart';
 
@@ -32,7 +33,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
     controller: widget.controller,
     hint: widget.hint,
     validate: widget.validate,
-    icon: const Some(Icons.lock_outline_rounded),
+    icon: const Some(LucideIcons.lock),
     obscureText: _hidden,
     textInputAction: widget.textInputAction,
     autofillHints: widget.autofillHints,
@@ -40,9 +41,7 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
     trailing: Some(
       IconButton(
         onPressed: () => setState(() => _hidden = !_hidden),
-        icon: Icon(
-          _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-        ),
+        icon: Icon(_hidden ? LucideIcons.eye : LucideIcons.eyeOff),
       ),
     ),
   );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -18,7 +19,7 @@ class MonthNavigator extends StatelessWidget {
       builder: (context, state) => Row(
         children: [
           MonthArrow(
-            icon: Icons.chevron_left_rounded,
+            icon: LucideIcons.chevronLeft,
             tooltip: t.profileSetup.previousMonth,
             onPressed: state.canGoPrevious
                 ? Some(cubit.previousMonth)
@@ -42,7 +43,7 @@ class MonthNavigator extends StatelessWidget {
           ),
           const Spacer(),
           MonthArrow(
-            icon: Icons.chevron_right_rounded,
+            icon: LucideIcons.chevronRight,
             tooltip: t.profileSetup.nextMonth,
             onPressed: state.canGoNext ? Some(cubit.nextMonth) : const None(),
           ),

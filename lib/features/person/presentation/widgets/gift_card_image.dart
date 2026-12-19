@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/person/presentation/model/person_gift.dart';
@@ -25,9 +26,7 @@ class GiftCardImage extends StatelessWidget {
         PersonAvatar.palette[_paletteOrder[index % _paletteOrder.length]];
     final placeholder = ColoredBox(
       color: background,
-      child: Center(
-        child: Icon(Icons.card_giftcard_rounded, size: 44, color: foreground),
-      ),
+      child: Center(child: Icon(LucideIcons.gift, size: 44, color: foreground)),
     );
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),

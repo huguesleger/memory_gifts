@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/widgets/dashed/dashed_border_painter.dart';
@@ -30,7 +31,7 @@ class AvatarPreview extends StatelessWidget {
                 gap: 7,
               ),
               child: Icon(
-                Icons.person_outline_rounded,
+                LucideIcons.user,
                 size: 64,
                 color: AppColors.violet300,
               ),
@@ -50,7 +51,7 @@ class AvatarPreview extends StatelessWidget {
               border: Border.all(color: AppColors.violet50, width: 3),
             ),
             child: const Icon(
-              Icons.photo_camera_outlined,
+              LucideIcons.camera,
               size: 20,
               color: AppColors.white,
             ),

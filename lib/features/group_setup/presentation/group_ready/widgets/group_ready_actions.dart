@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -19,7 +20,7 @@ class GroupReadyActions extends StatelessWidget {
     children: [
       AppButton.primary(
         label: t.groupSetup.ready.share,
-        icon: const Some(Icon(Icons.ios_share_rounded, size: 22)),
+        icon: const Some(Icon(LucideIcons.share, size: 22)),
         onPressed: switch (state) {
           GroupReadyLoaded(:final group) => Some(() => _share(group)),
           GroupReadyLoading() || GroupReadyFailed() => const None(),

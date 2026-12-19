@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -51,7 +52,7 @@ class PeriodChip extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.xs),
           const Icon(
-            Icons.keyboard_arrow_down_rounded,
+            LucideIcons.chevronDown,
             size: 20,
             color: AppColors.violet700,
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -75,7 +76,7 @@ class GroupChoiceCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.s),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.violet300),
+            const Icon(LucideIcons.chevronRight, color: AppColors.violet300),
           ],
         ),
       ),

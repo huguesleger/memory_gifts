@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
@@ -52,7 +53,7 @@ class SetupStepHeader extends StatelessWidget {
             TextButton.icon(
               onPressed: () => Navigator.of(context).maybePop(),
               style: _linkStyle,
-              icon: const Icon(Icons.chevron_left_rounded, size: 24),
+              icon: const Icon(LucideIcons.chevronLeft, size: 24),
               label: Text(t.common.back),
             ),
             const Spacer(),

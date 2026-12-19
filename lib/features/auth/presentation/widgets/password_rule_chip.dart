@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
@@ -31,7 +32,7 @@ class PasswordRuleChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.check_rounded, size: 14, color: foreground),
+              Icon(LucideIcons.check, size: 14, color: foreground),
               const SizedBox(width: AppSpacing.xs),
               Text(
                 label,

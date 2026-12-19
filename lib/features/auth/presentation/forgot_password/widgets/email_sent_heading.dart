@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -24,7 +25,7 @@ class EmailSentHeading extends StatelessWidget {
               ),
               child: SizedBox.square(
                 dimension: 44,
-                child: Icon(Icons.check_rounded, color: AppColors.mintDark),
+                child: Icon(LucideIcons.check, color: AppColors.mintDark),
               ),
             ),
             const SizedBox(width: AppSpacing.m),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -58,7 +59,7 @@ class NextBirthdayTexts extends StatelessWidget {
       AppButton.light(
         label: birthday.isMe ? t.home.seeWishes : t.home.seeIdeas,
         isExpanded: false,
-        trailing: const Some(Icon(Icons.arrow_forward_rounded, size: 20)),
+        trailing: const Some(Icon(LucideIcons.arrowRight, size: 20)),
         onPressed: Some(
           () => pushPage(
             context,

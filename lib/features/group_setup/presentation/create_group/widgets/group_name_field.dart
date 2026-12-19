@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
@@ -42,7 +43,7 @@ class GroupNameField extends StatelessWidget {
             counterText: '',
             prefixIcon: const Padding(
               padding: EdgeInsets.only(left: 18, right: 10),
-              child: Icon(Icons.home_outlined, size: 22),
+              child: Icon(LucideIcons.house, size: 22),
             ),
             suffixText:
                 '${value.text.characters.length}/${GroupRepository.nameMaxLength}',

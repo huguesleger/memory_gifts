@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
@@ -15,7 +16,7 @@ class SecretNote extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       Icon(
-        isMe ? Icons.favorite_border_rounded : Icons.lock_outline_rounded,
+        isMe ? LucideIcons.heart : LucideIcons.lock,
         size: 22,
         color: AppColors.violet600,
       ),

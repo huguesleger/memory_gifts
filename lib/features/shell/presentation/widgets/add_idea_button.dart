@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -22,7 +23,7 @@ class AddIdeaButton extends StatelessWidget {
           onTap: () => showInfo(context, t.shell.comingSoon),
           child: const SizedBox.square(
             dimension: 56,
-            child: Icon(Icons.add_rounded, size: 30, color: AppColors.white),
+            child: Icon(LucideIcons.plus, size: 30, color: AppColors.white),
           ),
         ),
       ),

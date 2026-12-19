@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -14,7 +15,7 @@ class GroupChoiceCards extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       GroupChoiceCard(
-        icon: Icons.home_outlined,
+        icon: LucideIcons.house,
         iconColor: AppColors.violet600,
         iconBackground: AppColors.violet100,
         title: t.groupSetup.choice.createTitle,
@@ -24,7 +25,7 @@ class GroupChoiceCards extends StatelessWidget {
       ),
       const SizedBox(height: AppSpacing.m),
       GroupChoiceCard(
-        icon: Icons.key_outlined,
+        icon: LucideIcons.keyRound,
         iconColor: AppColors.apricotDark,
         iconBackground: AppColors.apricotLight,
         title: t.groupSetup.choice.joinTitle,

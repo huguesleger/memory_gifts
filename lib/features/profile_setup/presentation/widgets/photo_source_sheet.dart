@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/services/image/image_picker_service.dart';
@@ -18,12 +19,12 @@ Future<void> showPhotoSourceSheet(BuildContext context) {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
+            leading: const Icon(LucideIcons.camera),
             title: Text(t.profileSetup.camera),
             onTap: () => pick(sheetContext, const CameraSource()),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
+            leading: const Icon(LucideIcons.images),
             title: Text(t.profileSetup.gallery),
             onTap: () => pick(sheetContext, const GallerySource()),
           ),

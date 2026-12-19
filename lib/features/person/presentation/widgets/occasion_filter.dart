@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -34,7 +35,7 @@ class OccasionFilter extends StatelessWidget {
       label: labelOf(selected),
       isSelected: selected.isSome(),
       trailing: Icon(
-        Icons.expand_more_rounded,
+        LucideIcons.chevronDown,
         size: 20,
         color: selected.isSome() ? AppColors.white : AppColors.ink2,
       ),

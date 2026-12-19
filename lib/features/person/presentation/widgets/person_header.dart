@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -36,12 +37,12 @@ class PersonHeader extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     HeaderSquareButton(
-                      icon: Icons.chevron_left_rounded,
+                      icon: LucideIcons.chevronLeft,
                       tooltip: t.person.back,
                       onTap: () => Navigator.of(context).pop(),
                     ),
                     HeaderSquareButton(
-                      icon: Icons.more_horiz_rounded,
+                      icon: LucideIcons.ellipsis,
                       tooltip: t.person.more,
                       // TODO: options de la fiche (modifier un profil enfant…).
                       onTap: () => showInfo(context, t.shell.comingSoon),

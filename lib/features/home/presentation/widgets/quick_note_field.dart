@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
@@ -32,7 +33,7 @@ class QuickNoteField extends StatelessWidget {
           child: Row(
             children: [
               const Icon(
-                Icons.add_rounded,
+                LucideIcons.plus,
                 size: 28,
                 color: AppColors.violet600,
               ),
@@ -47,13 +48,13 @@ class QuickNoteField extends StatelessWidget {
                 ),
               ),
               QuickNoteAction(
-                icon: Icons.link_rounded,
+                icon: LucideIcons.link,
                 tooltip: t.home.addLink,
                 onTap: open,
               ),
               const SizedBox(width: AppSpacing.m - 4),
               QuickNoteAction(
-                icon: Icons.photo_camera_outlined,
+                icon: LucideIcons.camera,
                 tooltip: t.home.addPhoto,
                 onTap: open,
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -35,7 +36,7 @@ class BirthdayField extends StatelessWidget {
         child: InputDecorator(
           decoration: const InputDecoration(
             suffixIcon: Icon(
-              Icons.calendar_month_outlined,
+              LucideIcons.calendarDays,
               color: AppColors.violet600,
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_button.dart';
@@ -22,7 +23,7 @@ class AddGiftBar extends StatelessWidget {
         label: isMe
             ? t.person.addWish
             : t.person.addFor(name: person.displayName.trim().split(' ').first),
-        icon: const Some(Icon(Icons.add_rounded, size: 28)),
+        icon: const Some(Icon(LucideIcons.plus, size: 28)),
         // TODO: ouvrir le formulaire d'ajout pour cette personne.
         onPressed: Some(() => showInfo(context, t.shell.comingSoon)),
       ),

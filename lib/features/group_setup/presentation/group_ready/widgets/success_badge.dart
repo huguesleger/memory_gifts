@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 
 class SuccessBadge extends StatelessWidget {
@@ -20,7 +21,7 @@ class SuccessBadge extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: const Icon(
-          Icons.check_rounded,
+          LucideIcons.check,
           size: 38,
           color: AppColors.mintDark,
         ),

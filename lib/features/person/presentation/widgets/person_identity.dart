@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -52,11 +53,7 @@ class PersonIdentity extends StatelessWidget {
               if (details.isNotEmpty)
                 Row(
                   children: [
-                    Icon(
-                      Icons.calendar_today_outlined,
-                      size: 17,
-                      color: detailsColor,
-                    ),
+                    Icon(LucideIcons.calendar, size: 17, color: detailsColor),
                     const SizedBox(width: AppSpacing.s),
                     Expanded(
                       child: Text(

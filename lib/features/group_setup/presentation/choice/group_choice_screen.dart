@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -35,10 +36,7 @@ class GroupChoiceScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           const GroupChoiceCards(),
           const SizedBox(height: AppSpacing.l),
-          SetupNote(
-            icon: Icons.info_outline_rounded,
-            text: t.groupSetup.choice.note,
-          ),
+          SetupNote(icon: LucideIcons.info, text: t.groupSetup.choice.note),
         ],
       ),
     ),

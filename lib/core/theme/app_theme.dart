@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 
@@ -23,6 +24,10 @@ class AppTheme {
         onSurface: AppColors.ink,
       ),
       scaffoldBackgroundColor: AppColors.violet50,
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(LucideIcons.chevronLeft),
+        closeButtonIconBuilder: (_) => const Icon(LucideIcons.x),
+      ),
       textTheme: GoogleFonts.interTextTheme(
         base.textTheme,
       ).apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),

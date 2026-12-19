@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
@@ -47,23 +48,15 @@ class AppBottomBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            item(const HomeTab(), Icons.home_outlined, t.shell.home),
+            item(const HomeTab(), LucideIcons.house, t.shell.home),
             item(
               const ReservationsTab(),
-              Icons.card_giftcard_rounded,
+              LucideIcons.gift,
               t.shell.reservations,
             ),
             const AddIdeaButton(),
-            item(
-              const WishesTab(),
-              Icons.favorite_border_rounded,
-              t.shell.wishes,
-            ),
-            item(
-              const GroupsTab(),
-              Icons.people_outline_rounded,
-              t.shell.groups,
-            ),
+            item(const WishesTab(), LucideIcons.heart, t.shell.wishes),
+            item(const GroupsTab(), LucideIcons.users, t.shell.groups),
           ],
         ),
       ),

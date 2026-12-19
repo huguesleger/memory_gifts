@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -11,7 +12,7 @@ class NotificationBenefits extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     children: [
       NotificationBenefitTile(
-        icon: Icons.cake_outlined,
+        icon: LucideIcons.cake,
         iconColor: AppColors.pinkDark,
         iconBackground: AppColors.pinkLight,
         title: t.notificationsSetup.birthdayTitle,
@@ -19,7 +20,7 @@ class NotificationBenefits extends StatelessWidget {
       ),
       const SizedBox(height: AppSpacing.s + 4),
       NotificationBenefitTile(
-        icon: Icons.card_giftcard_outlined,
+        icon: LucideIcons.gift,
         iconColor: AppColors.apricotDark,
         iconBackground: AppColors.apricotLight,
         title: t.notificationsSetup.reservedTitle,
@@ -27,7 +28,7 @@ class NotificationBenefits extends StatelessWidget {
       ),
       const SizedBox(height: AppSpacing.s + 4),
       NotificationBenefitTile(
-        icon: Icons.replay_rounded,
+        icon: LucideIcons.rotateCcw,
         iconColor: AppColors.violet600,
         iconBackground: AppColors.violet100,
         title: t.notificationsSetup.releasedTitle,

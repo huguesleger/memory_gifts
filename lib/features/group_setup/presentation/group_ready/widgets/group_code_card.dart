@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -47,7 +48,7 @@ class GroupCodeCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              icon: const Icon(Icons.copy_rounded, size: 20),
+              icon: const Icon(LucideIcons.copy, size: 20),
               label: Text(t.groupSetup.ready.copy),
             ),
           ],

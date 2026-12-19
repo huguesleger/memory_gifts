@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/features/home/presentation/home_page_route.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
@@ -26,12 +27,12 @@ class ShellScreen extends StatelessWidget {
       children: [
         HomePageRoute(user: user),
         TabPlaceholder(
-          icon: Icons.card_giftcard_rounded,
+          icon: LucideIcons.gift,
           title: t.shell.reservationsTitle,
           message: t.shell.reservationsMessage,
         ),
         TabPlaceholder(
-          icon: Icons.favorite_border_rounded,
+          icon: LucideIcons.heart,
           title: t.shell.wishesTitle,
           message: t.shell.wishesMessage,
         ),
