@@ -29,6 +29,22 @@ final class OtherOccasion extends GiftOccasion {
   const OtherOccasion();
 }
 
+sealed class GiftVisibility {
+  const GiftVisibility();
+}
+
+final class GroupsVisibility extends GiftVisibility {
+  const GroupsVisibility(this.groupIds);
+
+  final List<String> groupIds;
+}
+
+final class PrivateVisibility extends GiftVisibility {
+  const PrivateVisibility(this.invitedIds);
+
+  final List<String> invitedIds;
+}
+
 class Gift extends Equatable {
   const Gift({
     required this.id,
@@ -43,6 +59,7 @@ class Gift extends Equatable {
     required this.archived,
     required this.occasion,
     required this.readerIds,
+    required this.visibility,
   });
 
   final String id;
@@ -57,6 +74,7 @@ class Gift extends Equatable {
   final bool archived;
   final Option<GiftOccasion> occasion;
   final List<String> readerIds;
+  final GiftVisibility visibility;
 
   bool get isWish => kind is GiftWish;
 
@@ -74,5 +92,6 @@ class Gift extends Equatable {
     archived,
     occasion,
     readerIds,
+    visibility,
   ];
 }

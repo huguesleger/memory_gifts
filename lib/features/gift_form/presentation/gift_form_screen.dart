@@ -21,7 +21,7 @@ class GiftFormScreen extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            GiftFormHeader(isWish: form.isWish),
+            GiftFormHeader(isWish: form.isWish, isEditing: form.isEditing),
             Expanded(
               child: ListView(
                 keyboardDismissBehavior:
@@ -51,6 +51,7 @@ class GiftFormScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SaveGiftBar(
         isWish: form.isWish,
+        isEditing: form.isEditing,
         submission: form.submission,
       ),
     );

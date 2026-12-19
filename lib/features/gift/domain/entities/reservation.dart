@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:fpdart/fpdart.dart';
 
 sealed class ReservationStatus {
   const ReservationStatus();
@@ -21,14 +22,16 @@ class Reservation extends Equatable {
     required this.giftId,
     required this.status,
     required this.reservedBy,
+    required this.reservedAt,
   });
 
   final String giftId;
   final ReservationStatus status;
   final String reservedBy;
+  final Option<DateTime> reservedAt;
 
   bool get isActive => status is! ReservationGiven;
 
   @override
-  List<Object?> get props => [giftId, status, reservedBy];
+  List<Object?> get props => [giftId, status, reservedBy, reservedAt];
 }

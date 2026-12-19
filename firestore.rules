@@ -71,6 +71,10 @@ service cloud.firestore {
             && changes().hasOnly(['status', 'boughtAt'])
             && request.resource.data.boughtAt == request.time)
           || (resource.data.status == 'bought'
+            && request.resource.data.status == 'reserved'
+            && changes().hasOnly(['status', 'boughtAt'])
+            && !('boughtAt' in request.resource.data))
+          || (resource.data.status == 'bought'
             && request.resource.data.status == 'given'
             && changes().hasOnly(['status']))
         );

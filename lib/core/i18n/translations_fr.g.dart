@@ -43,6 +43,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
+	late final Translations$giftDetail$fr giftDetail = Translations$giftDetail$fr.internal(_root);
 	late final Translations$giftForm$fr giftForm = Translations$giftForm$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
@@ -117,6 +118,160 @@ class Translations$common$fr {
 	String get back => 'Retour';
 }
 
+// Path: giftDetail
+class Translations$giftDetail$fr {
+	Translations$giftDetail$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Retour'
+	String get back => 'Retour';
+
+	/// fr: 'Plus d'options'
+	String get more => 'Plus d\'options';
+
+	/// fr: 'Disponible'
+	String get available => 'Disponible';
+
+	/// fr: 'Réservé par toi'
+	String get reservedByMe => 'Réservé par toi';
+
+	/// fr: 'Réservé par $name'
+	String reservedBy({required Object name}) => 'Réservé par ${name}';
+
+	/// fr: 'Acheté par toi'
+	String get boughtByMe => 'Acheté par toi';
+
+	/// fr: 'Acheté par $name'
+	String boughtBy({required Object name}) => 'Acheté par ${name}';
+
+	/// fr: 'Offert'
+	String get given => 'Offert';
+
+	/// fr: 'quelqu'un'
+	String get someone => 'quelqu\'un';
+
+	/// fr: 'Ton idée'
+	String get yourIdea => 'Ton idée';
+
+	/// fr: 'Idée de $name'
+	String ideaOf({required Object name}) => 'Idée de ${name}';
+
+	/// fr: 'Ton souhait'
+	String get yourWish => 'Ton souhait';
+
+	/// fr: 'Souhait de $name'
+	String wishOf({required Object name}) => 'Souhait de ${name}';
+
+	/// fr: 'pour $name'
+	String forName({required Object name}) => 'pour ${name}';
+
+	/// fr: 'Anniversaire'
+	String get birthday => 'Anniversaire';
+
+	/// fr: 'Noël'
+	String get christmas => 'Noël';
+
+	/// fr: 'Autre occasion'
+	String get other => 'Autre occasion';
+
+	/// fr: 'Réservé le $date · tes proches sont prévenus'
+	String reservedOn({required Object date}) => 'Réservé le ${date} · tes proches sont prévenus';
+
+	/// fr: 'Réservé · tes proches sont prévenus'
+	String get reservedNow => 'Réservé · tes proches sont prévenus';
+
+	/// fr: 'Passera en « Offert » après le $date'
+	String givenAfter({required Object date}) => 'Passera en « Offert » après le ${date}';
+
+	/// fr: 'Voir sur $site'
+	String seeOn({required Object site}) => 'Voir sur ${site}';
+
+	/// fr: 'Ouvrir le lien'
+	String get openLink => 'Ouvrir le lien';
+
+	/// fr: 'Impossible d'ouvrir ce lien.'
+	String get linkError => 'Impossible d\'ouvrir ce lien.';
+
+	List<String> get steps => [
+		'Disponible',
+		'Réservé',
+		'Acheté',
+		'Offert',
+	];
+
+	/// fr: 'Secret pour $name · visible par $groups'
+	String secretGroups({required Object name, required Object groups}) => 'Secret pour ${name} · visible par ${groups}';
+
+	/// fr: 'Secret pour $name · partagé en privé'
+	String secretPrivate({required Object name}) => 'Secret pour ${name} · partagé en privé';
+
+	/// fr: 'Visible par $groups'
+	String wishGroups({required Object groups}) => 'Visible par ${groups}';
+
+	/// fr: 'Partagé en privé'
+	String get wishPrivate => 'Partagé en privé';
+
+	/// fr: 'et'
+	String get and => 'et';
+
+	/// fr: 'Je le prends'
+	String get take => 'Je le prends';
+
+	/// fr: 'Je l'ai acheté'
+	String get bought => 'Je l\'ai acheté';
+
+	/// fr: 'Je ne le prends plus'
+	String get release => 'Je ne le prends plus';
+
+	/// fr: 'C'est offert !'
+	String get offered => 'C\'est offert !';
+
+	/// fr: 'Annuler l'achat'
+	String get cancelPurchase => 'Annuler l\'achat';
+
+	/// fr: 'Modifier'
+	String get edit => 'Modifier';
+
+	/// fr: 'Supprimer'
+	String get delete => 'Supprimer';
+
+	/// fr: 'Supprimer cette idée ?'
+	String get deleteIdeaTitle => 'Supprimer cette idée ?';
+
+	/// fr: 'Supprimer ce souhait ?'
+	String get deleteWishTitle => 'Supprimer ce souhait ?';
+
+	/// fr: '« $title » disparaîtra pour tous tes proches. Cette action est définitive.'
+	String deleteBody({required Object title}) => '« ${title} » disparaîtra pour tous tes proches. Cette action est définitive.';
+
+	/// fr: 'Annuler'
+	String get cancel => 'Annuler';
+
+	/// fr: 'Supprimé'
+	String get deleted => 'Supprimé';
+
+	/// fr: 'Ce cadeau n'existe plus.'
+	String get gone => 'Ce cadeau n\'existe plus.';
+
+	List<String> get monthsShort => [
+		'janv.',
+		'févr.',
+		'mars',
+		'avr.',
+		'mai',
+		'juin',
+		'juil.',
+		'août',
+		'sept.',
+		'oct.',
+		'nov.',
+		'déc.',
+	];
+}
+
 // Path: giftForm
 class Translations$giftForm$fr {
 	Translations$giftForm$fr.internal(this._root);
@@ -133,6 +288,18 @@ class Translations$giftForm$fr {
 
 	/// fr: 'Nouveau souhait'
 	String get newWish => 'Nouveau souhait';
+
+	/// fr: 'Modifier l'idée'
+	String get editIdea => 'Modifier l\'idée';
+
+	/// fr: 'Modifier le souhait'
+	String get editWish => 'Modifier le souhait';
+
+	/// fr: 'Enregistrer les modifications'
+	String get saveChanges => 'Enregistrer les modifications';
+
+	/// fr: 'Modifications enregistrées'
+	String get savedChanges => 'Modifications enregistrées';
 
 	/// fr: 'Obligatoire'
 	String get required => 'Obligatoire';
@@ -1218,9 +1385,70 @@ extension on Translations {
 			'common.later' => 'Plus tard',
 			'common.setupStepShort' => ({required Object step, required Object total}) => 'Étape ${step} sur ${total}',
 			'common.back' => 'Retour',
+			'giftDetail.back' => 'Retour',
+			'giftDetail.more' => 'Plus d\'options',
+			'giftDetail.available' => 'Disponible',
+			'giftDetail.reservedByMe' => 'Réservé par toi',
+			'giftDetail.reservedBy' => ({required Object name}) => 'Réservé par ${name}',
+			'giftDetail.boughtByMe' => 'Acheté par toi',
+			'giftDetail.boughtBy' => ({required Object name}) => 'Acheté par ${name}',
+			'giftDetail.given' => 'Offert',
+			'giftDetail.someone' => 'quelqu\'un',
+			'giftDetail.yourIdea' => 'Ton idée',
+			'giftDetail.ideaOf' => ({required Object name}) => 'Idée de ${name}',
+			'giftDetail.yourWish' => 'Ton souhait',
+			'giftDetail.wishOf' => ({required Object name}) => 'Souhait de ${name}',
+			'giftDetail.forName' => ({required Object name}) => 'pour ${name}',
+			'giftDetail.birthday' => 'Anniversaire',
+			'giftDetail.christmas' => 'Noël',
+			'giftDetail.other' => 'Autre occasion',
+			'giftDetail.reservedOn' => ({required Object date}) => 'Réservé le ${date} · tes proches sont prévenus',
+			'giftDetail.reservedNow' => 'Réservé · tes proches sont prévenus',
+			'giftDetail.givenAfter' => ({required Object date}) => 'Passera en « Offert » après le ${date}',
+			'giftDetail.seeOn' => ({required Object site}) => 'Voir sur ${site}',
+			'giftDetail.openLink' => 'Ouvrir le lien',
+			'giftDetail.linkError' => 'Impossible d\'ouvrir ce lien.',
+			'giftDetail.steps.0' => 'Disponible',
+			'giftDetail.steps.1' => 'Réservé',
+			'giftDetail.steps.2' => 'Acheté',
+			'giftDetail.steps.3' => 'Offert',
+			'giftDetail.secretGroups' => ({required Object name, required Object groups}) => 'Secret pour ${name} · visible par ${groups}',
+			'giftDetail.secretPrivate' => ({required Object name}) => 'Secret pour ${name} · partagé en privé',
+			'giftDetail.wishGroups' => ({required Object groups}) => 'Visible par ${groups}',
+			'giftDetail.wishPrivate' => 'Partagé en privé',
+			'giftDetail.and' => 'et',
+			'giftDetail.take' => 'Je le prends',
+			'giftDetail.bought' => 'Je l\'ai acheté',
+			'giftDetail.release' => 'Je ne le prends plus',
+			'giftDetail.offered' => 'C\'est offert !',
+			'giftDetail.cancelPurchase' => 'Annuler l\'achat',
+			'giftDetail.edit' => 'Modifier',
+			'giftDetail.delete' => 'Supprimer',
+			'giftDetail.deleteIdeaTitle' => 'Supprimer cette idée ?',
+			'giftDetail.deleteWishTitle' => 'Supprimer ce souhait ?',
+			'giftDetail.deleteBody' => ({required Object title}) => '« ${title} » disparaîtra pour tous tes proches. Cette action est définitive.',
+			'giftDetail.cancel' => 'Annuler',
+			'giftDetail.deleted' => 'Supprimé',
+			'giftDetail.gone' => 'Ce cadeau n\'existe plus.',
+			'giftDetail.monthsShort.0' => 'janv.',
+			'giftDetail.monthsShort.1' => 'févr.',
+			'giftDetail.monthsShort.2' => 'mars',
+			'giftDetail.monthsShort.3' => 'avr.',
+			'giftDetail.monthsShort.4' => 'mai',
+			'giftDetail.monthsShort.5' => 'juin',
+			'giftDetail.monthsShort.6' => 'juil.',
+			'giftDetail.monthsShort.7' => 'août',
+			'giftDetail.monthsShort.8' => 'sept.',
+			'giftDetail.monthsShort.9' => 'oct.',
+			'giftDetail.monthsShort.10' => 'nov.',
+			'giftDetail.monthsShort.11' => 'déc.',
 			'giftForm.back' => 'Retour',
 			'giftForm.newIdea' => 'Nouvelle idée',
 			'giftForm.newWish' => 'Nouveau souhait',
+			'giftForm.editIdea' => 'Modifier l\'idée',
+			'giftForm.editWish' => 'Modifier le souhait',
+			'giftForm.saveChanges' => 'Enregistrer les modifications',
+			'giftForm.savedChanges' => 'Modifications enregistrées',
 			'giftForm.required' => 'Obligatoire',
 			'giftForm.optional' => 'Facultatif',
 			'giftForm.forWho' => 'Pour qui ?',

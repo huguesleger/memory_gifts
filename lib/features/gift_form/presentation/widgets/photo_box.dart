@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
@@ -14,14 +15,18 @@ import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_cub
 import 'package:memory_gifts/features/gift_form/presentation/widgets/photo_preview.dart';
 
 class PhotoBox extends StatelessWidget {
-  const PhotoBox({super.key, required this.photo});
+  const PhotoBox({super.key, required this.photo, required this.existingUrl});
 
   final Option<Uint8List> photo;
+  final Option<String> existingUrl;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GiftFormCubit>();
-    return photo.match(
+    final preview = photo
+        .map<ImageProvider>(MemoryImage.new)
+        .alt(() => existingUrl.map(CachedNetworkImageProvider.new));
+    return preview.match(
       () => CustomPaint(
         painter: const DashedBorderPainter(
           color: AppColors.violet300,
@@ -51,7 +56,7 @@ class PhotoBox extends StatelessWidget {
           ),
         ),
       ),
-      (bytes) => PhotoPreview(bytes: bytes, onRemove: cubit.removePhoto),
+      (image) => PhotoPreview(image: image, onRemove: cubit.removePhoto),
     );
   }
 }

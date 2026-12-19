@@ -13,6 +13,7 @@ import {
   getDoc,
   getDocs,
   query,
+  deleteField,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -178,7 +179,12 @@ describe("réservations", () => {
     await assertFails(updateDoc(asMarie, { status: "given" }));
     await assertSucceeds(updateDoc(asMarie, { status: "bought", boughtAt: serverTimestamp() }));
     await assertFails(deleteDoc(asMarie));
+    await assertFails(updateDoc(asMarie, { status: "reserved" }));
+    await assertFails(updateDoc(asHugues, { status: "reserved", boughtAt: deleteField() }));
+    await assertSucceeds(updateDoc(asMarie, { status: "reserved", boughtAt: deleteField() }));
+    await assertSucceeds(updateDoc(asMarie, { status: "bought", boughtAt: serverTimestamp() }));
     await assertSucceeds(updateDoc(asMarie, { status: "given" }));
+    await assertFails(updateDoc(asMarie, { status: "bought" }));
   });
 });
 

@@ -34,6 +34,8 @@ final class GiftFormReady extends GiftFormState {
     required this.uid,
     required this.recipientId,
     required this.groupIds,
+    this.editingId = const None(),
+    this.existingImageUrl = const None(),
     this.title = '',
     this.url = '',
     this.price = '',
@@ -50,6 +52,8 @@ final class GiftFormReady extends GiftFormState {
   final String uid;
   final Option<String> recipientId;
   final Set<String> groupIds;
+  final Option<String> editingId;
+  final Option<String> existingImageUrl;
   final String title;
   final String url;
   final String price;
@@ -64,6 +68,7 @@ final class GiftFormReady extends GiftFormState {
   GiftFormReady copyWith({
     Option<String>? recipientId,
     Set<String>? groupIds,
+    Option<String>? existingImageUrl,
     String? title,
     String? url,
     String? price,
@@ -79,6 +84,8 @@ final class GiftFormReady extends GiftFormState {
     uid: uid,
     recipientId: recipientId ?? this.recipientId,
     groupIds: groupIds ?? this.groupIds,
+    editingId: editingId,
+    existingImageUrl: existingImageUrl ?? this.existingImageUrl,
     title: title ?? this.title,
     url: url ?? this.url,
     price: price ?? this.price,
@@ -97,6 +104,8 @@ final class GiftFormReady extends GiftFormState {
     uid,
     recipientId,
     groupIds,
+    editingId,
+    existingImageUrl,
     title,
     url,
     price,

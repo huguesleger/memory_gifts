@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
-import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/gift_detail/presentation/open_gift_detail.dart';
 import 'package:memory_gifts/features/person/presentation/model/person_gift.dart';
 import 'package:memory_gifts/features/person/presentation/widgets/gift_card_action.dart';
 import 'package:memory_gifts/features/person/presentation/widgets/gift_card_image.dart';
@@ -32,8 +31,7 @@ class GiftCard extends StatelessWidget {
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
-      // TODO: ouvrir le détail du cadeau.
-      onTap: () => showInfo(context, t.shell.comingSoon),
+      onTap: () => openGiftDetail(context, item.gift.id),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.s + 2),
         child: Column(

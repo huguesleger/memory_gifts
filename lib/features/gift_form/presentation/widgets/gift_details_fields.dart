@@ -42,7 +42,10 @@ class GiftDetailsFields extends StatelessWidget {
         FormSection(
           label: t.giftForm.photo,
           tag: Some(t.giftForm.optional),
-          child: PhotoBox(photo: form.photo),
+          child: PhotoBox(
+            photo: form.photo,
+            existingUrl: form.existingImageUrl,
+          ),
         ),
         gap,
         FormSection(

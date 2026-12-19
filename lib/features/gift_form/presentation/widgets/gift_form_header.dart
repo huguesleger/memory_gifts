@@ -6,11 +6,16 @@ import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 
 class GiftFormHeader extends StatelessWidget {
-  const GiftFormHeader({super.key, required this.isWish});
+  const GiftFormHeader({
+    super.key,
+    required this.isWish,
+    required this.isEditing,
+  });
 
   static const double _buttonSize = 48;
 
   final bool isWish;
+  final bool isEditing;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -37,7 +42,12 @@ class GiftFormHeader extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            isWish ? t.giftForm.newWish : t.giftForm.newIdea,
+            switch ((isEditing, isWish)) {
+              (true, true) => t.giftForm.editWish,
+              (true, false) => t.giftForm.editIdea,
+              (false, true) => t.giftForm.newWish,
+              (false, false) => t.giftForm.newIdea,
+            },
             textAlign: TextAlign.center,
             style: GoogleFonts.outfit(
               fontSize: 21,

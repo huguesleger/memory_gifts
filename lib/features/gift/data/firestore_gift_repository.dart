@@ -72,14 +72,61 @@ class FirestoreGiftRepository implements GiftRepository {
           .flatMap(
             (giftId) => draft.photo.match(
               () => TaskEither.of(unit),
-              (bytes) => _uploadPhoto(giftId, bytes).flatMap(
-                (imageUrl) => CloudFunction.call('updateGift', {
-                  ...giftDraftToJson(draft, imageUrl: Some(imageUrl)),
-                  'giftId': giftId,
-                }).map((_) => unit),
-              ),
+              (bytes) => _uploadPhoto(
+                giftId,
+                bytes,
+              ).flatMap((imageUrl) => _update(giftId, draft, Some(imageUrl))),
             ),
           );
+
+  @override
+  TaskEither<Failure, Unit> updateGift({
+    required String giftId,
+    required GiftDraft draft,
+    required Option<String> keptImageUrl,
+  }) => draft.photo
+      .match(
+        () => TaskEither<Failure, Option<String>>.of(keptImageUrl),
+        (bytes) => _uploadPhoto(giftId, bytes).map(Some.new),
+      )
+      .flatMap((imageUrl) => _update(giftId, draft, imageUrl));
+
+  @override
+  TaskEither<Failure, Unit> deleteGift(String giftId) =>
+      CloudFunction.call('deleteGift', {'giftId': giftId}).map((_) => unit);
+
+  @override
+  TaskEither<Failure, Unit> markBought(String giftId) => _updateReservation(
+    giftId,
+    {'status': 'bought', 'boughtAt': FieldValue.serverTimestamp()},
+  );
+
+  @override
+  TaskEither<Failure, Unit> cancelPurchase(String giftId) => _updateReservation(
+    giftId,
+    {'status': 'reserved', 'boughtAt': FieldValue.delete()},
+  );
+
+  @override
+  TaskEither<Failure, Unit> markGiven(String giftId) =>
+      _updateReservation(giftId, {'status': 'given'});
+
+  TaskEither<Failure, Unit> _update(
+    String giftId,
+    GiftDraft draft,
+    Option<String> imageUrl,
+  ) => CloudFunction.call('updateGift', {
+    ...giftDraftToJson(draft, imageUrl: imageUrl),
+    'giftId': giftId,
+  }).map((_) => unit);
+
+  TaskEither<Failure, Unit> _updateReservation(
+    String giftId,
+    Map<String, Object> data,
+  ) => TaskEither.tryCatch(
+    () => _firestore.collection('reservations').doc(giftId).update(data),
+    (error, _) => mapError(error),
+  ).map((_) => unit);
 
   TaskEither<Failure, String> _uploadPhoto(String giftId, Uint8List bytes) =>
       TaskEither.tryCatch(() async {

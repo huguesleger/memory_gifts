@@ -1,4 +1,5 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:intl/intl.dart';
 import 'package:memory_gifts/core/services/image/image_picker_service.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
@@ -14,12 +15,14 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
     required String uid,
     required List<String> groupIds,
     required Option<String> recipientId,
+    required Option<Gift> editing,
     required PeopleRepository peopleRepository,
     required GiftRepository giftRepository,
     required ImagePickerService imagePicker,
   }) : _uid = uid,
        _groupIds = groupIds,
        _recipientId = recipientId,
+       _editing = editing,
        _peopleRepository = peopleRepository,
        _giftRepository = giftRepository,
        _imagePicker = imagePicker,
@@ -28,6 +31,7 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
   final String _uid;
   final List<String> _groupIds;
   final Option<String> _recipientId;
+  final Option<Gift> _editing;
   final PeopleRepository _peopleRepository;
   final GiftRepository _giftRepository;
   final ImagePickerService _imagePicker;
@@ -41,9 +45,12 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
           recipientId: const None(),
           groupIds: const {},
         );
-        return _recipientId.match(
-          () => blank,
-          (id) => _withRecipient(blank, id),
+        return _editing.match(
+          () => _recipientId.match(
+            () => blank,
+            (id) => _withRecipient(blank, id),
+          ),
+          (gift) => _fromGift(blank, gift),
         );
       })
       .map(emit)
@@ -54,7 +61,8 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
     start();
   }
 
-  void selectRecipient(String id) => _edit((form) => _withRecipient(form, id));
+  void selectRecipient(String id) =>
+      _edit((form) => form.isEditing ? form : _withRecipient(form, id));
 
   void changeTitle(String value) =>
       _edit((form) => form.copyWith(title: value));
@@ -81,7 +89,10 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
   void toggleInvite(String id) =>
       _edit((form) => form.copyWith(invitedIds: _toggle(form.invitedIds, id)));
 
-  void removePhoto() => _edit((form) => form.copyWith(photo: const None()));
+  void removePhoto() => _edit(
+    (form) =>
+        form.copyWith(photo: const None(), existingImageUrl: const None()),
+  );
 
   void pickPhoto(PhotoSource source) => _imagePicker
       .pick(source, maxWidth: ImagePickerService.giftWidth)
@@ -103,8 +114,15 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
       draft,
     ) {
       emit(form.copyWith(showErrors: true, submission: const Saving()));
-      _giftRepository
-          .createGift(draft)
+      form.editingId
+          .match(
+            () => _giftRepository.createGift(draft),
+            (giftId) => _giftRepository.updateGift(
+              giftId: giftId,
+              draft: draft,
+              keptImageUrl: form.existingImageUrl,
+            ),
+          )
           .match<FormSubmission>(SaveFailed.new, (_) => const Saved())
           .map(
             (submission) =>
@@ -113,6 +131,31 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
           .map((next) => next.map(emit))
           .run();
     }),
+  );
+
+  GiftFormReady _fromGift(GiftFormReady blank, Gift gift) => GiftFormReady(
+    circle: blank.circle,
+    uid: blank.uid,
+    recipientId: Some(gift.recipientId),
+    editingId: Some(gift.id),
+    existingImageUrl: gift.imageUrl,
+    title: gift.title,
+    url: gift.url.getOrElse(() => ''),
+    price: gift.price.map(_priceFormat.format).getOrElse(() => ''),
+    note: gift.note.getOrElse(() => ''),
+    occasion: gift.occasion,
+    mode: switch (gift.visibility) {
+      GroupsVisibility() => const GroupsMode(),
+      PrivateVisibility() => const PrivateMode(),
+    },
+    groupIds: switch (gift.visibility) {
+      GroupsVisibility(:final groupIds) => groupIds.toSet(),
+      PrivateVisibility() => const {},
+    },
+    invitedIds: switch (gift.visibility) {
+      GroupsVisibility() => const {},
+      PrivateVisibility(:final invitedIds) => invitedIds.toSet(),
+    },
   );
 
   GiftFormReady _withRecipient(GiftFormReady form, String id) {
@@ -139,6 +182,8 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
     GiftFormLoading() || GiftFormFailed() => const None(),
   };
 }
+
+final NumberFormat _priceFormat = NumberFormat('0.##', 'fr_FR');
 
 Set<String> _toggle(Set<String> ids, String id) =>
     ids.contains(id) ? ({...ids}..remove(id)) : {...ids, id};

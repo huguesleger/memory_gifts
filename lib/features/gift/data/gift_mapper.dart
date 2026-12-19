@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
@@ -32,11 +33,17 @@ Gift giftFromJson(String id, Map<String, dynamic> json) => Gift(
       _ => const None(),
     },
   ),
-  readerIds: _read<List<dynamic>>(
-    json,
-    'readerIds',
-  ).map((ids) => ids.whereType<String>().toList()).getOrElse(() => const []),
+  readerIds: _strings(json, 'readerIds'),
+  visibility: _read<String>(json, 'visibility').getOrElse(() => '') == 'private'
+      ? PrivateVisibility(_strings(json, 'invitedIds'))
+      : GroupsVisibility(_strings(json, 'groupIds')),
 );
+
+List<String> _strings(Map<String, dynamic> json, String key) =>
+    _read<List<dynamic>>(
+      json,
+      key,
+    ).map((ids) => ids.whereType<String>().toList()).getOrElse(() => const []);
 
 Reservation reservationFromJson(String giftId, Map<String, dynamic> json) =>
     Reservation(
@@ -47,4 +54,5 @@ Reservation reservationFromJson(String giftId, Map<String, dynamic> json) =>
         _ => const ReservationReserved(),
       },
       reservedBy: _read<String>(json, 'reservedBy').getOrElse(() => ''),
+      reservedAt: _read<Timestamp>(json, 'reservedAt').map((t) => t.toDate()),
     );

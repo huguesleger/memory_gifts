@@ -4,22 +4,6 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
-sealed class GiftVisibility {
-  const GiftVisibility();
-}
-
-final class GroupsVisibility extends GiftVisibility {
-  const GroupsVisibility(this.groupIds);
-
-  final List<String> groupIds;
-}
-
-final class PrivateVisibility extends GiftVisibility {
-  const PrivateVisibility(this.invitedIds);
-
-  final List<String> invitedIds;
-}
-
 class GiftDraft {
   const GiftDraft({
     required this.recipientId,

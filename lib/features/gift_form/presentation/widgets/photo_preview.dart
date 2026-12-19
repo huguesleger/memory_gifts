@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -7,9 +5,9 @@ import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 
 class PhotoPreview extends StatelessWidget {
-  const PhotoPreview({super.key, required this.bytes, required this.onRemove});
+  const PhotoPreview({super.key, required this.image, required this.onRemove});
 
-  final Uint8List bytes;
+  final ImageProvider image;
   final VoidCallback onRemove;
 
   @override
@@ -17,8 +15,8 @@ class PhotoPreview extends StatelessWidget {
     borderRadius: AppRadius.cardBorder,
     child: Stack(
       children: [
-        Image.memory(
-          bytes,
+        Image(
+          image: image,
           height: 200,
           width: double.infinity,
           fit: BoxFit.cover,

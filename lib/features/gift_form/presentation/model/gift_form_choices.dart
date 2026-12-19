@@ -7,8 +7,13 @@ import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 extension GiftFormChoices on GiftFormReady {
+  bool get isEditing => editingId.isSome();
+
   List<Person> get others =>
-      circle.people.where((person) => person.id != uid).toList()
+      circle.people
+          .where((person) => person.id != uid)
+          .where((person) => !isEditing || Some(person.id) == recipientId)
+          .toList()
         ..sort((a, b) => a.displayName.compareTo(b.displayName));
 
   bool get isWish => recipientId == Some(uid);

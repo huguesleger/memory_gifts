@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
+import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_cubit.dart';
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_state.dart';
 import 'package:memory_gifts/features/gift_form/presentation/gift_form_screen.dart';
@@ -17,10 +18,12 @@ class GiftFormPageRoute extends StatelessWidget {
     super.key,
     required this.user,
     this.recipientId = const None(),
+    this.editing = const None(),
   });
 
   final AppUser user;
   final Option<String> recipientId;
+  final Option<Gift> editing;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
@@ -28,6 +31,7 @@ class GiftFormPageRoute extends StatelessWidget {
       uid: user.uid,
       groupIds: user.groupIds,
       recipientId: recipientId,
+      editing: editing,
       peopleRepository: context.read(),
       giftRepository: context.read(),
       imagePicker: context.read(),
@@ -39,8 +43,8 @@ class GiftFormPageRoute extends StatelessWidget {
         _ => false,
       },
       listener: (context, state) => switch (state) {
-        GiftFormReady(:final submission, :final isWish) => switch (submission) {
-          Saved() => _close(context, isWish),
+        GiftFormReady(:final submission) => switch (submission) {
+          Saved() => _close(context, state),
           SaveFailed(:final failure) => showFailure(context, failure),
           Editing() || Saving() => null,
         },
@@ -56,8 +60,15 @@ class GiftFormPageRoute extends StatelessWidget {
     ),
   );
 
-  void _close(BuildContext context, bool isWish) {
-    showSuccess(context, isWish ? t.giftForm.savedWish : t.giftForm.savedIdea);
+  void _close(BuildContext context, GiftFormReady form) {
+    showSuccess(
+      context,
+      form.isEditing
+          ? t.giftForm.savedChanges
+          : form.isWish
+          ? t.giftForm.savedWish
+          : t.giftForm.savedIdea,
+    );
     Navigator.of(context).pop();
   }
 }

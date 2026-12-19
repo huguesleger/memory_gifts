@@ -11,10 +11,12 @@ class SaveGiftBar extends StatelessWidget {
   const SaveGiftBar({
     super.key,
     required this.isWish,
+    required this.isEditing,
     required this.submission,
   });
 
   final bool isWish;
+  final bool isEditing;
   final FormSubmission submission;
 
   @override
@@ -26,7 +28,11 @@ class SaveGiftBar extends StatelessWidget {
     return SafeArea(
       minimum: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.m),
       child: AppButton.primary(
-        label: isWish ? t.giftForm.saveWish : t.giftForm.saveIdea,
+        label: isEditing
+            ? t.giftForm.saveChanges
+            : isWish
+            ? t.giftForm.saveWish
+            : t.giftForm.saveIdea,
         isLoading: isSaving,
         onPressed: isSaving
             ? const None()

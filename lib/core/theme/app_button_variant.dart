@@ -24,9 +24,11 @@ sealed class AppButtonVariant {
 
   Color get background => switch (this) {
     AppButtonPrimary() => AppColors.violet600,
+    AppButtonDanger() => AppColors.error,
     AppButtonTonal() => AppColors.violet100,
     AppButtonOutline() ||
     AppButtonOutlineAccent() ||
+    AppButtonOutlineDanger() ||
     AppButtonLight() => AppColors.white,
     AppButtonOutlineLight() => Colors.transparent,
     AppButtonGhostLight() => AppColors.white.withValues(alpha: 0.14),
@@ -34,18 +36,22 @@ sealed class AppButtonVariant {
 
   Color get foreground => switch (this) {
     AppButtonPrimary() ||
+    AppButtonDanger() ||
     AppButtonOutlineLight() ||
     AppButtonGhostLight() => AppColors.white,
     AppButtonTonal() || AppButtonLight() => AppColors.violet700,
     AppButtonOutline() => AppColors.ink,
     AppButtonOutlineAccent() => AppColors.violet600,
+    AppButtonOutlineDanger() => AppColors.error,
   };
 
   Option<Color> get border => switch (this) {
     AppButtonOutline() ||
-    AppButtonOutlineAccent() => const Some(AppColors.violet100),
+    AppButtonOutlineAccent() ||
+    AppButtonOutlineDanger() => const Some(AppColors.violet100),
     AppButtonOutlineLight() => const Some(AppColors.white),
     AppButtonPrimary() ||
+    AppButtonDanger() ||
     AppButtonTonal() ||
     AppButtonLight() ||
     AppButtonGhostLight() => const None(),
@@ -53,19 +59,22 @@ sealed class AppButtonVariant {
 
   Color get disabledBackground => switch (this) {
     AppButtonPrimary() => AppColors.violet600.withValues(alpha: 0.45),
+    AppButtonDanger() => AppColors.error.withValues(alpha: 0.45),
     AppButtonTonal() ||
     AppButtonOutline() ||
     AppButtonOutlineAccent() ||
+    AppButtonOutlineDanger() ||
     AppButtonLight() ||
     AppButtonOutlineLight() ||
     AppButtonGhostLight() => background.withValues(alpha: 0.6),
   };
 
   Color get disabledForeground => switch (this) {
-    AppButtonPrimary() => AppColors.white,
+    AppButtonPrimary() || AppButtonDanger() => AppColors.white,
     AppButtonTonal() ||
     AppButtonOutline() ||
     AppButtonOutlineAccent() ||
+    AppButtonOutlineDanger() ||
     AppButtonLight() ||
     AppButtonOutlineLight() ||
     AppButtonGhostLight() => foreground.withValues(alpha: 0.5),
@@ -74,6 +83,14 @@ sealed class AppButtonVariant {
 
 class AppButtonPrimary extends AppButtonVariant {
   const AppButtonPrimary();
+}
+
+class AppButtonDanger extends AppButtonVariant {
+  const AppButtonDanger();
+}
+
+class AppButtonOutlineDanger extends AppButtonVariant {
+  const AppButtonOutlineDanger();
 }
 
 class AppButtonTonal extends AppButtonVariant {

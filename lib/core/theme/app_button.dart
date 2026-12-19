@@ -30,6 +30,17 @@ class AppButton extends StatelessWidget {
     isLoading: isLoading,
   );
 
+  factory AppButton.danger({
+    required String label,
+    required Option<VoidCallback> onPressed,
+    bool isLoading = false,
+  }) => AppButton._(
+    variant: const AppButtonDanger(),
+    label: label,
+    onPressed: onPressed,
+    isLoading: isLoading,
+  );
+
   factory AppButton.tonal({
     required String label,
     required Option<VoidCallback> onPressed,
@@ -37,6 +48,19 @@ class AppButton extends StatelessWidget {
     variant: const AppButtonTonal(),
     label: label,
     onPressed: onPressed,
+  );
+
+  factory AppButton.outlineDanger({
+    required String label,
+    required Option<VoidCallback> onPressed,
+    Option<Widget> icon = const None(),
+    bool isLoading = false,
+  }) => AppButton._(
+    variant: const AppButtonOutlineDanger(),
+    label: label,
+    onPressed: onPressed,
+    icon: icon,
+    isLoading: isLoading,
   );
 
   factory AppButton.outline({
@@ -56,13 +80,14 @@ class AppButton extends StatelessWidget {
     required String label,
     required Option<VoidCallback> onPressed,
     Option<Widget> icon = const None(),
+    bool isCompact = true,
   }) => AppButton._(
     variant: const AppButtonOutlineAccent(),
     label: label,
     onPressed: onPressed,
     icon: icon,
-    isExpanded: false,
-    isCompact: true,
+    isExpanded: !isCompact,
+    isCompact: isCompact,
   );
 
   factory AppButton.light({

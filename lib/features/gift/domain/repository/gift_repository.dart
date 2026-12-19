@@ -16,4 +16,18 @@ abstract class GiftRepository {
   TaskEither<Failure, Unit> cancelReservation(String giftId);
 
   TaskEither<Failure, Unit> createGift(GiftDraft draft);
+
+  TaskEither<Failure, Unit> updateGift({
+    required String giftId,
+    required GiftDraft draft,
+    required Option<String> keptImageUrl,
+  });
+
+  TaskEither<Failure, Unit> deleteGift(String giftId);
+
+  TaskEither<Failure, Unit> markBought(String giftId);
+
+  TaskEither<Failure, Unit> cancelPurchase(String giftId);
+
+  TaskEither<Failure, Unit> markGiven(String giftId);
 }
