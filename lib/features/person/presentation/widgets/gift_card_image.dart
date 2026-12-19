@@ -26,7 +26,12 @@ class GiftCardImage extends StatelessWidget {
         PersonAvatar.palette[_paletteOrder[index % _paletteOrder.length]];
     final placeholder = ColoredBox(
       color: background,
-      child: Center(child: Icon(LucideIcons.gift, size: 44, color: foreground)),
+      child: Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.l + 4),
+        child: Center(
+          child: Icon(LucideIcons.gift, size: 40, color: foreground),
+        ),
+      ),
     );
     return ClipRRect(
       borderRadius: AppRadius.fieldBorder,

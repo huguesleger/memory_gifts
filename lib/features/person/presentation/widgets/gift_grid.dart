@@ -36,11 +36,11 @@ class GiftGrid extends StatelessWidget {
               ),
             )
           : SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 mainAxisSpacing: AppSpacing.m - 2,
                 crossAxisSpacing: AppSpacing.m - 2,
-                mainAxisExtent: 296,
+                mainAxisExtent: state.overview.isMe ? 222 : 296,
               ),
               itemCount: gifts.length,
               itemBuilder: (_, index) => GiftCard(

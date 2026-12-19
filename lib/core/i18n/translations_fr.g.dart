@@ -589,8 +589,8 @@ class Translations$person$fr {
 	/// fr: 'Page secrète : $name ne la voit jamais'
 	String secret({required Object name}) => 'Page secrète : ${name} ne la voit jamais';
 
-	/// fr: 'Ta famille voit tes souhaits, jamais toi ce qui est réservé'
-	String get mine => 'Ta famille voit tes souhaits, jamais toi ce qui est réservé';
+	/// fr: 'Tes proches voient tes souhaits, mais qui les offre reste une surprise'
+	String get mine => 'Tes proches voient tes souhaits, mais qui les offre reste une surprise';
 
 	/// fr: 'Idées pour $name'
 	String ideasFor({required Object name}) => 'Idées pour ${name}';
@@ -1396,7 +1396,7 @@ extension on Translations {
 			'person.wishMany' => 'souhaits',
 			'person.more' => 'Plus d\'options',
 			'person.secret' => ({required Object name}) => 'Page secrète : ${name} ne la voit jamais',
-			'person.mine' => 'Ta famille voit tes souhaits, jamais toi ce qui est réservé',
+			'person.mine' => 'Tes proches voient tes souhaits, mais qui les offre reste une surprise',
 			'person.ideasFor' => ({required Object name}) => 'Idées pour ${name}',
 			'person.note' => 'Note',
 			'profileSetup.step' => 'Ton profil',
