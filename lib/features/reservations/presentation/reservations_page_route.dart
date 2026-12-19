@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_cubit.dart';
+import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_state.dart';
+import 'package:memory_gifts/features/reservations/presentation/reservations_screen.dart';
+import 'package:memory_gifts/features/reservations/presentation/widgets/reservations_error.dart';
+
+class ReservationsPageRoute extends StatelessWidget {
+  const ReservationsPageRoute({super.key, required this.user});
+
+  final AppUser user;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    key: ValueKey(user.groupIds.join()),
+    create: (context) => ReservationsCubit(
+      uid: user.uid,
+      groupIds: user.groupIds,
+      peopleRepository: context.read(),
+      giftRepository: context.read(),
+    )..start(),
+    child: BlocBuilder<ReservationsCubit, ReservationsState>(
+      builder: (context, state) => switch (state) {
+        ReservationsLoading() => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        final ReservationsLoaded loaded => ReservationsScreen(state: loaded),
+        ReservationsFailed(:final failure) => ReservationsError(
+          failure: failure,
+        ),
+      },
+    ),
+  );
+}

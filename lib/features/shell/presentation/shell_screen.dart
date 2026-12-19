@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/features/home/presentation/home_page_route.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/features/reservations/presentation/reservations_page_route.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/widgets/app_bottom_bar.dart';
 import 'package:memory_gifts/features/shell/presentation/widgets/groups_placeholder.dart';
@@ -26,11 +27,7 @@ class ShellScreen extends StatelessWidget {
       },
       children: [
         HomePageRoute(user: user),
-        TabPlaceholder(
-          icon: LucideIcons.gift,
-          title: t.shell.reservationsTitle,
-          message: t.shell.reservationsMessage,
-        ),
+        ReservationsPageRoute(user: user),
         TabPlaceholder(
           icon: LucideIcons.heart,
           title: t.shell.wishesTitle,

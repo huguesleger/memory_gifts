@@ -51,6 +51,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$person$fr person = Translations$person$fr.internal(_root);
 	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
+	late final Translations$reservations$fr reservations = Translations$reservations$fr.internal(_root);
 	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 }
@@ -848,6 +849,66 @@ class Translations$profileSetup$fr {
 	];
 }
 
+// Path: reservations
+class Translations$reservations$fr {
+	Translations$reservations$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mes réservations'
+	String get title => 'Mes réservations';
+
+	/// fr: 'Ta liste de courses de cadeaux.'
+	String get subtitle => 'Ta liste de courses de cadeaux.';
+
+	/// fr: 'Tout · $n'
+	String all({required Object n}) => 'Tout · ${n}';
+
+	/// fr: 'À acheter · $n'
+	String toBuy({required Object n}) => 'À acheter · ${n}';
+
+	/// fr: 'Achetés · $n'
+	String bought({required Object n}) => 'Achetés · ${n}';
+
+	/// fr: 'À acheter'
+	String get toBuyBadge => 'À acheter';
+
+	/// fr: 'Acheté'
+	String get boughtBadge => 'Acheté';
+
+	/// fr: 'Anniversaire'
+	String get birthday => 'Anniversaire';
+
+	/// fr: 'Noël'
+	String get christmas => 'Noël';
+
+	/// fr: 'Autre occasion'
+	String get other => 'Autre occasion';
+
+	/// fr: 'Sans occasion'
+	String get noOccasion => 'Sans occasion';
+
+	/// fr: 'Un proche'
+	String get someone => 'Un proche';
+
+	/// fr: 'Rien à acheter pour l'instant'
+	String get emptyTitle => 'Rien à acheter pour l\'instant';
+
+	/// fr: 'Quand tu réserves un cadeau pour un proche, il apparaît ici pour que tu n'oublies pas de l'acheter.'
+	String get emptyBody => 'Quand tu réserves un cadeau pour un proche, il apparaît ici pour que tu n\'oublies pas de l\'acheter.';
+
+	/// fr: 'Voir les idées de ma famille'
+	String get emptyAction => 'Voir les idées de ma famille';
+
+	/// fr: 'Rien dans cette liste pour l'instant.'
+	String get filteredEmpty => 'Rien dans cette liste pour l\'instant.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
+}
+
 // Path: shell
 class Translations$shell$fr {
 	Translations$shell$fr.internal(this._root);
@@ -873,12 +934,6 @@ class Translations$shell$fr {
 
 	/// fr: 'Bientôt disponible'
 	String get comingSoon => 'Bientôt disponible';
-
-	/// fr: 'Mes réservations'
-	String get reservationsTitle => 'Mes réservations';
-
-	/// fr: 'Ta liste de courses arrive bientôt : tout ce que tu as réservé, par personne.'
-	String get reservationsMessage => 'Ta liste de courses arrive bientôt : tout ce que tu as réservé, par personne.';
 
 	/// fr: 'Mes souhaits'
 	String get wishesTitle => 'Mes souhaits';
@@ -1663,14 +1718,29 @@ extension on Translations {
 			'profileSetup.weekdays.4' => 'V',
 			'profileSetup.weekdays.5' => 'S',
 			'profileSetup.weekdays.6' => 'D',
+			'reservations.title' => 'Mes réservations',
+			'reservations.subtitle' => 'Ta liste de courses de cadeaux.',
+			'reservations.all' => ({required Object n}) => 'Tout · ${n}',
+			'reservations.toBuy' => ({required Object n}) => 'À acheter · ${n}',
+			'reservations.bought' => ({required Object n}) => 'Achetés · ${n}',
+			'reservations.toBuyBadge' => 'À acheter',
+			'reservations.boughtBadge' => 'Acheté',
+			'reservations.birthday' => 'Anniversaire',
+			'reservations.christmas' => 'Noël',
+			'reservations.other' => 'Autre occasion',
+			'reservations.noOccasion' => 'Sans occasion',
+			'reservations.someone' => 'Un proche',
+			'reservations.emptyTitle' => 'Rien à acheter pour l\'instant',
+			'reservations.emptyBody' => 'Quand tu réserves un cadeau pour un proche, il apparaît ici pour que tu n\'oublies pas de l\'acheter.',
+			'reservations.emptyAction' => 'Voir les idées de ma famille',
+			'reservations.filteredEmpty' => 'Rien dans cette liste pour l\'instant.',
+			'reservations.retry' => 'Réessayer',
 			'shell.home' => 'Accueil',
 			'shell.reservations' => 'À offrir',
 			'shell.wishes' => 'Souhaits',
 			'shell.groups' => 'Groupes',
 			'shell.add' => 'Noter une idée',
 			'shell.comingSoon' => 'Bientôt disponible',
-			'shell.reservationsTitle' => 'Mes réservations',
-			'shell.reservationsMessage' => 'Ta liste de courses arrive bientôt : tout ce que tu as réservé, par personne.',
 			'shell.wishesTitle' => 'Mes souhaits',
 			'shell.wishesMessage' => 'Ta liste d\'envies arrive bientôt.',
 			'shell.groupsTitle' => 'Groupes',

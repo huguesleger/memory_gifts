@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
+import 'package:memory_gifts/features/gift/domain/entities/occasion_date.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/detail_status.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/gift_detail_view.dart';
@@ -70,17 +71,11 @@ class GiftDetailSources {
         authorName: name(gift.authorId),
         recipientName: name(gift.recipientId),
         occasionDate: gift.occasion.flatMap(
-          (occasion) => switch (occasion) {
-            BirthdayOccasion() =>
-              person(gift.recipientId)
-                  .flatMap((p) => p.birthday)
-                  .map(
-                    (b) =>
-                        _day(today).add(Duration(days: b.daysUntilNext(today))),
-                  ),
-            ChristmasOccasion() => Some(_christmas(today)),
-            OtherOccasion() => const None(),
-          },
+          (occasion) => nextOccasionDate(
+            occasion: occasion,
+            birthday: person(gift.recipientId).flatMap((p) => p.birthday),
+            today: today,
+          ),
         ),
         groupNames: switch (gift.visibility) {
           GroupsVisibility(:final groupIds) =>
@@ -93,13 +88,4 @@ class GiftDetailSources {
       );
     });
   });
-}
-
-DateTime _day(DateTime date) => DateTime.utc(date.year, date.month, date.day);
-
-DateTime _christmas(DateTime today) {
-  final thisYear = DateTime.utc(today.year, 12, 25);
-  return thisYear.isBefore(_day(today))
-      ? DateTime.utc(today.year + 1, 12, 25)
-      : thisYear;
 }

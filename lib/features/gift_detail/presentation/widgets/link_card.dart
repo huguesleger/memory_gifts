@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/gift_detail/presentation/model/detail_texts.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/widgets/info_card.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -17,10 +18,6 @@ class LinkCard extends StatelessWidget {
 
   String get _display =>
       url.replaceFirst(RegExp(r'^https?://'), '').replaceFirst('www.', '');
-
-  String get _site => Option.of(
-    _uri.host.replaceFirst('www.', ''),
-  ).filter((host) => host.isNotEmpty).getOrElse(() => _display);
 
   Future<void> _open(BuildContext context) async {
     final opened = await launchUrl(
@@ -46,7 +43,7 @@ class LinkCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            t.giftDetail.seeOn(site: _site),
+            t.giftDetail.seeOn(site: siteLabel(url)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: GoogleFonts.inter(

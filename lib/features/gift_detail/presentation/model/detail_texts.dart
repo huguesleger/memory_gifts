@@ -11,6 +11,19 @@ final NumberFormat _price = NumberFormat('#,##0.##', 'fr_FR');
 
 String priceLabel(double price) => '${_price.format(price)} €';
 
+String siteLabel(String url) {
+  final display = url
+      .replaceFirst(RegExp(r'^https?://'), '')
+      .replaceFirst('www.', '');
+  return Option.fromNullable(
+        Uri.tryParse(url.contains('://') ? url : 'https://$url'),
+      )
+      .map((uri) => uri.host)
+      .map((host) => host.replaceFirst('www.', ''))
+      .filter((host) => host.isNotEmpty)
+      .getOrElse(() => display);
+}
+
 String shortDate(DateTime date) =>
     '${date.day} ${t.giftDetail.monthsShort[date.month - 1]}';
 
