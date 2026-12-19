@@ -5,7 +5,8 @@ import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
-import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
+import 'package:memory_gifts/features/birthdays/presentation/birthdays_page_route.dart';
 import 'package:memory_gifts/features/home/presentation/model/upcoming_birthday.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/upcoming_birthday_card.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
@@ -35,8 +36,8 @@ class UpcomingBirthdays extends StatelessWidget {
               ),
             ),
             TextButton(
-              // TODO: ouvrir la liste de toutes les personnes.
-              onPressed: () => showInfo(context, t.shell.comingSoon),
+              onPressed: () =>
+                  pushPage(context, BirthdaysPageRoute(user: user)),
               child: Text(
                 t.home.seeAll,
                 style: GoogleFonts.inter(

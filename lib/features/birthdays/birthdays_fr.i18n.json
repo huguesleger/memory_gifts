@@ -1,0 +1,21 @@
+{
+  "title": "Anniversaires",
+  "subtitle": "Les dates à venir dans tes groupes, sur les 12 prochains mois.",
+  "all": "Tous · $n",
+  "christmas": "Noël",
+  "child": "Enfant",
+  "me": "Toi",
+  "weekdaysShort": ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."],
+  "monthsShort": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juillet", "août", "sept.", "oct.", "nov.", "déc."],
+  "date": "$weekday $day $month",
+  "age": "$n ans",
+  "ageOne": "1 an",
+  "reservedOne": "1 réservée",
+  "reservedMany": "$n réservées",
+  "wishesNone": "Aucun souhait noté",
+  "wishesOne": "1 souhait noté",
+  "wishesMany": "$n souhaits notés",
+  "empty": "Aucun anniversaire renseigné dans ce groupe pour l'instant.",
+  "loadError": "Impossible de charger les anniversaires.",
+  "retry": "Réessayer"
+}

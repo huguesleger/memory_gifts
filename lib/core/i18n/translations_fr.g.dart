@@ -42,6 +42,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
+	late final Translations$birthdays$fr birthdays = Translations$birthdays$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
 	late final Translations$family$fr family = Translations$family$fr.internal(_root);
 	late final Translations$giftDetail$fr giftDetail = Translations$giftDetail$fr.internal(_root);
@@ -87,6 +88,90 @@ class Translations$auth$fr {
 	late final Translations$auth$signIn$fr signIn = Translations$auth$signIn$fr.internal(_root);
 	late final Translations$auth$register$fr register = Translations$auth$register$fr.internal(_root);
 	late final Translations$auth$forgotPassword$fr forgotPassword = Translations$auth$forgotPassword$fr.internal(_root);
+}
+
+// Path: birthdays
+class Translations$birthdays$fr {
+	Translations$birthdays$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Anniversaires'
+	String get title => 'Anniversaires';
+
+	/// fr: 'Les dates à venir dans tes groupes, sur les 12 prochains mois.'
+	String get subtitle => 'Les dates à venir dans tes groupes, sur les 12 prochains mois.';
+
+	/// fr: 'Tous · $n'
+	String all({required Object n}) => 'Tous · ${n}';
+
+	/// fr: 'Noël'
+	String get christmas => 'Noël';
+
+	/// fr: 'Enfant'
+	String get child => 'Enfant';
+
+	/// fr: 'Toi'
+	String get me => 'Toi';
+
+	List<String> get weekdaysShort => [
+		'Lun.',
+		'Mar.',
+		'Mer.',
+		'Jeu.',
+		'Ven.',
+		'Sam.',
+		'Dim.',
+	];
+	List<String> get monthsShort => [
+		'janv.',
+		'févr.',
+		'mars',
+		'avr.',
+		'mai',
+		'juin',
+		'juillet',
+		'août',
+		'sept.',
+		'oct.',
+		'nov.',
+		'déc.',
+	];
+
+	/// fr: '$weekday $day $month'
+	String date({required Object weekday, required Object day, required Object month}) => '${weekday} ${day} ${month}';
+
+	/// fr: '$n ans'
+	String age({required Object n}) => '${n} ans';
+
+	/// fr: '1 an'
+	String get ageOne => '1 an';
+
+	/// fr: '1 réservée'
+	String get reservedOne => '1 réservée';
+
+	/// fr: '$n réservées'
+	String reservedMany({required Object n}) => '${n} réservées';
+
+	/// fr: 'Aucun souhait noté'
+	String get wishesNone => 'Aucun souhait noté';
+
+	/// fr: '1 souhait noté'
+	String get wishesOne => '1 souhait noté';
+
+	/// fr: '$n souhaits notés'
+	String wishesMany({required Object n}) => '${n} souhaits notés';
+
+	/// fr: 'Aucun anniversaire renseigné dans ce groupe pour l'instant.'
+	String get empty => 'Aucun anniversaire renseigné dans ce groupe pour l\'instant.';
+
+	/// fr: 'Impossible de charger les anniversaires.'
+	String get loadError => 'Impossible de charger les anniversaires.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
 }
 
 // Path: common
@@ -1957,6 +2042,42 @@ extension on Translations {
 			'auth.forgotPassword.sent.resendIn' => ({required Object time}) => 'Renvoyer l\'email dans ${time}',
 			'auth.forgotPassword.sent.spam' => 'Rien reçu ? Pense à regarder dans tes spams.',
 			'auth.forgotPassword.backToSignIn' => 'Retour à la connexion',
+			'birthdays.title' => 'Anniversaires',
+			'birthdays.subtitle' => 'Les dates à venir dans tes groupes, sur les 12 prochains mois.',
+			'birthdays.all' => ({required Object n}) => 'Tous · ${n}',
+			'birthdays.christmas' => 'Noël',
+			'birthdays.child' => 'Enfant',
+			'birthdays.me' => 'Toi',
+			'birthdays.weekdaysShort.0' => 'Lun.',
+			'birthdays.weekdaysShort.1' => 'Mar.',
+			'birthdays.weekdaysShort.2' => 'Mer.',
+			'birthdays.weekdaysShort.3' => 'Jeu.',
+			'birthdays.weekdaysShort.4' => 'Ven.',
+			'birthdays.weekdaysShort.5' => 'Sam.',
+			'birthdays.weekdaysShort.6' => 'Dim.',
+			'birthdays.monthsShort.0' => 'janv.',
+			'birthdays.monthsShort.1' => 'févr.',
+			'birthdays.monthsShort.2' => 'mars',
+			'birthdays.monthsShort.3' => 'avr.',
+			'birthdays.monthsShort.4' => 'mai',
+			'birthdays.monthsShort.5' => 'juin',
+			'birthdays.monthsShort.6' => 'juillet',
+			'birthdays.monthsShort.7' => 'août',
+			'birthdays.monthsShort.8' => 'sept.',
+			'birthdays.monthsShort.9' => 'oct.',
+			'birthdays.monthsShort.10' => 'nov.',
+			'birthdays.monthsShort.11' => 'déc.',
+			'birthdays.date' => ({required Object weekday, required Object day, required Object month}) => '${weekday} ${day} ${month}',
+			'birthdays.age' => ({required Object n}) => '${n} ans',
+			'birthdays.ageOne' => '1 an',
+			'birthdays.reservedOne' => '1 réservée',
+			'birthdays.reservedMany' => ({required Object n}) => '${n} réservées',
+			'birthdays.wishesNone' => 'Aucun souhait noté',
+			'birthdays.wishesOne' => '1 souhait noté',
+			'birthdays.wishesMany' => ({required Object n}) => '${n} souhaits notés',
+			'birthdays.empty' => 'Aucun anniversaire renseigné dans ce groupe pour l\'instant.',
+			'birthdays.loadError' => 'Impossible de charger les anniversaires.',
+			'birthdays.retry' => 'Réessayer',
 			'common.appName' => 'MemoryGifts',
 			'common.signOut' => 'Se déconnecter',
 			'common.retry' => 'Réessayer',
@@ -2398,6 +2519,8 @@ extension on Translations {
 			'profileSetup.nextMonth' => 'Mois suivant',
 			'profileSetup.errors.nameRequired' => 'Indique ton prénom.',
 			'profileSetup.months.0' => 'Janvier',
+			_ => null,
+		} ?? switch (path) {
 			'profileSetup.months.1' => 'Février',
 			'profileSetup.months.2' => 'Mars',
 			'profileSetup.months.3' => 'Avril',
@@ -2434,8 +2557,6 @@ extension on Translations {
 			'reservations.filteredEmpty' => 'Rien dans cette liste pour l\'instant.',
 			'reservations.retry' => 'Réessayer',
 			'shell.home' => 'Accueil',
-			_ => null,
-		} ?? switch (path) {
 			'shell.reservations' => 'À offrir',
 			'shell.wishes' => 'Souhaits',
 			'shell.groups' => 'Groupes',
