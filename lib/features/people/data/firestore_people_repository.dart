@@ -5,6 +5,7 @@ import 'package:memory_gifts/core/failures/failure_mapper.dart';
 import 'package:memory_gifts/features/group/data/family_group_mapper.dart';
 import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
 import 'package:memory_gifts/features/people/data/person_mapper.dart';
+import 'package:memory_gifts/features/people/domain/entities/circle.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
@@ -17,6 +18,10 @@ class FirestorePeopleRepository implements PeopleRepository {
 
   @override
   TaskEither<Failure, List<Person>> loadPeople(List<String> groupIds) =>
+      loadCircle(groupIds).map((circle) => circle.people);
+
+  @override
+  TaskEither<Failure, Circle> loadCircle(List<String> groupIds) =>
       TaskEither.tryCatch(() async {
         final groups = await _documents('groups', groupIds.toSet());
         final families = groups.entries
@@ -38,7 +43,7 @@ class FirestorePeopleRepository implements PeopleRepository {
           const ChildPerson(),
           namesOf,
         );
-        return [...adults, ...children];
+        return Circle(groups: families, people: [...adults, ...children]);
       }, (error, _) => mapError(error));
 
   Future<List<Person>> _people(

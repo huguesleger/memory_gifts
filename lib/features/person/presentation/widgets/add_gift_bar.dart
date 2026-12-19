@@ -4,7 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 class AddGiftBar extends StatelessWidget {
@@ -24,8 +24,9 @@ class AddGiftBar extends StatelessWidget {
             ? t.person.addWish
             : t.person.addFor(name: person.displayName.trim().split(' ').first),
         icon: const Some(Icon(LucideIcons.plus, size: 28)),
-        // TODO: ouvrir le formulaire d'ajout pour cette personne.
-        onPressed: Some(() => showInfo(context, t.shell.comingSoon)),
+        onPressed: Some(
+          () => openGiftForm(context, recipientId: Some(person.id)),
+        ),
       ),
     ),
   );

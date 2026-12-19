@@ -3,7 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 
 class AddIdeaButton extends StatelessWidget {
   const AddIdeaButton({super.key, required this.size});
@@ -29,8 +29,7 @@ class AddIdeaButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder),
         child: InkWell(
           borderRadius: AppRadius.cardBorder,
-          // TODO: ouvrir le formulaire d'ajout d'une idée.
-          onTap: () => showInfo(context, t.shell.comingSoon),
+          onTap: () => openGiftForm(context),
           child: SizedBox.square(
             dimension: size,
             child: const Icon(

@@ -25,7 +25,9 @@ sealed class AppButtonVariant {
   Color get background => switch (this) {
     AppButtonPrimary() => AppColors.violet600,
     AppButtonTonal() => AppColors.violet100,
-    AppButtonOutline() || AppButtonLight() => AppColors.white,
+    AppButtonOutline() ||
+    AppButtonOutlineAccent() ||
+    AppButtonLight() => AppColors.white,
     AppButtonOutlineLight() => Colors.transparent,
     AppButtonGhostLight() => AppColors.white.withValues(alpha: 0.14),
   };
@@ -36,10 +38,12 @@ sealed class AppButtonVariant {
     AppButtonGhostLight() => AppColors.white,
     AppButtonTonal() || AppButtonLight() => AppColors.violet700,
     AppButtonOutline() => AppColors.ink,
+    AppButtonOutlineAccent() => AppColors.violet600,
   };
 
   Option<Color> get border => switch (this) {
-    AppButtonOutline() => const Some(AppColors.violet100),
+    AppButtonOutline() ||
+    AppButtonOutlineAccent() => const Some(AppColors.violet100),
     AppButtonOutlineLight() => const Some(AppColors.white),
     AppButtonPrimary() ||
     AppButtonTonal() ||
@@ -51,6 +55,7 @@ sealed class AppButtonVariant {
     AppButtonPrimary() => AppColors.violet600.withValues(alpha: 0.45),
     AppButtonTonal() ||
     AppButtonOutline() ||
+    AppButtonOutlineAccent() ||
     AppButtonLight() ||
     AppButtonOutlineLight() ||
     AppButtonGhostLight() => background.withValues(alpha: 0.6),
@@ -60,6 +65,7 @@ sealed class AppButtonVariant {
     AppButtonPrimary() => AppColors.white,
     AppButtonTonal() ||
     AppButtonOutline() ||
+    AppButtonOutlineAccent() ||
     AppButtonLight() ||
     AppButtonOutlineLight() ||
     AppButtonGhostLight() => foreground.withValues(alpha: 0.5),
@@ -76,6 +82,10 @@ class AppButtonTonal extends AppButtonVariant {
 
 class AppButtonOutline extends AppButtonVariant {
   const AppButtonOutline();
+}
+
+class AppButtonOutlineAccent extends AppButtonVariant {
+  const AppButtonOutlineAccent();
 }
 
 class AppButtonLight extends AppButtonVariant {

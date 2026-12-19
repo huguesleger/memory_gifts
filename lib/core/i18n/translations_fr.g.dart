@@ -43,6 +43,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
+	late final Translations$giftForm$fr giftForm = Translations$giftForm$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
 	late final Translations$notificationsSetup$fr notificationsSetup = Translations$notificationsSetup$fr.internal(_root);
@@ -114,6 +115,153 @@ class Translations$common$fr {
 
 	/// fr: 'Retour'
 	String get back => 'Retour';
+}
+
+// Path: giftForm
+class Translations$giftForm$fr {
+	Translations$giftForm$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Retour'
+	String get back => 'Retour';
+
+	/// fr: 'Nouvelle idée'
+	String get newIdea => 'Nouvelle idée';
+
+	/// fr: 'Nouveau souhait'
+	String get newWish => 'Nouveau souhait';
+
+	/// fr: 'Obligatoire'
+	String get required => 'Obligatoire';
+
+	/// fr: 'Facultatif'
+	String get optional => 'Facultatif';
+
+	/// fr: 'Pour qui ?'
+	String get forWho => 'Pour qui ?';
+
+	/// fr: 'Pour moi'
+	String get forMe => 'Pour moi';
+
+	/// fr: 'enfant'
+	String get child => 'enfant';
+
+	/// fr: 'Choisis pour qui est ce cadeau.'
+	String get recipientError => 'Choisis pour qui est ce cadeau.';
+
+	/// fr: 'Idée secrète : $name ne la verra jamais'
+	String secretIdea({required Object name}) => 'Idée secrète : ${name} ne la verra jamais';
+
+	/// fr: 'Ton souhait : tes proches ne te diront pas qui l'a pris'
+	String get wishNote => 'Ton souhait : tes proches ne te diront pas qui l\'a pris';
+
+	/// fr: 'Titre'
+	String get title => 'Titre';
+
+	/// fr: 'Ex. Liseuse Kobo Clara BW'
+	String get titleHint => 'Ex. Liseuse Kobo Clara BW';
+
+	/// fr: 'Ajoute un titre.'
+	String get titleError => 'Ajoute un titre.';
+
+	/// fr: 'Photo'
+	String get photo => 'Photo';
+
+	/// fr: 'Prendre une photo'
+	String get takePhoto => 'Prendre une photo';
+
+	/// fr: 'Galerie'
+	String get gallery => 'Galerie';
+
+	/// fr: 'Retirer la photo'
+	String get removePhoto => 'Retirer la photo';
+
+	/// fr: 'Lien'
+	String get link => 'Lien';
+
+	/// fr: 'Colle un lien'
+	String get linkHint => 'Colle un lien';
+
+	/// fr: 'Prix indicatif'
+	String get price => 'Prix indicatif';
+
+	/// fr: 'Prix invalide.'
+	String get priceError => 'Prix invalide.';
+
+	/// fr: 'Occasion'
+	String get occasion => 'Occasion';
+
+	/// fr: 'Anniv.'
+	String get birthday => 'Anniv.';
+
+	/// fr: 'Noël'
+	String get christmas => 'Noël';
+
+	/// fr: 'Autre'
+	String get other => 'Autre';
+
+	/// fr: 'Note'
+	String get note => 'Note';
+
+	/// fr: 'Taille, couleur, où l'acheter…'
+	String get noteHint => 'Taille, couleur, où l\'acheter…';
+
+	/// fr: 'Qui peut la voir ?'
+	String get whoSeesIdea => 'Qui peut la voir ?';
+
+	/// fr: 'Qui peut le voir ?'
+	String get whoSeesWish => 'Qui peut le voir ?';
+
+	/// fr: 'Groupes'
+	String get groups => 'Groupes';
+
+	/// fr: 'Privé'
+	String get private => 'Privé';
+
+	/// fr: '$n membre'
+	String membersOne({required Object n}) => '${n} membre';
+
+	/// fr: '$n membres'
+	String membersMany({required Object n}) => '${n} membres';
+
+	/// fr: 'Par défaut : les groupes que tu partages avec $name.'
+	String groupsDefault({required Object name}) => 'Par défaut : les groupes que tu partages avec ${name}.';
+
+	/// fr: 'Par défaut : tous tes groupes.'
+	String get groupsDefaultMine => 'Par défaut : tous tes groupes.';
+
+	/// fr: 'Coche au moins un groupe.'
+	String get groupsError => 'Coche au moins un groupe.';
+
+	/// fr: 'Seuls toi et les personnes cochées verront cette idée. $name n'est pas dans la liste.'
+	String privateHint({required Object name}) => 'Seuls toi et les personnes cochées verront cette idée. ${name} n\'est pas dans la liste.';
+
+	/// fr: 'Seuls toi et les personnes cochées verront ce souhait.'
+	String get privateHintMine => 'Seuls toi et les personnes cochées verront ce souhait.';
+
+	/// fr: 'Personne d'autre dans tes groupes pour l'instant.'
+	String get nobodyToInvite => 'Personne d\'autre dans tes groupes pour l\'instant.';
+
+	/// fr: 'Enregistrer l'idée'
+	String get saveIdea => 'Enregistrer l\'idée';
+
+	/// fr: 'Enregistrer le souhait'
+	String get saveWish => 'Enregistrer le souhait';
+
+	/// fr: 'Idée enregistrée'
+	String get savedIdea => 'Idée enregistrée';
+
+	/// fr: 'Souhait enregistré'
+	String get savedWish => 'Souhait enregistré';
+
+	/// fr: 'Impossible de charger tes groupes.'
+	String get loadError => 'Impossible de charger tes groupes.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
 }
 
 // Path: groupSetup
@@ -1070,6 +1218,52 @@ extension on Translations {
 			'common.later' => 'Plus tard',
 			'common.setupStepShort' => ({required Object step, required Object total}) => 'Étape ${step} sur ${total}',
 			'common.back' => 'Retour',
+			'giftForm.back' => 'Retour',
+			'giftForm.newIdea' => 'Nouvelle idée',
+			'giftForm.newWish' => 'Nouveau souhait',
+			'giftForm.required' => 'Obligatoire',
+			'giftForm.optional' => 'Facultatif',
+			'giftForm.forWho' => 'Pour qui ?',
+			'giftForm.forMe' => 'Pour moi',
+			'giftForm.child' => 'enfant',
+			'giftForm.recipientError' => 'Choisis pour qui est ce cadeau.',
+			'giftForm.secretIdea' => ({required Object name}) => 'Idée secrète : ${name} ne la verra jamais',
+			'giftForm.wishNote' => 'Ton souhait : tes proches ne te diront pas qui l\'a pris',
+			'giftForm.title' => 'Titre',
+			'giftForm.titleHint' => 'Ex. Liseuse Kobo Clara BW',
+			'giftForm.titleError' => 'Ajoute un titre.',
+			'giftForm.photo' => 'Photo',
+			'giftForm.takePhoto' => 'Prendre une photo',
+			'giftForm.gallery' => 'Galerie',
+			'giftForm.removePhoto' => 'Retirer la photo',
+			'giftForm.link' => 'Lien',
+			'giftForm.linkHint' => 'Colle un lien',
+			'giftForm.price' => 'Prix indicatif',
+			'giftForm.priceError' => 'Prix invalide.',
+			'giftForm.occasion' => 'Occasion',
+			'giftForm.birthday' => 'Anniv.',
+			'giftForm.christmas' => 'Noël',
+			'giftForm.other' => 'Autre',
+			'giftForm.note' => 'Note',
+			'giftForm.noteHint' => 'Taille, couleur, où l\'acheter…',
+			'giftForm.whoSeesIdea' => 'Qui peut la voir ?',
+			'giftForm.whoSeesWish' => 'Qui peut le voir ?',
+			'giftForm.groups' => 'Groupes',
+			'giftForm.private' => 'Privé',
+			'giftForm.membersOne' => ({required Object n}) => '${n} membre',
+			'giftForm.membersMany' => ({required Object n}) => '${n} membres',
+			'giftForm.groupsDefault' => ({required Object name}) => 'Par défaut : les groupes que tu partages avec ${name}.',
+			'giftForm.groupsDefaultMine' => 'Par défaut : tous tes groupes.',
+			'giftForm.groupsError' => 'Coche au moins un groupe.',
+			'giftForm.privateHint' => ({required Object name}) => 'Seuls toi et les personnes cochées verront cette idée. ${name} n\'est pas dans la liste.',
+			'giftForm.privateHintMine' => 'Seuls toi et les personnes cochées verront ce souhait.',
+			'giftForm.nobodyToInvite' => 'Personne d\'autre dans tes groupes pour l\'instant.',
+			'giftForm.saveIdea' => 'Enregistrer l\'idée',
+			'giftForm.saveWish' => 'Enregistrer le souhait',
+			'giftForm.savedIdea' => 'Idée enregistrée',
+			'giftForm.savedWish' => 'Souhait enregistré',
+			'giftForm.loadError' => 'Impossible de charger tes groupes.',
+			'giftForm.retry' => 'Réessayer',
 			'groupSetup.step' => 'Ta famille',
 			'groupSetup.choice.title' => 'Ta famille sur MemoryGifts',
 			'groupSetup.choice.subtitle' => 'Les idées cadeaux se partagent au sein d\'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.',

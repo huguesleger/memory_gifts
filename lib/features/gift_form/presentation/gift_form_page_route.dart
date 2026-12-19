@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
+import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
+import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_cubit.dart';
+import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_state.dart';
+import 'package:memory_gifts/features/gift_form/presentation/gift_form_screen.dart';
+import 'package:memory_gifts/features/gift_form/presentation/model/form_submission.dart';
+import 'package:memory_gifts/features/gift_form/presentation/model/gift_form_choices.dart';
+import 'package:memory_gifts/features/gift_form/presentation/widgets/gift_form_error.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+
+class GiftFormPageRoute extends StatelessWidget {
+  const GiftFormPageRoute({
+    super.key,
+    required this.user,
+    this.recipientId = const None(),
+  });
+
+  final AppUser user;
+  final Option<String> recipientId;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) => GiftFormCubit(
+      uid: user.uid,
+      groupIds: user.groupIds,
+      recipientId: recipientId,
+      peopleRepository: context.read(),
+      giftRepository: context.read(),
+      imagePicker: context.read(),
+    )..start(),
+    child: BlocConsumer<GiftFormCubit, GiftFormState>(
+      listenWhen: (previous, current) => switch ((previous, current)) {
+        (final GiftFormReady before, final GiftFormReady after) =>
+          before.submission != after.submission,
+        _ => false,
+      },
+      listener: (context, state) => switch (state) {
+        GiftFormReady(:final submission, :final isWish) => switch (submission) {
+          Saved() => _close(context, isWish),
+          SaveFailed(:final failure) => showFailure(context, failure),
+          Editing() || Saving() => null,
+        },
+        GiftFormLoading() || GiftFormFailed() => null,
+      },
+      builder: (context, state) => switch (state) {
+        GiftFormLoading() => const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        ),
+        final GiftFormReady form => GiftFormScreen(form: form),
+        GiftFormFailed(:final failure) => GiftFormError(failure: failure),
+      },
+    ),
+  );
+
+  void _close(BuildContext context, bool isWish) {
+    showSuccess(context, isWish ? t.giftForm.savedWish : t.giftForm.savedIdea);
+    Navigator.of(context).pop();
+  }
+}

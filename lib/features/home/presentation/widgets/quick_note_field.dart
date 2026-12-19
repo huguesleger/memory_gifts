@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
+import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/quick_note_action.dart';
 
 class QuickNoteField extends StatelessWidget {
@@ -12,8 +12,7 @@ class QuickNoteField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: ouvrir le formulaire d'ajout (texte, lien ou photo).
-    void open() => showInfo(context, t.shell.comingSoon);
+    void open() => openGiftForm(context);
     return Material(
       color: AppColors.white,
       shape: RoundedRectangleBorder(

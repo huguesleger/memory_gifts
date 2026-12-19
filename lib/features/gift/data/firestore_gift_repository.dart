@@ -1,20 +1,34 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/failures/failure_mapper.dart';
+import 'package:memory_gifts/core/firebase/cloud_function.dart';
+import 'package:memory_gifts/features/gift/data/gift_draft_mapper.dart';
 import 'package:memory_gifts/features/gift/data/gift_mapper.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
+import 'package:memory_gifts/features/gift/domain/entities/gift_draft.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 
 class FirestoreGiftRepository implements GiftRepository {
-  FirestoreGiftRepository() : this.using(FirebaseFirestore.instance);
+  FirestoreGiftRepository()
+    : this.using(
+        firestore: FirebaseFirestore.instance,
+        storage: FirebaseStorage.instance,
+      );
 
-  FirestoreGiftRepository.using(this._firestore);
+  FirestoreGiftRepository.using({
+    required FirebaseFirestore firestore,
+    required FirebaseStorage storage,
+  }) : _firestore = firestore,
+       _storage = storage;
 
   final FirebaseFirestore _firestore;
+  final FirebaseStorage _storage;
 
   @override
   Stream<Either<Failure, List<Gift>>> watchVisibleGifts(String uid) =>
@@ -50,6 +64,29 @@ class FirestoreGiftRepository implements GiftRepository {
         () => _firestore.collection('reservations').doc(giftId).delete(),
         (error, _) => mapError(error),
       ).map((_) => unit);
+
+  @override
+  TaskEither<Failure, Unit> createGift(GiftDraft draft) =>
+      CloudFunction.call('createGift', giftDraftToJson(draft))
+          .map((result) => result['giftId'] as String)
+          .flatMap(
+            (giftId) => draft.photo.match(
+              () => TaskEither.of(unit),
+              (bytes) => _uploadPhoto(giftId, bytes).flatMap(
+                (imageUrl) => CloudFunction.call('updateGift', {
+                  ...giftDraftToJson(draft, imageUrl: Some(imageUrl)),
+                  'giftId': giftId,
+                }).map((_) => unit),
+              ),
+            ),
+          );
+
+  TaskEither<Failure, String> _uploadPhoto(String giftId, Uint8List bytes) =>
+      TaskEither.tryCatch(() async {
+        final ref = _storage.ref('gifts/$giftId/photo.jpg');
+        await ref.putData(bytes, SettableMetadata(contentType: 'image/jpeg'));
+        return ref.getDownloadURL();
+      }, (error, _) => mapError(error));
 
   Stream<Either<Failure, List<T>>> _watch<T>(
     String collection,
