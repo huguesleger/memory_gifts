@@ -5,7 +5,7 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_cubit.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_state.dart';
 import 'package:memory_gifts/features/person/presentation/model/gift_filter.dart';
-import 'package:memory_gifts/features/person/presentation/widgets/filter_pill.dart';
+import 'package:memory_gifts/core/widgets/filter/filter_pill.dart';
 import 'package:memory_gifts/features/person/presentation/widgets/occasion_filter.dart';
 
 class GiftFilters extends StatelessWidget {

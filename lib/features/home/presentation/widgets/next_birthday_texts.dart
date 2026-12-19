@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -12,6 +13,8 @@ import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.d
 import 'package:memory_gifts/features/home/presentation/widgets/days_chip.dart';
 import 'package:memory_gifts/features/person/presentation/person_page_route.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
+import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
 
 class NextBirthdayTexts extends StatelessWidget {
   const NextBirthdayTexts({
@@ -61,10 +64,12 @@ class NextBirthdayTexts extends StatelessWidget {
         isExpanded: false,
         trailing: const Some(Icon(LucideIcons.arrowRight, size: 20)),
         onPressed: Some(
-          () => pushPage(
-            context,
-            PersonPageRoute(person: birthday.person, user: user),
-          ),
+          () => birthday.isMe
+              ? context.read<ShellCubit>().select(const WishesTab())
+              : pushPage(
+                  context,
+                  PersonPageRoute(person: birthday.person, user: user),
+                ),
         ),
       ),
     ],

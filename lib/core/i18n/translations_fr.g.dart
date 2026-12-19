@@ -54,6 +54,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$reservations$fr reservations = Translations$reservations$fr.internal(_root);
 	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
+	late final Translations$wishes$fr wishes = Translations$wishes$fr.internal(_root);
 }
 
 // Path: auth
@@ -935,12 +936,6 @@ class Translations$shell$fr {
 	/// fr: 'Bientôt disponible'
 	String get comingSoon => 'Bientôt disponible';
 
-	/// fr: 'Mes souhaits'
-	String get wishesTitle => 'Mes souhaits';
-
-	/// fr: 'Ta liste d'envies arrive bientôt.'
-	String get wishesMessage => 'Ta liste d\'envies arrive bientôt.';
-
 	/// fr: 'Groupes'
 	String get groupsTitle => 'Groupes';
 
@@ -964,6 +959,51 @@ class Translations$welcome$fr {
 
 	/// fr: 'Créer un compte'
 	String get register => 'Créer un compte';
+}
+
+// Path: wishes
+class Translations$wishes$fr {
+	Translations$wishes$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mes souhaits'
+	String get title => 'Mes souhaits';
+
+	/// fr: 'Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.'
+	String get subtitle => 'Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.';
+
+	/// fr: 'Tout · $n'
+	String all({required Object n}) => 'Tout · ${n}';
+
+	/// fr: 'Anniversaire'
+	String get birthday => 'Anniversaire';
+
+	/// fr: 'Noël'
+	String get christmas => 'Noël';
+
+	/// fr: 'Autre'
+	String get other => 'Autre';
+
+	/// fr: 'Ajouter un souhait'
+	String get add => 'Ajouter un souhait';
+
+	/// fr: 'Fais ta liste d'envies'
+	String get emptyTitle => 'Fais ta liste d\'envies';
+
+	/// fr: 'Note ce qui te ferait plaisir : ta famille saura quoi t'offrir, et tu garderas la surprise de qui l'a réservé.'
+	String get emptyBody => 'Note ce qui te ferait plaisir : ta famille saura quoi t\'offrir, et tu garderas la surprise de qui l\'a réservé.';
+
+	/// fr: 'Ajouter mon premier souhait'
+	String get emptyAction => 'Ajouter mon premier souhait';
+
+	/// fr: 'Aucun souhait pour cette occasion.'
+	String get filteredEmpty => 'Aucun souhait pour cette occasion.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
 }
 
 // Path: auth.rules
@@ -1741,13 +1781,23 @@ extension on Translations {
 			'shell.groups' => 'Groupes',
 			'shell.add' => 'Noter une idée',
 			'shell.comingSoon' => 'Bientôt disponible',
-			'shell.wishesTitle' => 'Mes souhaits',
-			'shell.wishesMessage' => 'Ta liste d\'envies arrive bientôt.',
 			'shell.groupsTitle' => 'Groupes',
 			'shell.groupsMessage' => 'Tes groupes, leurs membres et les paramètres arrivent bientôt.',
 			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',
 			'welcome.signIn' => 'Se connecter',
 			'welcome.register' => 'Créer un compte',
+			'wishes.title' => 'Mes souhaits',
+			'wishes.subtitle' => 'Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.',
+			'wishes.all' => ({required Object n}) => 'Tout · ${n}',
+			'wishes.birthday' => 'Anniversaire',
+			'wishes.christmas' => 'Noël',
+			'wishes.other' => 'Autre',
+			'wishes.add' => 'Ajouter un souhait',
+			'wishes.emptyTitle' => 'Fais ta liste d\'envies',
+			'wishes.emptyBody' => 'Note ce qui te ferait plaisir : ta famille saura quoi t\'offrir, et tu garderas la surprise de qui l\'a réservé.',
+			'wishes.emptyAction' => 'Ajouter mon premier souhait',
+			'wishes.filteredEmpty' => 'Aucun souhait pour cette occasion.',
+			'wishes.retry' => 'Réessayer',
 			_ => null,
 		};
 	}

@@ -5,7 +5,7 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_cubit.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservation_filter.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservations_overview.dart';
-import 'package:memory_gifts/features/reservations/presentation/widgets/filter_button.dart';
+import 'package:memory_gifts/core/widgets/filter/filter_pill.dart';
 
 class ReservationFilters extends StatelessWidget {
   const ReservationFilters({
@@ -40,7 +40,7 @@ class ReservationFilters extends StatelessWidget {
             BoughtReservations(),
           ].indexed) ...[
             if (index > 0) const SizedBox(width: AppSpacing.s + 2),
-            FilterButton(
+            FilterPill(
               label: label(filter),
               isSelected: filter.runtimeType == selected.runtimeType,
               onTap: () => cubit.select(filter),

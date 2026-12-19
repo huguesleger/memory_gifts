@@ -32,7 +32,7 @@ class FilterPill extends StatelessWidget {
       borderRadius: AppRadius.fieldBorder,
       child: Container(
         height: 46,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m + 2),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m - 2),
         alignment: Alignment.center,
         child: Row(
           mainAxisSize: MainAxisSize.min,

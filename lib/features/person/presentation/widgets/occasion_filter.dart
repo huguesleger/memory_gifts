@@ -6,7 +6,7 @@ import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_cubit.dart';
-import 'package:memory_gifts/features/person/presentation/widgets/filter_pill.dart';
+import 'package:memory_gifts/core/widgets/filter/filter_pill.dart';
 
 class OccasionFilter extends StatelessWidget {
   const OccasionFilter({super.key, required this.selected});
