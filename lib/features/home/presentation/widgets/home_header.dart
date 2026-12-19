@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
-import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/home_greeting.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/notification_bell.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
@@ -25,25 +24,7 @@ class HomeHeader extends StatelessWidget {
     children: [
       Expanded(child: HomeGreeting(user: user)),
       const SizedBox(width: AppSpacing.s),
-      Material(
-        color: AppColors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.fieldBorder,
-          side: const BorderSide(color: AppColors.violet100, width: 1.5),
-        ),
-        child: InkWell(
-          borderRadius: AppRadius.fieldBorder,
-          // TODO: ouvrir le centre de notifications (hors V1).
-          onTap: () => showInfo(context, t.shell.comingSoon),
-          child: Tooltip(
-            message: t.home.notifications,
-            child: const SizedBox.square(
-              dimension: 52,
-              child: Icon(LucideIcons.bell, color: AppColors.ink),
-            ),
-          ),
-        ),
-      ),
+      NotificationBell(user: user),
       const SizedBox(width: AppSpacing.m - 4),
       Semantics(
         button: true,

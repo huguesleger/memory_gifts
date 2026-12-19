@@ -3,6 +3,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/failures/failure_mapper.dart';
+import 'package:memory_gifts/features/notifications/data/notification_mapper.dart';
+import 'package:memory_gifts/features/notifications/domain/entities/app_notification.dart';
 import 'package:memory_gifts/features/notifications/domain/entities/notification_permission.dart';
 import 'package:memory_gifts/features/notifications/domain/repository/notification_repository.dart';
 
@@ -56,6 +58,34 @@ class FirebaseNotificationRepository extends NotificationRepository {
           NotificationDenied() => TaskEither.right(unit),
         },
       );
+
+  @override
+  Stream<PushMessage> get foregroundMessages =>
+      FirebaseMessaging.onMessage.expand(
+        (message) => _pushMessage(
+          message,
+        ).match(() => const <PushMessage>[], (push) => [push]),
+      );
+
+  @override
+  Stream<NotificationTarget> get openedTargets =>
+      FirebaseMessaging.onMessageOpenedApp.map(_target);
+
+  @override
+  Task<Option<NotificationTarget>> initialTarget() => Task(
+    () async =>
+        Option.fromNullable(await _messaging.getInitialMessage()).map(_target),
+  );
+
+  NotificationTarget _target(RemoteMessage message) =>
+      targetFrom(message.data['targetType'], message.data['targetId']);
+
+  Option<PushMessage> _pushMessage(RemoteMessage message) => pushMessageFrom(
+    data: message.data,
+    title: message.notification?.title,
+    body: message.notification?.body,
+    target: _target(message),
+  );
 
   TaskEither<Failure, NotificationPermission> _permission(
     Future<NotificationSettings> Function() settings,

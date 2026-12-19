@@ -18,6 +18,8 @@ import 'package:memory_gifts/features/people/domain/repository/people_repository
 import 'package:memory_gifts/features/group/data/firebase_group_repository.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
 import 'package:memory_gifts/features/notifications/data/firebase_notification_repository.dart';
+import 'package:memory_gifts/features/notifications/data/firestore_inbox_repository.dart';
+import 'package:memory_gifts/features/notifications/domain/repository/inbox_repository.dart';
 import 'package:memory_gifts/features/notifications/domain/repository/notification_repository.dart';
 import 'package:memory_gifts/features/onboarding/data/shared_preferences_onboarding_repository.dart';
 import 'package:memory_gifts/features/onboarding/domain/repository/onboarding_repository.dart';
@@ -44,6 +46,9 @@ class MyApp extends StatelessWidget {
       ),
       RepositoryProvider<NotificationRepository>(
         create: (_) => FirebaseNotificationRepository(),
+      ),
+      RepositoryProvider<InboxRepository>(
+        create: (_) => FirestoreInboxRepository(),
       ),
       RepositoryProvider<OnboardingRepository>(
         create: (_) => SharedPreferencesOnboardingRepository(),

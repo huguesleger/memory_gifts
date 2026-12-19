@@ -92,6 +92,10 @@ beforeEach(async () => {
     await setDoc(doc(admin, "reservations", "wish"), {
       status: "reserved", reservedBy: "marie", readerIds: ["hugues", "marie"],
     });
+    await setDoc(doc(admin, "users", "hugues", "notifications", "n1"), {
+      kind: "reserved", title: "Papa a réservé un cadeau", body: "Liseuse pour Ludmila",
+      target: { type: "gift", id: "idea" }, read: false,
+    });
     await uploadString(ref(context.storage(), "gifts/idea/photo.jpg"), "img",
       "raw", { contentType: "image/jpeg" });
   });
@@ -205,5 +209,28 @@ describe("utilisateurs et groupes", () => {
     await assertSucceeds(updateDoc(doc(db("hugues"), "groups", "gH"), { name: "Les Léger" }));
     await assertFails(updateDoc(doc(db("papa"), "groups", "gH"), { name: "Autre" }));
     await assertFails(updateDoc(doc(db("hugues"), "groups", "gH"), { memberIds: ["hugues"] }));
+  });
+});
+
+describe("notifications", () => {
+  const mine = (uid: string) => doc(db(uid), "users", "hugues", "notifications", "n1");
+
+  it("chacun lit seulement ses notifications", async () => {
+    await assertSucceeds(getDoc(mine("hugues")));
+    await assertSucceeds(getDocs(collection(db("hugues"), "users", "hugues", "notifications")));
+    await assertFails(getDoc(mine("ludmila")));
+  });
+
+  it("on marque une notification lue, sans rien changer d'autre", async () => {
+    await assertFails(updateDoc(mine("hugues"), { read: true, title: "Faux" }));
+    await assertFails(updateDoc(mine("ludmila"), { read: true }));
+    await assertSucceeds(updateDoc(mine("hugues"), { read: true }));
+  });
+
+  it("aucun client ne crée ni ne supprime une notification", async () => {
+    await assertFails(setDoc(doc(db("hugues"), "users", "hugues", "notifications", "n2"), {
+      kind: "reserved", title: "x", body: "y", read: false,
+    }));
+    await assertFails(deleteDoc(mine("hugues")));
   });
 });

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/features/notification_center/presentation/cubit/inbox_cubit.dart';
+import 'package:memory_gifts/features/notification_center/presentation/push_listener.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
@@ -11,10 +13,19 @@ class ShellPageRoute extends StatelessWidget {
   final AppUser user;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => ShellCubit(),
-    child: BlocBuilder<ShellCubit, AppTab>(
-      builder: (context, tab) => ShellScreen(user: user, tab: tab),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => ShellCubit()),
+      BlocProvider(
+        create: (context) =>
+            InboxCubit(uid: user.uid, inboxRepository: context.read())..start(),
+      ),
+    ],
+    child: PushListener(
+      user: user,
+      child: BlocBuilder<ShellCubit, AppTab>(
+        builder: (context, tab) => ShellScreen(user: user, tab: tab),
+      ),
     ),
   );
 }

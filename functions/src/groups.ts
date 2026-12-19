@@ -6,6 +6,8 @@ import { db } from "./config.js";
 import { recomputeGift } from "./gift_readers.js";
 import { asString, asStringList, fail, requireUid } from "./helpers.js";
 import { childrenToDetach, promoteMember, removeMember } from "./membership.js";
+import { memberJoinedMessage } from "./messages.js";
+import { displayName, notify } from "./notify.js";
 
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const CODE_LENGTH = 6;
@@ -176,9 +178,31 @@ export const onGroupMembersChange = onDocumentWritten(
       before.some((id) => !after.includes(id))
         ? detachOrphanChildren(event.params.groupId, after)
         : Promise.resolve(),
+      announceNewMembers(
+        String(event.data?.after.get("name") ?? ""),
+        after.filter((id) => !before.includes(id)),
+        after.filter((id) => before.includes(id)),
+      ),
     ]);
   },
 );
+
+const announceNewMembers = async (
+  groupName: string,
+  joined: string[],
+  others: string[],
+) => {
+  await Promise.all(joined.map(async (memberId) =>
+    notify(
+      others,
+      {
+        kind: "memberJoined",
+        message: memberJoinedMessage(await displayName("user", memberId), groupName),
+        target: { type: "person", id: memberId, personType: "user" },
+      },
+      "newMembers",
+    )));
+};
 
 const detachOrphanChildren = async (groupId: string, memberIds: string[]) => {
   const children = await db.collection("children")

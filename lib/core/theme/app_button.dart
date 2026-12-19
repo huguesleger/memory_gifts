@@ -44,10 +44,12 @@ class AppButton extends StatelessWidget {
   factory AppButton.tonal({
     required String label,
     required Option<VoidCallback> onPressed,
+    bool isExpanded = true,
   }) => AppButton._(
     variant: const AppButtonTonal(),
     label: label,
     onPressed: onPressed,
+    isExpanded: isExpanded,
   );
 
   factory AppButton.outlineDanger({

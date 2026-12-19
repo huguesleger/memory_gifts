@@ -21,6 +21,15 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /users/{userId}/notifications/{notificationId} {
+      allow read: if signedIn() && userId == uid();
+      allow update: if signedIn()
+        && userId == uid()
+        && changes().hasOnly(['read'])
+        && request.resource.data.read == true;
+      allow create, delete: if false;
+    }
+
     match /groups/{groupId} {
       allow read: if signedIn() && uid() in resource.data.memberIds;
       allow update: if signedIn()

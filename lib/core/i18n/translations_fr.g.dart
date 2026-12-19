@@ -48,6 +48,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$giftForm$fr giftForm = Translations$giftForm$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
+	late final Translations$notificationCenter$fr notificationCenter = Translations$notificationCenter$fr.internal(_root);
 	late final Translations$notificationsSetup$fr notificationsSetup = Translations$notificationsSetup$fr.internal(_root);
 	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$person$fr person = Translations$person$fr.internal(_root);
@@ -660,6 +661,87 @@ class Translations$home$fr {
 
 	/// fr: '$day $month'
 	String dateOf({required Object day, required Object month}) => '${day} ${month}';
+}
+
+// Path: notificationCenter
+class Translations$notificationCenter$fr {
+	Translations$notificationCenter$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Notifications'
+	String get title => 'Notifications';
+
+	/// fr: 'Tout marquer lu'
+	String get markAllRead => 'Tout marquer lu';
+
+	/// fr: 'Réglages des notifications'
+	String get settings => 'Réglages des notifications';
+
+	/// fr: 'Aujourd'hui'
+	String get today => 'Aujourd\'hui';
+
+	/// fr: 'Cette semaine'
+	String get thisWeek => 'Cette semaine';
+
+	/// fr: 'Plus tôt'
+	String get earlier => 'Plus tôt';
+
+	/// fr: 'Hier'
+	String get yesterday => 'Hier';
+
+	List<String> get weekdaysShort => [
+		'Lun.',
+		'Mar.',
+		'Mer.',
+		'Jeu.',
+		'Ven.',
+		'Sam.',
+		'Dim.',
+	];
+	List<String> get monthsShort => [
+		'janv.',
+		'févr.',
+		'mars',
+		'avr.',
+		'mai',
+		'juin',
+		'juil.',
+		'août',
+		'sept.',
+		'oct.',
+		'nov.',
+		'déc.',
+	];
+
+	/// fr: '$day $month'
+	String dateOf({required Object day, required Object month}) => '${day} ${month}';
+
+	/// fr: 'Les notifications de plus de 30 jours sont effacées.'
+	String get retention => 'Les notifications de plus de 30 jours sont effacées.';
+
+	/// fr: 'Rien de neuf pour l'instant'
+	String get emptyTitle => 'Rien de neuf pour l\'instant';
+
+	/// fr: 'Tu verras ici les anniversaires qui approchent et les cadeaux réservés par ta famille.'
+	String get emptyMessage => 'Tu verras ici les anniversaires qui approchent et les cadeaux réservés par ta famille.';
+
+	/// fr: 'Régler mes notifications'
+	String get emptyAction => 'Régler mes notifications';
+
+	/// fr: 'Non lue'
+	String get unread => 'Non lue';
+
+	/// fr: 'Voir'
+	String get see => 'Voir';
+
+	/// fr: 'Cette personne n'est plus dans tes groupes.'
+	String get personGone => 'Cette personne n\'est plus dans tes groupes.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
 }
 
 // Path: notificationsSetup
@@ -2052,6 +2134,41 @@ extension on Translations {
 			'home.ideasMany' => ({required Object n}) => '${n} idées dispo',
 			'home.seeAll' => 'Tout voir',
 			'home.dateOf' => ({required Object day, required Object month}) => '${day} ${month}',
+			'notificationCenter.title' => 'Notifications',
+			'notificationCenter.markAllRead' => 'Tout marquer lu',
+			'notificationCenter.settings' => 'Réglages des notifications',
+			'notificationCenter.today' => 'Aujourd\'hui',
+			'notificationCenter.thisWeek' => 'Cette semaine',
+			'notificationCenter.earlier' => 'Plus tôt',
+			'notificationCenter.yesterday' => 'Hier',
+			'notificationCenter.weekdaysShort.0' => 'Lun.',
+			'notificationCenter.weekdaysShort.1' => 'Mar.',
+			'notificationCenter.weekdaysShort.2' => 'Mer.',
+			'notificationCenter.weekdaysShort.3' => 'Jeu.',
+			'notificationCenter.weekdaysShort.4' => 'Ven.',
+			'notificationCenter.weekdaysShort.5' => 'Sam.',
+			'notificationCenter.weekdaysShort.6' => 'Dim.',
+			'notificationCenter.monthsShort.0' => 'janv.',
+			'notificationCenter.monthsShort.1' => 'févr.',
+			'notificationCenter.monthsShort.2' => 'mars',
+			'notificationCenter.monthsShort.3' => 'avr.',
+			'notificationCenter.monthsShort.4' => 'mai',
+			'notificationCenter.monthsShort.5' => 'juin',
+			'notificationCenter.monthsShort.6' => 'juil.',
+			'notificationCenter.monthsShort.7' => 'août',
+			'notificationCenter.monthsShort.8' => 'sept.',
+			'notificationCenter.monthsShort.9' => 'oct.',
+			'notificationCenter.monthsShort.10' => 'nov.',
+			'notificationCenter.monthsShort.11' => 'déc.',
+			'notificationCenter.dateOf' => ({required Object day, required Object month}) => '${day} ${month}',
+			'notificationCenter.retention' => 'Les notifications de plus de 30 jours sont effacées.',
+			'notificationCenter.emptyTitle' => 'Rien de neuf pour l\'instant',
+			'notificationCenter.emptyMessage' => 'Tu verras ici les anniversaires qui approchent et les cadeaux réservés par ta famille.',
+			'notificationCenter.emptyAction' => 'Régler mes notifications',
+			'notificationCenter.unread' => 'Non lue',
+			'notificationCenter.see' => 'Voir',
+			'notificationCenter.personGone' => 'Cette personne n\'est plus dans tes groupes.',
+			'notificationCenter.retry' => 'Réessayer',
 			'notificationsSetup.step' => 'Notifications',
 			'notificationsSetup.title' => 'Ne rate aucun anniversaire',
 			'notificationsSetup.subtitle' => 'Active les notifications pour être prévenu au bon moment.',

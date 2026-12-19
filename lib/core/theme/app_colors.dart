@@ -17,5 +17,8 @@ class AppColors {
   static const Color mint = Color(0xFFD7F5E6);
   static const Color mintDark = Color(0xFF13734A);
   static const Color error = Color(0xFFD93A5B);
+  static const Color errorLight = Color(0xFFFDE6EB);
+  static const Color sky = Color(0xFFE1ECFF);
+  static const Color skyDark = Color(0xFF2F62D6);
   static const Color white = Color(0xFFFFFFFF);
 }

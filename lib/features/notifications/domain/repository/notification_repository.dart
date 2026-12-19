@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
+import 'package:memory_gifts/features/notifications/domain/entities/app_notification.dart';
 import 'package:memory_gifts/features/notifications/domain/entities/notification_permission.dart';
 
 abstract class NotificationRepository {
@@ -10,6 +11,12 @@ abstract class NotificationRepository {
   TaskEither<Failure, Unit> registerToken(String uid);
 
   TaskEither<Failure, Unit> unregisterToken(String uid);
+
+  Stream<PushMessage> get foregroundMessages;
+
+  Stream<NotificationTarget> get openedTargets;
+
+  Task<Option<NotificationTarget>> initialTarget();
 
   TaskEither<Failure, Unit> registerTokenIfGranted(
     String uid,
