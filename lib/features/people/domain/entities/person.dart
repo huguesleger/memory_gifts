@@ -1,0 +1,38 @@
+import 'package:equatable/equatable.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+
+sealed class PersonKind {
+  const PersonKind();
+}
+
+final class AdultPerson extends PersonKind {
+  const AdultPerson();
+}
+
+final class ChildPerson extends PersonKind {
+  const ChildPerson();
+}
+
+class Person extends Equatable {
+  const Person({
+    required this.id,
+    required this.kind,
+    required this.displayName,
+    required this.photoUrl,
+    required this.birthday,
+  });
+
+  final String id;
+  final PersonKind kind;
+  final String displayName;
+  final Option<String> photoUrl;
+  final Option<Birthday> birthday;
+
+  String get initial => displayName.trim().isEmpty
+      ? '?'
+      : String.fromCharCode(displayName.trim().runes.first).toUpperCase();
+
+  @override
+  List<Object?> get props => [id, kind, displayName, photoUrl, birthday];
+}

@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_typo.dart';
+
+class StatCard extends StatelessWidget {
+  const StatCard({
+    super.key,
+    required this.icon,
+    required this.iconColor,
+    required this.iconBackground,
+    required this.count,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final Color iconBackground;
+  final int count;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.white,
+    borderRadius: AppRadius.cardBorder,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: AppRadius.cardBorder,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.m),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: iconBackground,
+                borderRadius: AppRadius.fieldBorder,
+              ),
+              child: Icon(icon, color: iconColor),
+            ),
+            const SizedBox(width: AppSpacing.m - 4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '$count',
+                    style: GoogleFonts.outfit(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ink,
+                      height: 1.1,
+                    ),
+                  ),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypo.body,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

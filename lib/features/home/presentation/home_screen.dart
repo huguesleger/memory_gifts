@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/features/home/presentation/cubit/home_cubit.dart';
+import 'package:memory_gifts/features/home/presentation/model/home_overview.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/home_header.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/home_stats.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/next_birthday_card.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/quick_note_field.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/upcoming_birthdays.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key, required this.user, required this.overview});
+
+  static const double _bottomBarSpace = 112;
+
+  final AppUser user;
+  final HomeOverview overview;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: AppColors.violet50,
+    child: SafeArea(
+      bottom: false,
+      child: RefreshIndicator(
+        onRefresh: context.read<HomeCubit>().refreshPeople,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            0,
+            AppSpacing.m,
+            0,
+            _bottomBarSpace,
+          ),
+          children: [
+            Padding(
+              padding: AppSpacing.paddingHorizontal,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HomeHeader(user: user),
+                  const SizedBox(height: AppSpacing.l),
+                  const QuickNoteField(),
+                  ...overview.next.match(
+                    () => const <Widget>[],
+                    (next) => [
+                      const SizedBox(height: AppSpacing.l),
+                      NextBirthdayCard(birthday: next),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.m),
+                  HomeStats(
+                    reservationCount: overview.reservationCount,
+                    wishCount: overview.wishCount,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            UpcomingBirthdays(upcoming: overview.upcoming),
+          ],
+        ),
+      ),
+    ),
+  );
+}

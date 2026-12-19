@@ -6,10 +6,9 @@ import 'package:memory_gifts/features/group_setup/presentation/group_ready/group
 import 'package:memory_gifts/features/profile_setup/presentation/profile_setup_page_route.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_state.dart';
-import 'package:memory_gifts/features/session/presentation/widgets/pending_screen.dart';
 import 'package:memory_gifts/features/session/presentation/widgets/session_error_screen.dart';
 import 'package:memory_gifts/features/session/presentation/widgets/splash_screen.dart';
-import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/features/shell/presentation/shell_page_route.dart';
 import 'package:memory_gifts/features/notifications_setup/presentation/notifications_setup_page_route.dart';
 import 'package:memory_gifts/features/onboarding/presentation/onboarding_page_route.dart';
 import 'package:memory_gifts/features/welcome/presentation/welcome_page_route.dart';
@@ -35,10 +34,7 @@ class SessionPageRoute extends StatelessWidget {
           SessionNeedsNotifications(:final user) => NotificationsSetupPageRoute(
             user: user,
           ),
-          SessionReady(:final user) => PendingScreen(
-            title: t.session.readyTitle(name: user.displayName),
-            message: t.session.readyMessage,
-          ),
+          SessionReady(:final user) => ShellPageRoute(user: user),
           SessionFailed(:final failure) => SessionErrorScreen(failure: failure),
         },
       );

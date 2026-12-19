@@ -44,10 +44,11 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
+	late final Translations$home$fr home = Translations$home$fr.internal(_root);
 	late final Translations$notificationsSetup$fr notificationsSetup = Translations$notificationsSetup$fr.internal(_root);
 	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
-	late final Translations$session$fr session = Translations$session$fr.internal(_root);
+	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 }
 
@@ -131,6 +132,108 @@ class Translations$groupSetup$fr {
 	late final Translations$groupSetup$ready$fr ready = Translations$groupSetup$ready$fr.internal(_root);
 }
 
+// Path: home
+class Translations$home$fr {
+	Translations$home$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Bonjour $name'
+	String greetingMorning({required Object name}) => 'Bonjour ${name}';
+
+	/// fr: 'Bonsoir $name'
+	String greetingEvening({required Object name}) => 'Bonsoir ${name}';
+
+	/// fr: 'Bonjour'
+	String get greetingAnonymous => 'Bonjour';
+
+	/// fr: 'Une idée de cadeau en tête ?'
+	String get subtitle => 'Une idée de cadeau en tête ?';
+
+	/// fr: 'Notifications'
+	String get notifications => 'Notifications';
+
+	/// fr: 'Mon profil'
+	String get profile => 'Mon profil';
+
+	/// fr: 'Note une idée…'
+	String get quickNote => 'Note une idée…';
+
+	/// fr: 'Ajouter un lien'
+	String get addLink => 'Ajouter un lien';
+
+	/// fr: 'Ajouter une photo'
+	String get addPhoto => 'Ajouter une photo';
+
+	/// fr: 'Prochain anniversaire'
+	String get nextBirthday => 'Prochain anniversaire';
+
+	/// fr: 'Ton anniversaire'
+	String get myBirthday => 'Ton anniversaire';
+
+	/// fr: 'Pense à compléter tes souhaits.'
+	String get myBirthdayHint => 'Pense à compléter tes souhaits.';
+
+	/// fr: 'Voir les idées'
+	String get seeIdeas => 'Voir les idées';
+
+	/// fr: 'Voir mes souhaits'
+	String get seeWishes => 'Voir mes souhaits';
+
+	/// fr: 'Aujourd'hui'
+	String get today => 'Aujourd\'hui';
+
+	/// fr: 'Demain'
+	String get tomorrow => 'Demain';
+
+	/// fr: 'Dans $n jours'
+	String inDays({required Object n}) => 'Dans ${n} jours';
+
+	/// fr: 'Aucune idée pour l'instant'
+	String get availableNone => 'Aucune idée pour l\'instant';
+
+	/// fr: '1 idée disponible'
+	String get availableOne => '1 idée disponible';
+
+	/// fr: '$n idées disponibles'
+	String availableMany({required Object n}) => '${n} idées disponibles';
+
+	/// fr: 'Aucune idée'
+	String get ideasNone => 'Aucune idée';
+
+	/// fr: '1 idée dispo'
+	String get ideasOne => '1 idée dispo';
+
+	/// fr: '$n idées dispo'
+	String ideasMany({required Object n}) => '${n} idées dispo';
+
+	/// fr: 'Toi'
+	String get me => 'Toi';
+
+	/// fr: 'réservation'
+	String get reservationsOne => 'réservation';
+
+	/// fr: 'réservations'
+	String get reservationsMany => 'réservations';
+
+	/// fr: 'souhait noté'
+	String get wishesOne => 'souhait noté';
+
+	/// fr: 'souhaits notés'
+	String get wishesMany => 'souhaits notés';
+
+	/// fr: 'Prochains anniversaires'
+	String get upcoming => 'Prochains anniversaires';
+
+	/// fr: 'Aucun anniversaire renseigné dans tes groupes pour l'instant.'
+	String get noBirthdays => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
+}
+
 // Path: notificationsSetup
 class Translations$notificationsSetup$fr {
 	Translations$notificationsSetup$fr.internal(this._root);
@@ -160,12 +263,6 @@ class Translations$notificationsSetup$fr {
 	/// fr: 'Pour ne jamais offrir la même chose'
 	String get reservedBody => 'Pour ne jamais offrir la même chose';
 
-	/// fr: 'Un proche rejoint ta famille'
-	String get memberTitle => 'Un proche rejoint ta famille';
-
-	/// fr: 'Pour l'accueillir et voir ses envies'
-	String get memberBody => 'Pour l\'accueillir et voir ses envies';
-
 	/// fr: 'Tu pourras les régler à tout moment dans ton profil.'
 	String get note => 'Tu pourras les régler à tout moment dans ton profil.';
 
@@ -174,6 +271,12 @@ class Translations$notificationsSetup$fr {
 
 	/// fr: 'Pas maintenant'
 	String get notNow => 'Pas maintenant';
+
+	/// fr: 'Un cadeau se libère'
+	String get releasedTitle => 'Un cadeau se libère';
+
+	/// fr: 'Quand quelqu'un ne le prend plus'
+	String get releasedBody => 'Quand quelqu\'un ne le prend plus';
 }
 
 // Path: onboarding
@@ -282,19 +385,49 @@ class Translations$profileSetup$fr {
 	];
 }
 
-// Path: session
-class Translations$session$fr {
-	Translations$session$fr.internal(this._root);
+// Path: shell
+class Translations$shell$fr {
+	Translations$shell$fr.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// fr: 'Bonjour $name'
-	String readyTitle({required Object name}) => 'Bonjour ${name}';
+	/// fr: 'Accueil'
+	String get home => 'Accueil';
 
-	/// fr: 'L'accueil arrive bientôt.'
-	String get readyMessage => 'L\'accueil arrive bientôt.';
+	/// fr: 'Réservations'
+	String get reservations => 'Réservations';
+
+	/// fr: 'Souhaits'
+	String get wishes => 'Souhaits';
+
+	/// fr: 'Groupes'
+	String get groups => 'Groupes';
+
+	/// fr: 'Noter une idée'
+	String get add => 'Noter une idée';
+
+	/// fr: 'Bientôt disponible'
+	String get comingSoon => 'Bientôt disponible';
+
+	/// fr: 'Mes réservations'
+	String get reservationsTitle => 'Mes réservations';
+
+	/// fr: 'Ta liste de courses arrive bientôt : tout ce que tu as réservé, par personne.'
+	String get reservationsMessage => 'Ta liste de courses arrive bientôt : tout ce que tu as réservé, par personne.';
+
+	/// fr: 'Mes souhaits'
+	String get wishesTitle => 'Mes souhaits';
+
+	/// fr: 'Ta liste d'envies arrive bientôt.'
+	String get wishesMessage => 'Ta liste d\'envies arrive bientôt.';
+
+	/// fr: 'Groupes'
+	String get groupsTitle => 'Groupes';
+
+	/// fr: 'Tes groupes, leurs membres et les paramètres arrivent bientôt.'
+	String get groupsMessage => 'Tes groupes, leurs membres et les paramètres arrivent bientôt.';
 }
 
 // Path: welcome
@@ -825,6 +958,37 @@ extension on Translations {
 			'groupSetup.ready.share' => 'Partager le code',
 			'groupSetup.ready.shareMessage' => ({required Object name, required Object code}) => 'Rejoins la famille « ${name} » sur MemoryGifts avec le code ${code}.',
 			'groupSetup.ready.done' => 'Continuer',
+			'home.greetingMorning' => ({required Object name}) => 'Bonjour ${name}',
+			'home.greetingEvening' => ({required Object name}) => 'Bonsoir ${name}',
+			'home.greetingAnonymous' => 'Bonjour',
+			'home.subtitle' => 'Une idée de cadeau en tête ?',
+			'home.notifications' => 'Notifications',
+			'home.profile' => 'Mon profil',
+			'home.quickNote' => 'Note une idée…',
+			'home.addLink' => 'Ajouter un lien',
+			'home.addPhoto' => 'Ajouter une photo',
+			'home.nextBirthday' => 'Prochain anniversaire',
+			'home.myBirthday' => 'Ton anniversaire',
+			'home.myBirthdayHint' => 'Pense à compléter tes souhaits.',
+			'home.seeIdeas' => 'Voir les idées',
+			'home.seeWishes' => 'Voir mes souhaits',
+			'home.today' => 'Aujourd\'hui',
+			'home.tomorrow' => 'Demain',
+			'home.inDays' => ({required Object n}) => 'Dans ${n} jours',
+			'home.availableNone' => 'Aucune idée pour l\'instant',
+			'home.availableOne' => '1 idée disponible',
+			'home.availableMany' => ({required Object n}) => '${n} idées disponibles',
+			'home.ideasNone' => 'Aucune idée',
+			'home.ideasOne' => '1 idée dispo',
+			'home.ideasMany' => ({required Object n}) => '${n} idées dispo',
+			'home.me' => 'Toi',
+			'home.reservationsOne' => 'réservation',
+			'home.reservationsMany' => 'réservations',
+			'home.wishesOne' => 'souhait noté',
+			'home.wishesMany' => 'souhaits notés',
+			'home.upcoming' => 'Prochains anniversaires',
+			'home.noBirthdays' => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.',
+			'home.retry' => 'Réessayer',
 			'notificationsSetup.step' => 'Notifications',
 			'notificationsSetup.title' => 'Ne rate aucun anniversaire',
 			'notificationsSetup.subtitle' => 'Active les notifications pour être prévenu au bon moment.',
@@ -832,11 +996,11 @@ extension on Translations {
 			'notificationsSetup.birthdayBody' => 'Un mois avant, pour trouver le bon cadeau',
 			'notificationsSetup.reservedTitle' => 'Un cadeau est réservé',
 			'notificationsSetup.reservedBody' => 'Pour ne jamais offrir la même chose',
-			'notificationsSetup.memberTitle' => 'Un proche rejoint ta famille',
-			'notificationsSetup.memberBody' => 'Pour l\'accueillir et voir ses envies',
 			'notificationsSetup.note' => 'Tu pourras les régler à tout moment dans ton profil.',
 			'notificationsSetup.enable' => 'Activer les notifications',
 			'notificationsSetup.notNow' => 'Pas maintenant',
+			'notificationsSetup.releasedTitle' => 'Un cadeau se libère',
+			'notificationsSetup.releasedBody' => 'Quand quelqu\'un ne le prend plus',
 			'onboarding.idea.title' => 'Note l\'idée avant d\'oublier',
 			'onboarding.idea.body' => 'Un proche parle d\'un livre ou d\'un jouet qui lui plaît ? Note l\'idée en quelques secondes : un texte, un lien ou une photo.',
 			'onboarding.surprise.title' => 'Chut, c\'est une surprise',
@@ -883,8 +1047,18 @@ extension on Translations {
 			'profileSetup.weekdays.4' => 'V',
 			'profileSetup.weekdays.5' => 'S',
 			'profileSetup.weekdays.6' => 'D',
-			'session.readyTitle' => ({required Object name}) => 'Bonjour ${name}',
-			'session.readyMessage' => 'L\'accueil arrive bientôt.',
+			'shell.home' => 'Accueil',
+			'shell.reservations' => 'Réservations',
+			'shell.wishes' => 'Souhaits',
+			'shell.groups' => 'Groupes',
+			'shell.add' => 'Noter une idée',
+			'shell.comingSoon' => 'Bientôt disponible',
+			'shell.reservationsTitle' => 'Mes réservations',
+			'shell.reservationsMessage' => 'Ta liste de courses arrive bientôt : tout ce que tu as réservé, par personne.',
+			'shell.wishesTitle' => 'Mes souhaits',
+			'shell.wishesMessage' => 'Ta liste d\'envies arrive bientôt.',
+			'shell.groupsTitle' => 'Groupes',
+			'shell.groupsMessage' => 'Tes groupes, leurs membres et les paramètres arrivent bientôt.',
 			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',
 			'welcome.signIn' => 'Se connecter',
 			'welcome.register' => 'Créer un compte',

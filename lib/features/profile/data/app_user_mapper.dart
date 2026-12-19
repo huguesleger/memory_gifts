@@ -8,7 +8,7 @@ Option<T> _read<T>(Map<String, dynamic> json, String key) =>
       _ => const None(),
     };
 
-Option<Birthday> _birthdayFromJson(Map<String, dynamic> json) =>
+Option<Birthday> birthdayFromJson(Map<String, dynamic> json) =>
     _read<Map<String, dynamic>>(json, 'birthday').flatMap(
       (raw) => _read<int>(raw, 'day').flatMap(
         (day) => _read<int>(raw, 'month').map(
@@ -22,7 +22,7 @@ AppUser appUserFromJson(String uid, Map<String, dynamic> json) => AppUser(
   uid: uid,
   displayName: _read<String>(json, 'displayName').getOrElse(() => ''),
   photoUrl: _read<String>(json, 'photoUrl'),
-  birthday: _birthdayFromJson(json),
+  birthday: birthdayFromJson(json),
   groupIds: _read<List<dynamic>>(
     json,
     'groupIds',

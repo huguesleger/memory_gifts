@@ -27,11 +27,11 @@ class NotificationBenefits extends StatelessWidget {
       ),
       const SizedBox(height: AppSpacing.s + 4),
       NotificationBenefitTile(
-        icon: Icons.waving_hand_outlined,
+        icon: Icons.replay_rounded,
         iconColor: AppColors.violet600,
         iconBackground: AppColors.violet100,
-        title: t.notificationsSetup.memberTitle,
-        body: t.notificationsSetup.memberBody,
+        title: t.notificationsSetup.releasedTitle,
+        body: t.notificationsSetup.releasedBody,
       ),
     ],
   );

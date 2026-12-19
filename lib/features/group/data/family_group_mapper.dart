@@ -20,6 +20,7 @@ FamilyGroup familyGroupFromJson(String id, Map<String, dynamic> json) =>
       code: _read<String>(json, 'code').getOrElse(() => ''),
       adminIds: _readIds(json, 'adminIds'),
       memberIds: _readIds(json, 'memberIds'),
+      childIds: _readIds(json, 'childIds'),
     );
 
 Option<String> readString(Map<String, dynamic> json, String key) =>

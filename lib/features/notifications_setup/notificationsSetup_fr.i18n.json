@@ -6,9 +6,9 @@
   "birthdayBody": "Un mois avant, pour trouver le bon cadeau",
   "reservedTitle": "Un cadeau est réservé",
   "reservedBody": "Pour ne jamais offrir la même chose",
-  "memberTitle": "Un proche rejoint ta famille",
-  "memberBody": "Pour l'accueillir et voir ses envies",
   "note": "Tu pourras les régler à tout moment dans ton profil.",
   "enable": "Activer les notifications",
-  "notNow": "Pas maintenant"
+  "notNow": "Pas maintenant",
+  "releasedTitle": "Un cadeau se libère",
+  "releasedBody": "Quand quelqu'un ne le prend plus"
 }

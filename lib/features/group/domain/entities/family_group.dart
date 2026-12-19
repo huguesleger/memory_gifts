@@ -7,6 +7,7 @@ class FamilyGroup extends Equatable {
     required this.code,
     required this.adminIds,
     required this.memberIds,
+    required this.childIds,
   });
 
   final String id;
@@ -14,9 +15,10 @@ class FamilyGroup extends Equatable {
   final String code;
   final List<String> adminIds;
   final List<String> memberIds;
+  final List<String> childIds;
 
   bool isAdmin(String uid) => adminIds.contains(uid);
 
   @override
-  List<Object?> get props => [id, name, code, adminIds, memberIds];
+  List<Object?> get props => [id, name, code, adminIds, memberIds, childIds];
 }
