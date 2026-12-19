@@ -1,0 +1,20 @@
+{
+  "title": "Mon profil",
+  "changePhoto": "Changer la photo",
+  "addPhoto": "Ajouter une photo",
+  "photoTitle": "Photo de profil",
+  "takePhoto": "Prendre une photo",
+  "gallery": "Choisir dans la galerie",
+  "removePhoto": "Retirer la photo",
+  "firstName": "Prénom",
+  "firstNameHint": "Ton prénom",
+  "nameRequired": "Ajoute ton prénom.",
+  "birthday": "Date d'anniversaire",
+  "reminder": "Ta famille reçoit un rappel 30 et 7 jours avant.",
+  "email": "Email",
+  "readOnly": "Non modifiable",
+  "googleAccount": "Tu te connectes avec Google.",
+  "passwordAccount": "Tu te connectes avec ton email et ton mot de passe.",
+  "save": "Enregistrer",
+  "saved": "Profil enregistré"
+}

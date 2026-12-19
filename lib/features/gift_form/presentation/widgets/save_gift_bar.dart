@@ -13,11 +13,13 @@ class SaveGiftBar extends StatelessWidget {
     required this.isWish,
     required this.isEditing,
     required this.submission,
+    this.canSubmit = true,
   });
 
   final bool isWish;
   final bool isEditing;
   final FormSubmission submission;
+  final bool canSubmit;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class SaveGiftBar extends StatelessWidget {
             ? t.giftForm.saveWish
             : t.giftForm.saveIdea,
         isLoading: isSaving,
-        onPressed: isSaving
+        onPressed: isSaving || !canSubmit
             ? const None()
             : Some(context.read<GiftFormCubit>().submit),
       ),

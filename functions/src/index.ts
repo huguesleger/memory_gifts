@@ -9,5 +9,6 @@ export {
   regenerateGroupCode,
   removeGroupMember,
 } from "./groups.js";
+export { previewLink } from "./link_preview.js";
 export { dailyReminders } from "./reminders.js";
 export { onReservationWrite } from "./reservations.js";

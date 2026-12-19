@@ -4,6 +4,7 @@ import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_sta
 import 'package:memory_gifts/features/gift_form/presentation/model/gift_form_choices.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/gift_details_fields.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/gift_form_header.dart';
+import 'package:memory_gifts/features/gift_form/presentation/widgets/link_details_fields.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/recipient_section.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/save_gift_bar.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/visibility_section.dart';
@@ -37,7 +38,9 @@ class GiftFormScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        GiftDetailsFields(form: form),
+                        form.isFromLink
+                            ? LinkDetailsFields(form: form)
+                            : GiftDetailsFields(form: form),
                         gap,
                         VisibilitySection(form: form),
                       ],
@@ -53,6 +56,9 @@ class GiftFormScreen extends StatelessWidget {
         isWish: form.isWish,
         isEditing: form.isEditing,
         submission: form.submission,
+        canSubmit:
+            !form.preview.isLoading &&
+            (!form.isFromLink || form.title.trim().isNotEmpty),
       ),
     );
   }

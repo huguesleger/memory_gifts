@@ -48,6 +48,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$giftForm$fr giftForm = Translations$giftForm$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
+	late final Translations$myProfile$fr myProfile = Translations$myProfile$fr.internal(_root);
 	late final Translations$notificationCenter$fr notificationCenter = Translations$notificationCenter$fr.internal(_root);
 	late final Translations$notificationsSetup$fr notificationsSetup = Translations$notificationsSetup$fr.internal(_root);
 	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
@@ -533,6 +534,33 @@ class Translations$giftForm$fr {
 
 	/// fr: 'Réessayer'
 	String get retry => 'Réessayer';
+
+	/// fr: 'Rempli depuis le lien'
+	String get filledFromLink => 'Rempli depuis le lien';
+
+	/// fr: 'Auto'
+	String get auto => 'Auto';
+
+	/// fr: 'Prix'
+	String get priceShort => 'Prix';
+
+	/// fr: 'Ex. : Liseuse noire'
+	String get linkTitleHint => 'Ex. : Liseuse noire';
+
+	/// fr: 'Lecture de la page…'
+	String get readingPage => 'Lecture de la page…';
+
+	/// fr: 'Aperçu indisponible, ajoute un titre'
+	String get previewUnavailable => 'Aperçu indisponible, ajoute un titre';
+
+	/// fr: 'Occasion, note et visibilité plus bas · tout reste modifiable'
+	String get moreBelow => 'Occasion, note et visibilité plus bas · tout reste modifiable';
+
+	/// fr: 'Effacer le lien'
+	String get clearLink => 'Effacer le lien';
+
+	/// fr: 'Aucun lien trouvé dans ce partage.'
+	String get noLinkShared => 'Aucun lien trouvé dans ce partage.';
 }
 
 // Path: groupSetup
@@ -661,6 +689,90 @@ class Translations$home$fr {
 
 	/// fr: '$day $month'
 	String dateOf({required Object day, required Object month}) => '${day} ${month}';
+
+	/// fr: 'Coller un lien'
+	String get pasteLinkTitle => 'Coller un lien';
+
+	/// fr: 'On remplit l'idée pour toi à partir de la page.'
+	String get pasteLinkSubtitle => 'On remplit l\'idée pour toi à partir de la page.';
+
+	/// fr: 'Lien copié'
+	String get copiedLink => 'Lien copié';
+
+	/// fr: 'Utiliser'
+	String get useLink => 'Utiliser';
+
+	/// fr: 'ou colle-le ici'
+	String get orPasteHere => 'ou colle-le ici';
+
+	/// fr: 'https://…'
+	String get linkFieldHint => 'https://…';
+
+	/// fr: 'Continuer'
+	String get kContinue => 'Continuer';
+}
+
+// Path: myProfile
+class Translations$myProfile$fr {
+	Translations$myProfile$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mon profil'
+	String get title => 'Mon profil';
+
+	/// fr: 'Changer la photo'
+	String get changePhoto => 'Changer la photo';
+
+	/// fr: 'Ajouter une photo'
+	String get addPhoto => 'Ajouter une photo';
+
+	/// fr: 'Photo de profil'
+	String get photoTitle => 'Photo de profil';
+
+	/// fr: 'Prendre une photo'
+	String get takePhoto => 'Prendre une photo';
+
+	/// fr: 'Choisir dans la galerie'
+	String get gallery => 'Choisir dans la galerie';
+
+	/// fr: 'Retirer la photo'
+	String get removePhoto => 'Retirer la photo';
+
+	/// fr: 'Prénom'
+	String get firstName => 'Prénom';
+
+	/// fr: 'Ton prénom'
+	String get firstNameHint => 'Ton prénom';
+
+	/// fr: 'Ajoute ton prénom.'
+	String get nameRequired => 'Ajoute ton prénom.';
+
+	/// fr: 'Date d'anniversaire'
+	String get birthday => 'Date d\'anniversaire';
+
+	/// fr: 'Ta famille reçoit un rappel 30 et 7 jours avant.'
+	String get reminder => 'Ta famille reçoit un rappel 30 et 7 jours avant.';
+
+	/// fr: 'Email'
+	String get email => 'Email';
+
+	/// fr: 'Non modifiable'
+	String get readOnly => 'Non modifiable';
+
+	/// fr: 'Tu te connectes avec Google.'
+	String get googleAccount => 'Tu te connectes avec Google.';
+
+	/// fr: 'Tu te connectes avec ton email et ton mot de passe.'
+	String get passwordAccount => 'Tu te connectes avec ton email et ton mot de passe.';
+
+	/// fr: 'Enregistrer'
+	String get save => 'Enregistrer';
+
+	/// fr: 'Profil enregistré'
+	String get saved => 'Profil enregistré';
 }
 
 // Path: notificationCenter
@@ -2064,6 +2176,15 @@ extension on Translations {
 			'giftForm.savedWish' => 'Souhait enregistré',
 			'giftForm.loadError' => 'Impossible de charger tes groupes.',
 			'giftForm.retry' => 'Réessayer',
+			'giftForm.filledFromLink' => 'Rempli depuis le lien',
+			'giftForm.auto' => 'Auto',
+			'giftForm.priceShort' => 'Prix',
+			'giftForm.linkTitleHint' => 'Ex. : Liseuse noire',
+			'giftForm.readingPage' => 'Lecture de la page…',
+			'giftForm.previewUnavailable' => 'Aperçu indisponible, ajoute un titre',
+			'giftForm.moreBelow' => 'Occasion, note et visibilité plus bas · tout reste modifiable',
+			'giftForm.clearLink' => 'Effacer le lien',
+			'giftForm.noLinkShared' => 'Aucun lien trouvé dans ce partage.',
 			'groupSetup.step' => 'Ta famille',
 			'groupSetup.choice.title' => 'Ta famille sur MemoryGifts',
 			'groupSetup.choice.subtitle' => 'Les idées cadeaux se partagent au sein d\'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.',
@@ -2134,6 +2255,31 @@ extension on Translations {
 			'home.ideasMany' => ({required Object n}) => '${n} idées dispo',
 			'home.seeAll' => 'Tout voir',
 			'home.dateOf' => ({required Object day, required Object month}) => '${day} ${month}',
+			'home.pasteLinkTitle' => 'Coller un lien',
+			'home.pasteLinkSubtitle' => 'On remplit l\'idée pour toi à partir de la page.',
+			'home.copiedLink' => 'Lien copié',
+			'home.useLink' => 'Utiliser',
+			'home.orPasteHere' => 'ou colle-le ici',
+			'home.linkFieldHint' => 'https://…',
+			'home.kContinue' => 'Continuer',
+			'myProfile.title' => 'Mon profil',
+			'myProfile.changePhoto' => 'Changer la photo',
+			'myProfile.addPhoto' => 'Ajouter une photo',
+			'myProfile.photoTitle' => 'Photo de profil',
+			'myProfile.takePhoto' => 'Prendre une photo',
+			'myProfile.gallery' => 'Choisir dans la galerie',
+			'myProfile.removePhoto' => 'Retirer la photo',
+			'myProfile.firstName' => 'Prénom',
+			'myProfile.firstNameHint' => 'Ton prénom',
+			'myProfile.nameRequired' => 'Ajoute ton prénom.',
+			'myProfile.birthday' => 'Date d\'anniversaire',
+			'myProfile.reminder' => 'Ta famille reçoit un rappel 30 et 7 jours avant.',
+			'myProfile.email' => 'Email',
+			'myProfile.readOnly' => 'Non modifiable',
+			'myProfile.googleAccount' => 'Tu te connectes avec Google.',
+			'myProfile.passwordAccount' => 'Tu te connectes avec ton email et ton mot de passe.',
+			'myProfile.save' => 'Enregistrer',
+			'myProfile.saved' => 'Profil enregistré',
 			'notificationCenter.title' => 'Notifications',
 			'notificationCenter.markAllRead' => 'Tout marquer lu',
 			'notificationCenter.settings' => 'Réglages des notifications',
@@ -2288,6 +2434,8 @@ extension on Translations {
 			'reservations.filteredEmpty' => 'Rien dans cette liste pour l\'instant.',
 			'reservations.retry' => 'Réessayer',
 			'shell.home' => 'Accueil',
+			_ => null,
+		} ?? switch (path) {
 			'shell.reservations' => 'À offrir',
 			'shell.wishes' => 'Souhaits',
 			'shell.groups' => 'Groupes',

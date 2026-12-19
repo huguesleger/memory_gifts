@@ -7,7 +7,10 @@ import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dar
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_state.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/form_submission.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/gift_form_choices.dart';
+import 'package:memory_gifts/features/gift_form/presentation/model/link_preview_status.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/visibility_mode.dart';
+import 'package:memory_gifts/features/link_preview/domain/entities/link_preview.dart';
+import 'package:memory_gifts/features/link_preview/domain/repository/link_preview_repository.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
 class GiftFormCubit extends SafeCubit<GiftFormState> {
@@ -16,14 +19,18 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
     required List<String> groupIds,
     required Option<String> recipientId,
     required Option<Gift> editing,
+    required Option<String> sharedLink,
     required PeopleRepository peopleRepository,
+    required LinkPreviewRepository linkPreviewRepository,
     required GiftRepository giftRepository,
     required ImagePickerService imagePicker,
   }) : _uid = uid,
        _groupIds = groupIds,
        _recipientId = recipientId,
        _editing = editing,
+       _sharedLink = sharedLink,
        _peopleRepository = peopleRepository,
+       _linkPreviewRepository = linkPreviewRepository,
        _giftRepository = giftRepository,
        _imagePicker = imagePicker,
        super(const GiftFormLoading());
@@ -32,18 +39,31 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
   final List<String> _groupIds;
   final Option<String> _recipientId;
   final Option<Gift> _editing;
+  final Option<String> _sharedLink;
   final PeopleRepository _peopleRepository;
+  final LinkPreviewRepository _linkPreviewRepository;
   final GiftRepository _giftRepository;
   final ImagePickerService _imagePicker;
 
-  void start() => _peopleRepository
+  Future<Unit> start() => _peopleRepository
       .loadCircle(_groupIds)
       .match<GiftFormState>(GiftFormFailed.new, (circle) {
-        final blank = GiftFormReady(
-          circle: circle,
-          uid: _uid,
-          recipientId: const None(),
-          groupIds: const {},
+        final blank = _sharedLink.match(
+          () => GiftFormReady(
+            circle: circle,
+            uid: _uid,
+            recipientId: const None(),
+            groupIds: const {},
+          ),
+          (link) => GiftFormReady(
+            circle: circle,
+            uid: _uid,
+            recipientId: const None(),
+            groupIds: const {},
+            url: link,
+            isFromLink: true,
+            preview: const PreviewLoading(),
+          ),
         );
         return _editing.match(
           () => _recipientId.match(
@@ -54,7 +74,8 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
         );
       })
       .map(emit)
-      .run();
+      .run()
+      .then((_) => _sharedLink.match(() => Future.value(unit), _loadPreview));
 
   void retry() {
     emit(const GiftFormLoading());
@@ -132,6 +153,32 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
           .run();
     }),
   );
+
+  Future<Unit> _loadPreview(String url) => _linkPreviewRepository
+      .preview(url)
+      .match(
+        (_) =>
+            _current((form) => form.copyWith(preview: const PreviewFailed())),
+        (preview) => _current((form) => _withPreview(form, preview)),
+      )
+      .map((next) => next.map(emit))
+      .map((_) => unit)
+      .run();
+
+  GiftFormReady _withPreview(GiftFormReady form, LinkPreview preview) {
+    final title = preview.title.filter((_) => form.title.trim().isEmpty);
+    final price = preview.price.filter((_) => form.price.trim().isEmpty);
+    return form.copyWith(
+      title: title.getOrElse(() => form.title),
+      price: price.map(_priceFormat.format).getOrElse(() => form.price),
+      photo: form.photo.isSome() ? form.photo : preview.image,
+      preview: title.isSome()
+          ? PreviewDone(titleFilled: true, priceFilled: price.isSome())
+          : form.title.trim().isNotEmpty
+          ? PreviewDone(titleFilled: false, priceFilled: price.isSome())
+          : PreviewFailed(priceFilled: price.isSome()),
+    );
+  }
 
   GiftFormReady _fromGift(GiftFormReady blank, Gift gift) => GiftFormReady(
     circle: blank.circle,

@@ -19,11 +19,13 @@ class GiftFormPageRoute extends StatelessWidget {
     required this.user,
     this.recipientId = const None(),
     this.editing = const None(),
+    this.sharedLink = const None(),
   });
 
   final AppUser user;
   final Option<String> recipientId;
   final Option<Gift> editing;
+  final Option<String> sharedLink;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
@@ -32,7 +34,9 @@ class GiftFormPageRoute extends StatelessWidget {
       groupIds: user.groupIds,
       recipientId: recipientId,
       editing: editing,
+      sharedLink: sharedLink,
       peopleRepository: context.read(),
+      linkPreviewRepository: context.read(),
       giftRepository: context.read(),
       imagePicker: context.read(),
     )..start(),

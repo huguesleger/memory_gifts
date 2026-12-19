@@ -5,6 +5,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/form_submission.dart';
+import 'package:memory_gifts/features/gift_form/presentation/model/link_preview_status.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/visibility_mode.dart';
 import 'package:memory_gifts/features/people/domain/entities/circle.dart';
 
@@ -46,6 +47,8 @@ final class GiftFormReady extends GiftFormState {
     this.photo = const None(),
     this.showErrors = false,
     this.submission = const Editing(),
+    this.isFromLink = false,
+    this.preview = const NoPreview(),
   });
 
   final Circle circle;
@@ -64,6 +67,8 @@ final class GiftFormReady extends GiftFormState {
   final Option<Uint8List> photo;
   final bool showErrors;
   final FormSubmission submission;
+  final bool isFromLink;
+  final LinkPreviewStatus preview;
 
   GiftFormReady copyWith({
     Option<String>? recipientId,
@@ -79,6 +84,8 @@ final class GiftFormReady extends GiftFormState {
     Option<Uint8List>? photo,
     bool? showErrors,
     FormSubmission? submission,
+    bool? isFromLink,
+    LinkPreviewStatus? preview,
   }) => GiftFormReady(
     circle: circle,
     uid: uid,
@@ -96,6 +103,8 @@ final class GiftFormReady extends GiftFormState {
     photo: photo ?? this.photo,
     showErrors: showErrors ?? this.showErrors,
     submission: submission ?? this.submission,
+    isFromLink: isFromLink ?? this.isFromLink,
+    preview: preview ?? this.preview,
   );
 
   @override
@@ -116,5 +125,9 @@ final class GiftFormReady extends GiftFormState {
     photo,
     showErrors,
     submission,
+    isFromLink,
+    preview.runtimeType,
+    preview.titleFilled,
+    preview.priceFilled,
   ];
 }

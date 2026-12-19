@@ -11,10 +11,16 @@ Future<void> openGiftForm(
   BuildContext context, {
   Option<String> recipientId = const None(),
   Option<Gift> editing = const None(),
+  Option<String> sharedLink = const None(),
 }) => switch (context.read<SessionCubit>().state) {
   SessionReady(:final user) => pushPage(
     context,
-    GiftFormPageRoute(user: user, recipientId: recipientId, editing: editing),
+    GiftFormPageRoute(
+      user: user,
+      recipientId: recipientId,
+      editing: editing,
+      sharedLink: sharedLink,
+    ),
   ),
   SessionLoading() ||
   SessionNeedsOnboarding() ||

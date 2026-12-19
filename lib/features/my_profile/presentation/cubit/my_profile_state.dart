@@ -1,0 +1,79 @@
+import 'package:equatable/equatable.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/failures/failure.dart';
+import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
+
+sealed class ProfileSaveStatus {
+  const ProfileSaveStatus();
+}
+
+final class ProfileEditing extends ProfileSaveStatus {
+  const ProfileEditing();
+}
+
+final class ProfileSaving extends ProfileSaveStatus {
+  const ProfileSaving();
+}
+
+final class ProfileSaved extends ProfileSaveStatus {
+  const ProfileSaved();
+}
+
+final class ProfileSaveFailed extends ProfileSaveStatus {
+  const ProfileSaveFailed(this.failure);
+
+  final Failure failure;
+}
+
+class MyProfileState extends Equatable {
+  const MyProfileState({
+    required this.displayName,
+    required this.birthday,
+    required this.currentPhotoUrl,
+    this.photo = const KeepPhoto(),
+    this.showErrors = false,
+    this.status = const ProfileEditing(),
+  });
+
+  final String displayName;
+  final Option<DateTime> birthday;
+  final Option<String> currentPhotoUrl;
+  final PhotoChange photo;
+  final bool showErrors;
+  final ProfileSaveStatus status;
+
+  bool get hasNameError => showErrors && displayName.trim().isEmpty;
+
+  bool get isSaving => status is ProfileSaving || status is ProfileSaved;
+
+  bool get hasPhoto => switch (photo) {
+    KeepPhoto() => currentPhotoUrl.isSome(),
+    NewPhoto() => true,
+    RemovePhoto() => false,
+  };
+
+  MyProfileState copyWith({
+    String? displayName,
+    Option<DateTime>? birthday,
+    PhotoChange? photo,
+    bool? showErrors,
+    ProfileSaveStatus? status,
+  }) => MyProfileState(
+    displayName: displayName ?? this.displayName,
+    birthday: birthday ?? this.birthday,
+    currentPhotoUrl: currentPhotoUrl,
+    photo: photo ?? this.photo,
+    showErrors: showErrors ?? this.showErrors,
+    status: status ?? this.status,
+  );
+
+  @override
+  List<Object?> get props => [
+    displayName,
+    birthday,
+    currentPhotoUrl,
+    photo,
+    showErrors,
+    status,
+  ];
+}

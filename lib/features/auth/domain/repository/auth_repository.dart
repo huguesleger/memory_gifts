@@ -5,6 +5,8 @@ import 'package:memory_gifts/features/auth/domain/entities/auth_user.dart';
 abstract class AuthRepository {
   Stream<Option<AuthUser>> watchAuthUser();
 
+  Option<AuthUser> currentUser();
+
   TaskEither<Failure, Unit> signInWithEmailAndPassword({
     required String email,
     required String password,

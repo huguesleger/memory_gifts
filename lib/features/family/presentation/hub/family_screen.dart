@@ -48,11 +48,7 @@ class FamilyScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.l),
             ProfileCard(
               user: user,
-              onTap: () => openMyProfile(
-                context,
-                user: user,
-                groupNames: overview.groups.map((g) => g.group.name).toList(),
-              ),
+              onTap: () => openMyProfile(context, user: user),
             ),
             SectionTitle(title: t.family.groupsTitle),
             GroupsSection(groups: overview.groups, uid: user.uid),

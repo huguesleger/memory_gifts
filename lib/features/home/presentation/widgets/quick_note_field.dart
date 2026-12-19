@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
+import 'package:memory_gifts/features/home/presentation/paste_link/paste_link_sheet.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/quick_note_action.dart';
 
 class QuickNoteField extends StatelessWidget {
@@ -13,6 +15,14 @@ class QuickNoteField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void open() => openGiftForm(context);
+    Future<void> pasteLink() => showPasteLinkSheet(context).then(
+      (link) => link.match(
+        () => Future.value(),
+        (value) => context.mounted
+            ? openGiftForm(context, sharedLink: Some(value))
+            : Future.value(),
+      ),
+    );
     return Material(
       color: AppColors.white,
       shape: RoundedRectangleBorder(
@@ -49,7 +59,7 @@ class QuickNoteField extends StatelessWidget {
               QuickNoteAction(
                 icon: LucideIcons.link,
                 tooltip: t.home.addLink,
-                onTap: open,
+                onTap: pasteLink,
               ),
               const SizedBox(width: AppSpacing.m - 4),
               QuickNoteAction(

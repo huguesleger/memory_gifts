@@ -32,5 +32,12 @@
   "ideasOne": "1 idée dispo",
   "ideasMany": "$n idées dispo",
   "seeAll": "Tout voir",
-  "dateOf": "$day $month"
+  "dateOf": "$day $month",
+  "pasteLinkTitle": "Coller un lien",
+  "pasteLinkSubtitle": "On remplit l'idée pour toi à partir de la page.",
+  "copiedLink": "Lien copié",
+  "useLink": "Utiliser",
+  "orPasteHere": "ou colle-le ici",
+  "linkFieldHint": "https://…",
+  "continue": "Continuer"
 }

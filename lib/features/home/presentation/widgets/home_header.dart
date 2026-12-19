@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
+import 'package:memory_gifts/features/family/presentation/hub/widgets/open_my_profile.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/home_greeting.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/notification_bell.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
-import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
-import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.user});
@@ -30,7 +28,7 @@ class HomeHeader extends StatelessWidget {
         button: true,
         label: t.home.profile,
         child: GestureDetector(
-          onTap: () => context.read<ShellCubit>().select(const GroupsTab()),
+          onTap: () => openMyProfile(context, user: user),
           child: PersonAvatar(
             initial: _initial,
             photoUrl: user.photoUrl,

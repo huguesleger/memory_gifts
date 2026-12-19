@@ -17,6 +17,8 @@ import 'package:memory_gifts/features/people/data/firestore_people_repository.da
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 import 'package:memory_gifts/features/group/data/firebase_group_repository.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
+import 'package:memory_gifts/features/link_preview/data/cloud_link_preview_repository.dart';
+import 'package:memory_gifts/features/link_preview/domain/repository/link_preview_repository.dart';
 import 'package:memory_gifts/features/notifications/data/firebase_notification_repository.dart';
 import 'package:memory_gifts/features/notifications/data/firestore_inbox_repository.dart';
 import 'package:memory_gifts/features/notifications/domain/repository/inbox_repository.dart';
@@ -26,6 +28,8 @@ import 'package:memory_gifts/features/onboarding/domain/repository/onboarding_re
 import 'package:memory_gifts/features/profile/data/firestore_profile_repository.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
+import 'package:memory_gifts/features/share/data/platform_share_repository.dart';
+import 'package:memory_gifts/features/share/domain/share_repository.dart';
 import 'package:memory_gifts/features/session/presentation/session_page_route.dart';
 import 'package:toastification/toastification.dart';
 
@@ -49,6 +53,12 @@ class MyApp extends StatelessWidget {
       ),
       RepositoryProvider<InboxRepository>(
         create: (_) => FirestoreInboxRepository(),
+      ),
+      RepositoryProvider<LinkPreviewRepository>(
+        create: (_) => CloudLinkPreviewRepository(),
+      ),
+      RepositoryProvider<ShareRepository>(
+        create: (_) => PlatformShareRepository(),
       ),
       RepositoryProvider<OnboardingRepository>(
         create: (_) => SharedPreferencesOnboardingRepository(),

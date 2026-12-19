@@ -10,6 +10,7 @@ import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/profile/domain/entities/notification_setting.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_draft.dart';
+import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
 
 class FirestoreProfileRepository implements ProfileRepository {
@@ -67,6 +68,40 @@ class FirestoreProfileRepository implements ProfileRepository {
           return unit;
         }, (error, _) => mapError(error)),
       );
+
+  @override
+  TaskEither<Failure, Unit> updateProfile(ProfileUpdate update) =>
+      _photoField(update.uid, update.photo).flatMap(
+        (photo) => TaskEither.tryCatch(() async {
+          await _userRef(update.uid).update({
+            'displayName': update.displayName,
+            'birthday': update.birthday.match(
+              FieldValue.delete,
+              birthdayToJson,
+            ),
+            ...photo,
+          });
+          return unit;
+        }, (error, _) => mapError(error)),
+      );
+
+  TaskEither<Failure, Map<String, Object>> _photoField(
+    String uid,
+    PhotoChange change,
+  ) => switch (change) {
+    KeepPhoto() => TaskEither.right(const {}),
+    NewPhoto(:final bytes) => _uploadAvatar(
+      uid,
+      Some(bytes),
+    ).map((url) => url.match(() => const {}, (value) => {'photoUrl': value})),
+    RemovePhoto() => TaskEither.tryCatch(() async {
+      await _storage
+          .ref('users/$uid/avatar.jpg')
+          .delete()
+          .catchError((Object _) {});
+      return {'photoUrl': FieldValue.delete()};
+    }, (error, _) => mapError(error)),
+  };
 
   @override
   TaskEither<Failure, Unit> updateNotification({

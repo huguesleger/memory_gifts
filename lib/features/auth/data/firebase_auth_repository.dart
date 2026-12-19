@@ -31,14 +31,22 @@ class FirebaseAuthRepository implements AuthRepository {
 
   @override
   Stream<Option<AuthUser>> watchAuthUser() => _firebaseAuth.userChanges().map(
-    (user) => Option.fromNullable(user).map(
-      (user) => AuthUser(
-        uid: user.uid,
-        email: Option.fromNullable(user.email),
-        displayName: Option.fromNullable(user.displayName),
-        photoUrl: Option.fromNullable(user.photoURL),
-      ),
-    ),
+    (user) => Option.fromNullable(user).map(_authUser),
+  );
+
+  @override
+  Option<AuthUser> currentUser() =>
+      Option.fromNullable(_firebaseAuth.currentUser).map(_authUser);
+
+  AuthUser _authUser(User user) => AuthUser(
+    uid: user.uid,
+    email: Option.fromNullable(user.email),
+    displayName: Option.fromNullable(user.displayName),
+    photoUrl: Option.fromNullable(user.photoURL),
+    signInMethod:
+        user.providerData.any((info) => info.providerId == 'google.com')
+        ? const GoogleSignInMethod()
+        : const PasswordSignInMethod(),
   );
 
   @override
