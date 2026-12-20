@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -44,20 +45,22 @@ class ChildrenCard extends StatelessWidget {
           subtitle: Some(_details(summary)),
           onTap: () => onOpen(summary),
         ),
-      ListRow(
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: const BoxDecoration(
-            color: AppColors.violet100,
-            shape: BoxShape.circle,
+      Skeleton.keep(
+        child: ListRow(
+          leading: Container(
+            width: 48,
+            height: 48,
+            decoration: const BoxDecoration(
+              color: AppColors.violet100,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(LucideIcons.plus, color: AppColors.violet600),
           ),
-          child: const Icon(LucideIcons.plus, color: AppColors.violet600),
+          title: t.family.addChild,
+          titleColor: AppColors.violet600,
+          hasChevron: false,
+          onTap: onAdd,
         ),
-        title: t.family.addChild,
-        titleColor: AppColors.violet600,
-        hasChevron: false,
-        onTap: onAdd,
       ),
     ],
   );

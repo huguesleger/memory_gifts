@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/child/domain/repository/child_repository.dart';
 import 'package:memory_gifts/features/family/presentation/hub/cubit/family_state.dart';
 import 'package:memory_gifts/features/family/presentation/hub/model/family_sources.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
-class FamilyCubit extends SafeCubit<FamilyState> {
+class FamilyCubit extends SafeCubit<FamilyState> with SkeletonLoading {
+  @override
+  bool isSkeleton(FamilyState state) => state is FamilyLoading;
+
   FamilyCubit({
     required String uid,
     required List<String> groupIds,
@@ -33,6 +37,7 @@ class FamilyCubit extends SafeCubit<FamilyState> {
   List<StreamSubscription<void>> _subscriptions = const [];
 
   void start() {
+    holdSkeleton();
     _subscriptions = [
       for (final groupId in _groupIds)
         _groupRepository

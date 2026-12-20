@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
+import 'package:memory_gifts/features/person/presentation/model/person_bones.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_cubit.dart';
@@ -37,7 +37,12 @@ class PersonPageRoute extends StatelessWidget {
         PersonLoading() || PersonFailed() => null,
       },
       builder: (context, state) => switch (state) {
-        PersonLoading() => const AppLoaderPage(),
+        PersonLoading() => PersonScreen(
+          state: PersonLoaded(
+            overview: personBones(person: person, uid: user.uid),
+          ),
+          isLoading: true,
+        ),
         final PersonLoaded loaded => PersonScreen(state: loaded),
         PersonFailed(:final failure) => ErrorPage(
           failure: failure,

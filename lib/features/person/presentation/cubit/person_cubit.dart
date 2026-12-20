@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
@@ -11,7 +12,10 @@ import 'package:memory_gifts/features/person/presentation/cubit/person_state.dar
 import 'package:memory_gifts/features/person/presentation/model/gift_filter.dart';
 import 'package:memory_gifts/features/person/presentation/model/person_sources.dart';
 
-class PersonCubit extends SafeCubit<PersonState> {
+class PersonCubit extends SafeCubit<PersonState> with SkeletonLoading {
+  @override
+  bool isSkeleton(PersonState state) => state is PersonLoading;
+
   PersonCubit({
     required Person person,
     required String uid,
@@ -34,6 +38,7 @@ class PersonCubit extends SafeCubit<PersonState> {
   List<StreamSubscription<void>> _subscriptions = const [];
 
   void start() {
+    holdSkeleton();
     _subscriptions = [
       _giftRepository
           .watchVisibleGifts(_uid)

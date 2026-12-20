@@ -30,6 +30,7 @@ Application Flutter (Android uniquement, distribuée en APK). Gestion d'état av
 - Un widget ne dépasse pas 100 lignes.
 - Construire l'écran à partir de l'état du Cubit avec `BlocBuilder`.
 - Erreurs : un état d'échec de chargement dans un `BlocBuilder` affiche `ErrorView` (dans un onglet) ou `ErrorPage` (écran poussé) de `lib/core/widgets/error/` ; une action ratée ou réussie dans un `BlocListener` affiche un toast (`showFailure` / `showSuccess`).
+- Chargement : un écran qui affiche des données du back dessine son état de chargement avec de fausses données (`presentation/model/…_bones.dart`) et entoure seulement les blocs de données d'`AppSkeletonizer` (`lib/core/widgets/skeleton/`), jamais les titres ni les pictos fixes ; son Cubit utilise le mixin `SkeletonLoading`. Les dots `AppLoader` restent pour le démarrage, les formulaires et les petits chargements.
 
 ## Programmation fonctionnelle (fpdart)
 

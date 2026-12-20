@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:memory_gifts/core/widgets/skeleton/image_bone.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
@@ -30,7 +31,7 @@ class ReservationThumb extends StatelessWidget {
           (url) => CachedNetworkImage(
             imageUrl: url,
             fit: BoxFit.cover,
-            placeholder: (_, _) => placeholder,
+            placeholder: (_, _) => const ImageBone(),
             errorWidget: (_, _, _) => placeholder,
           ),
         ),

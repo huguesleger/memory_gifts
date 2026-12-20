@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:memory_gifts/core/widgets/loader/app_loader.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
+import 'package:memory_gifts/features/notification_center/presentation/model/inbox_bones.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -56,10 +57,14 @@ class NotificationCenterScreen extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.l),
             ...switch (state) {
-              InboxLoading() => const [
-                Padding(
-                  padding: EdgeInsets.all(AppSpacing.xl),
-                  child: Center(child: AppLoader()),
+              InboxLoading() => [
+                AppSkeletonizer(
+                  enabled: true,
+                  child: InboxSectionCard(
+                    section: inboxSections(inboxBones(now), now).first,
+                    now: now,
+                    onOpen: (_) {},
+                  ),
                 ),
               ],
               InboxFailed() => const <Widget>[],

@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/open_child_form.dart';
 import 'package:memory_gifts/features/family/presentation/hub/cubit/family_cubit.dart';
@@ -22,12 +23,18 @@ import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
 
 class FamilyScreen extends StatelessWidget {
-  const FamilyScreen({super.key, required this.user, required this.overview});
+  const FamilyScreen({
+    super.key,
+    required this.user,
+    required this.overview,
+    this.isLoading = false,
+  });
 
   static const double _bottomBarSpace = 120;
 
   final AppUser user;
   final FamilyOverview overview;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -51,18 +58,24 @@ class FamilyScreen extends StatelessWidget {
               onTap: () => openMyProfile(context, user: user),
             ),
             SectionTitle(title: t.family.groupsTitle),
-            GroupsSection(groups: overview.groups, uid: user.uid),
+            AppSkeletonizer(
+              enabled: isLoading,
+              child: GroupsSection(groups: overview.groups, uid: user.uid),
+            ),
             JoinGroupButton(onTap: () => showJoinOrCreateSheet(context)),
             SectionTitle(title: t.family.childrenTitle),
-            ChildrenCard(
-              children: overview.children,
-              onOpen: (summary) => openChildForm(
-                context,
-                user: user,
-                editing: Some(summary.child),
+            AppSkeletonizer(
+              enabled: isLoading,
+              child: ChildrenCard(
+                children: overview.children,
+                onOpen: (summary) => openChildForm(
+                  context,
+                  user: user,
+                  editing: Some(summary.child),
+                ),
+                onAdd: () =>
+                    openChildForm(context, user: user, editing: const None()),
               ),
-              onAdd: () =>
-                  openChildForm(context, user: user, editing: const None()),
             ),
             SectionTitle(title: t.family.settingsTitle),
             SettingsCard(

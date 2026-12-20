@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_state.dart';
 import 'package:memory_gifts/features/home/presentation/model/home_sources.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
-class HomeCubit extends SafeCubit<HomeState> {
+class HomeCubit extends SafeCubit<HomeState> with SkeletonLoading {
+  @override
+  bool isSkeleton(HomeState state) => state is HomeLoading;
+
   HomeCubit({
     required String uid,
     required List<String> groupIds,
@@ -28,6 +32,7 @@ class HomeCubit extends SafeCubit<HomeState> {
   List<StreamSubscription<void>> _subscriptions = const [];
 
   void start() {
+    holdSkeleton();
     _subscriptions = [
       _giftRepository
           .watchVisibleGifts(_uid)

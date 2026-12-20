@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class PersonAvatar extends StatelessWidget {
   const PersonAvatar({
@@ -28,18 +29,23 @@ class PersonAvatar extends StatelessWidget {
   final Color foreground;
 
   @override
-  Widget build(BuildContext context) => CircleAvatar(
-    radius: size / 2,
-    backgroundColor: background,
-    foregroundImage: photoUrl
-        .map<ImageProvider>(CachedNetworkImageProvider.new)
-        .toNullable(),
-    child: Text(
-      initial,
-      style: GoogleFonts.outfit(
-        fontSize: size * 0.42,
-        fontWeight: FontWeight.w600,
-        color: foreground,
+  Widget build(BuildContext context) => Skeleton.replace(
+    width: size,
+    height: size,
+    replacement: Bone.circle(size: size),
+    child: CircleAvatar(
+      radius: size / 2,
+      backgroundColor: background,
+      foregroundImage: photoUrl
+          .map<ImageProvider>(CachedNetworkImageProvider.new)
+          .toNullable(),
+      child: Text(
+        initial,
+        style: GoogleFonts.outfit(
+          fontSize: size * 0.42,
+          fontWeight: FontWeight.w600,
+          color: foreground,
+        ),
       ),
     ),
   );

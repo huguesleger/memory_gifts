@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/birthdays/presentation/cubit/birthdays_state.dart';
 import 'package:memory_gifts/features/birthdays/presentation/model/birthdays_sources.dart';
 import 'package:memory_gifts/features/birthdays/presentation/model/group_filter.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
-class BirthdaysCubit extends SafeCubit<BirthdaysState> {
+class BirthdaysCubit extends SafeCubit<BirthdaysState> with SkeletonLoading {
+  @override
+  bool isSkeleton(BirthdaysState state) => state is BirthdaysLoading;
+
   BirthdaysCubit({
     required String uid,
     required List<String> groupIds,
@@ -30,6 +34,7 @@ class BirthdaysCubit extends SafeCubit<BirthdaysState> {
   List<StreamSubscription<void>> _subscriptions = const [];
 
   void start() {
+    holdSkeleton();
     _subscriptions = [
       _giftRepository
           .watchVisibleGifts(_uid)

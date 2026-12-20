@@ -5,6 +5,7 @@ import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/features/birthdays/presentation/birthdays_page_route.dart';
 import 'package:memory_gifts/features/home/presentation/model/upcoming_birthday.dart';
@@ -16,10 +17,12 @@ class UpcomingBirthdays extends StatelessWidget {
     super.key,
     required this.upcoming,
     required this.user,
+    this.isLoading = false,
   });
 
   final List<UpcomingBirthday> upcoming;
   final AppUser user;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -56,20 +59,23 @@ class UpcomingBirthdays extends StatelessWidget {
               padding: AppSpacing.paddingHorizontal,
               child: Text(t.home.noBirthdays, style: AppTypo.body),
             )
-          : SizedBox(
-              height: 214,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: AppSpacing.paddingHorizontal,
-                itemCount: upcoming.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(width: AppSpacing.m - 2),
-                itemBuilder: (_, index) => UpcomingBirthdayCard(
-                  birthday: upcoming[index],
-                  user: user,
-                  isNext: index == 0,
-                  colors:
-                      PersonAvatar.palette[index % PersonAvatar.palette.length],
+          : AppSkeletonizer(
+              enabled: isLoading,
+              child: SizedBox(
+                height: 214,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: AppSpacing.paddingHorizontal,
+                  itemCount: upcoming.length,
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(width: AppSpacing.m - 2),
+                  itemBuilder: (_, index) => UpcomingBirthdayCard(
+                    birthday: upcoming[index],
+                    user: user,
+                    isNext: index == 0,
+                    colors: PersonAvatar
+                        .palette[index % PersonAvatar.palette.length],
+                  ),
                 ),
               ),
             ),

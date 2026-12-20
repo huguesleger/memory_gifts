@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
+import 'package:memory_gifts/features/birthdays/presentation/model/birthdays_bones.dart';
 import 'package:memory_gifts/core/widgets/error/error_page.dart';
 import 'package:memory_gifts/features/birthdays/presentation/birthdays_screen.dart';
 import 'package:memory_gifts/features/birthdays/presentation/cubit/birthdays_cubit.dart';
@@ -22,7 +22,11 @@ class BirthdaysPageRoute extends StatelessWidget {
     )..start(),
     child: BlocBuilder<BirthdaysCubit, BirthdaysState>(
       builder: (context, state) => switch (state) {
-        BirthdaysLoading() => const AppLoaderPage(),
+        BirthdaysLoading() => BirthdaysScreen(
+          user: user,
+          state: birthdaysBones,
+          isLoading: true,
+        ),
         final BirthdaysLoaded loaded => BirthdaysScreen(
           user: user,
           state: loaded,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/cubit/gift_detail_cubit.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/cubit/gift_detail_state.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/detail_status.dart';
@@ -19,9 +20,14 @@ import 'package:memory_gifts/features/gift_detail/presentation/widgets/visibilit
 import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 
 class GiftDetailScreen extends StatelessWidget {
-  const GiftDetailScreen({super.key, required this.state});
+  const GiftDetailScreen({
+    super.key,
+    required this.state,
+    this.isLoading = false,
+  });
 
   final GiftDetailLoaded state;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -37,46 +43,53 @@ class GiftDetailScreen extends StatelessWidget {
         children: [
           DetailHeader(
             imageUrl: view.gift.imageUrl,
+            isLoading: isLoading,
             onMore: Option.of(
               () => showMoreSheet(context, onEdit: edit, onDelete: delete),
             ).filter((_) => view.canEdit && !state.isDeleting),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpacing.l),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                DetailTitleBlock(view: view),
-                const SizedBox(height: AppSpacing.l - 4),
-                ...[
-                  view.gift.url.map<Widget>((url) => LinkCard(url: url)),
-                  view.gift.note.map<Widget>((note) => NoteCard(note: note)),
-                  Option<Widget>.of(
-                    StatusStepper(current: stepIndex(view.status)),
-                  ).filter((_) => view.status is! DetailHidden),
-                ].expand(
-                  (card) => card.match(() => const <Widget>[], (w) => [w, gap]),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                VisibilityLine(view: view),
-                if (view.canEdit) ...[
-                  const SizedBox(height: AppSpacing.l),
-                  AuthorActions(
-                    onEdit: edit,
-                    onDelete: delete,
-                    isDeleting: state.isDeleting,
+          AppSkeletonizer(
+            enabled: isLoading,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, AppSpacing.l),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DetailTitleBlock(view: view),
+                  const SizedBox(height: AppSpacing.l - 4),
+                  ...[
+                    view.gift.url.map<Widget>((url) => LinkCard(url: url)),
+                    view.gift.note.map<Widget>((note) => NoteCard(note: note)),
+                    Option<Widget>.of(
+                      StatusStepper(current: stepIndex(view.status)),
+                    ).filter((_) => view.status is! DetailHidden),
+                  ].expand(
+                    (card) =>
+                        card.match(() => const <Widget>[], (w) => [w, gap]),
                   ),
+                  const SizedBox(height: AppSpacing.xs),
+                  VisibilityLine(view: view),
+                  if (view.canEdit) ...[
+                    const SizedBox(height: AppSpacing.l),
+                    AuthorActions(
+                      onEdit: edit,
+                      onDelete: delete,
+                      isDeleting: state.isDeleting,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],
       ),
-      bottomNavigationBar: DetailActions(
-        status: view.status,
-        isPending: state.isPending,
-        isLocked: state.isDeleting,
-      ),
+      bottomNavigationBar: isLoading
+          ? const SizedBox.shrink()
+          : DetailActions(
+              status: view.status,
+              isPending: state.isPending,
+              isLocked: state.isDeleting,
+            ),
     );
   }
 }

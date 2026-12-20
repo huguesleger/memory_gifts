@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -36,14 +37,16 @@ class StatCard extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.m - 2),
         child: Row(
           children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: iconBackground,
-                borderRadius: AppRadius.fieldBorder,
+            Skeleton.keep(
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: iconBackground,
+                  borderRadius: AppRadius.fieldBorder,
+                ),
+                child: Icon(icon, color: iconColor),
               ),
-              child: Icon(icon, color: iconColor),
             ),
             const SizedBox(width: AppSpacing.m - 4),
             Expanded(
@@ -59,10 +62,12 @@ class StatCard extends StatelessWidget {
                       height: 1.1,
                     ),
                   ),
-                  Text(
-                    label,
-                    maxLines: 2,
-                    style: AppTypo.body.copyWith(fontSize: 14),
+                  Skeleton.keep(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      style: AppTypo.body.copyWith(fontSize: 14),
+                    ),
                   ),
                 ],
               ),

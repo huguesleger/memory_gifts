@@ -1,26 +1,27 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/features/gift_detail/presentation/widgets/detail_image.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/widgets/detail_square_button.dart';
 
 class DetailHeader extends StatelessWidget {
-  const DetailHeader({super.key, required this.imageUrl, required this.onMore});
+  const DetailHeader({
+    super.key,
+    required this.imageUrl,
+    required this.onMore,
+    this.isLoading = false,
+  });
 
   final Option<String> imageUrl;
   final Option<VoidCallback> onMore;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     final background = Theme.of(context).scaffoldBackgroundColor;
-    const placeholder = Icon(
-      LucideIcons.gift,
-      size: 96,
-      color: AppColors.violet600,
-    );
     return ColoredBox(
       color: AppColors.violet100,
       child: SafeArea(
@@ -57,19 +58,7 @@ class DetailHeader extends StatelessWidget {
                   horizontal: 40,
                   vertical: AppSpacing.m,
                 ),
-                child: imageUrl.match(
-                  () => const Center(child: placeholder),
-                  (url) => ClipRRect(
-                    borderRadius: AppRadius.fieldBorder,
-                    child: CachedNetworkImage(
-                      imageUrl: url,
-                      fit: BoxFit.contain,
-                      placeholder: (_, _) => const Center(child: placeholder),
-                      errorWidget: (_, _, _) =>
-                          const Center(child: placeholder),
-                    ),
-                  ),
-                ),
+                child: DetailImage(imageUrl: imageUrl, isLoading: isLoading),
               ),
             ),
             Container(

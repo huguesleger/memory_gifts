@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -59,7 +60,7 @@ class CountdownCard extends StatelessWidget {
         children: [
           ...overview.daysLeft.match(
             () => const <Widget>[],
-            (days) => [CountdownDays(days: days)],
+            (days) => [Skeleton.keep(child: CountdownDays(days: days))],
           ),
           Expanded(
             child: Column(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
+import 'package:memory_gifts/core/widgets/skeleton/entity_bones.dart';
+import 'package:memory_gifts/features/family/presentation/hub/model/family_bones.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
@@ -54,7 +55,14 @@ class GroupDetailPageRoute extends StatelessWidget {
       },
       builder: (context, state) => switch (state) {
         GroupDetailLoaded() => GroupDetailScreen(state: state, uid: uid),
-        GroupDetailLoading() => const AppLoaderPage(),
+        GroupDetailLoading() => GroupDetailScreen(
+          state: GroupDetailLoaded(
+            group: boneGroup,
+            people: List.generate(4, bonePerson),
+          ),
+          uid: uid,
+          isLoading: true,
+        ),
         GroupDetailGone() ||
         GroupDetailFailed() => GroupDetailMessage(message: t.family.group.gone),
       },

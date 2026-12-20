@@ -4,23 +4,29 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/cubit/group_detail_cubit.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/cubit/group_detail_state.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/widgets/group_code_panel.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/widgets/group_detail_header.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/widgets/leave_section.dart';
-import 'package:memory_gifts/features/family/presentation/group_detail/widgets/member_sheet.dart';
-import 'package:memory_gifts/features/family/presentation/group_detail/widgets/members_card.dart';
+import 'package:memory_gifts/features/family/presentation/group_detail/widgets/managed_members_card.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/widgets/rename_sheet.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/section_title.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/family_texts.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/screen_title.dart';
 
 class GroupDetailScreen extends StatelessWidget {
-  const GroupDetailScreen({super.key, required this.state, required this.uid});
+  const GroupDetailScreen({
+    super.key,
+    required this.state,
+    required this.uid,
+    this.isLoading = false,
+  });
 
   final GroupDetailLoaded state;
   final String uid;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -53,38 +59,39 @@ class GroupDetailScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.m),
-            ScreenTitle(
-              title: group.name,
-              subtitle: Some(
-                isAdmin
-                    ? t.family.group.youAreAdmin(members: members)
-                    : members,
+            AppSkeletonizer(
+              enabled: isLoading,
+              child: ScreenTitle(
+                title: group.name,
+                subtitle: Some(
+                  isAdmin
+                      ? t.family.group.youAreAdmin(members: members)
+                      : members,
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.l),
-            GroupCodePanel(
-              group: group,
-              onRegenerate: whenAdmin(cubit.regenerateCode),
+            AppSkeletonizer(
+              enabled: isLoading,
+              child: GroupCodePanel(
+                group: group,
+                onRegenerate: whenAdmin(cubit.regenerateCode),
+              ),
             ),
             SectionTitle(title: t.family.group.membersTitle),
-            MembersCard(
-              group: group,
-              people: state.people,
-              uid: uid,
-              onManage: isAdmin && !state.isBusy
-                  ? Some(
-                      (member) => showMemberSheet(
-                        context,
-                        member: member,
-                        isAdmin: group.adminIds.contains(member.id),
-                        onPromote: () => cubit.promote(member),
-                        onRemove: () => cubit.remove(member),
-                      ),
-                    )
-                  : const None(),
+            AppSkeletonizer(
+              enabled: isLoading,
+              child: ManagedMembersCard(
+                state: state,
+                uid: uid,
+                isAdmin: isAdmin,
+              ),
             ),
             const SizedBox(height: AppSpacing.l),
-            LeaveSection(state: state, uid: uid),
+            IgnorePointer(
+              ignoring: isLoading,
+              child: LeaveSection(state: state, uid: uid),
+            ),
           ],
         ),
       ),

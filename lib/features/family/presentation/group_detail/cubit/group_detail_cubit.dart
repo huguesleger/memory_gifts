@@ -3,13 +3,18 @@ import 'dart:async';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/cubit/group_detail_state.dart';
 import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
-class GroupDetailCubit extends SafeCubit<GroupDetailState> {
+class GroupDetailCubit extends SafeCubit<GroupDetailState>
+    with SkeletonLoading {
+  @override
+  bool isSkeleton(GroupDetailState state) => state is GroupDetailLoading;
+
   GroupDetailCubit({
     required String groupId,
     required String uid,
@@ -31,9 +36,12 @@ class GroupDetailCubit extends SafeCubit<GroupDetailState> {
   Option<String> _membership = const None();
   bool _isLeaving = false;
 
-  void start() => _subscription = Some(
-    _groupRepository.watchGroup(_groupId).listen(_onGroup),
-  );
+  void start() {
+    holdSkeleton();
+    _subscription = Some(
+      _groupRepository.watchGroup(_groupId).listen(_onGroup),
+    );
+  }
 
   void rename(String name) => _run(
     _groupRepository.renameGroup(groupId: _groupId, name: name.trim()),

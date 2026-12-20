@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/wishes/presentation/cubit/wishes_state.dart';
 import 'package:memory_gifts/features/wishes/presentation/model/wish_filter.dart';
 
-class WishesCubit extends SafeCubit<WishesState> {
+class WishesCubit extends SafeCubit<WishesState> with SkeletonLoading {
+  @override
+  bool isSkeleton(WishesState state) => state is WishesLoading;
+
   WishesCubit({required String uid, required GiftRepository giftRepository})
     : _uid = uid,
       _giftRepository = giftRepository,
@@ -18,9 +22,12 @@ class WishesCubit extends SafeCubit<WishesState> {
   final GiftRepository _giftRepository;
   Option<StreamSubscription<void>> _subscription = const None();
 
-  void start() => _subscription = Some(
-    _giftRepository.watchVisibleGifts(_uid).listen(_update),
-  );
+  void start() {
+    holdSkeleton();
+    _subscription = Some(
+      _giftRepository.watchVisibleGifts(_uid).listen(_update),
+    );
+  }
 
   Future<Unit> retry() async {
     await _cancel();

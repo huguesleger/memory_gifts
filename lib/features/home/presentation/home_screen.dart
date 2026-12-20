@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_cubit.dart';
 import 'package:memory_gifts/features/home/presentation/model/home_overview.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/home_header.dart';
@@ -12,12 +13,18 @@ import 'package:memory_gifts/features/home/presentation/widgets/upcoming_birthda
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.user, required this.overview});
+  const HomeScreen({
+    super.key,
+    required this.user,
+    required this.overview,
+    this.isLoading = false,
+  });
 
   static const double _bottomBarSpace = 120;
 
   final AppUser user;
   final HomeOverview overview;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -44,7 +51,10 @@ class HomeScreen extends StatelessWidget {
                     () => const <Widget>[],
                     (next) => [
                       const SizedBox(height: AppSpacing.l),
-                      NextBirthdayCard(birthday: next, user: user),
+                      AppSkeletonizer(
+                        enabled: isLoading,
+                        child: NextBirthdayCard(birthday: next, user: user),
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.m),
@@ -53,13 +63,20 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
-            UpcomingBirthdays(upcoming: overview.upcoming, user: user),
+            UpcomingBirthdays(
+              upcoming: overview.upcoming,
+              user: user,
+              isLoading: isLoading,
+            ),
             const SizedBox(height: AppSpacing.l),
             Padding(
               padding: AppSpacing.paddingHorizontal,
-              child: HomeStats(
-                reservationCount: overview.reservationCount,
-                wishCount: overview.wishCount,
+              child: AppSkeletonizer(
+                enabled: isLoading,
+                child: HomeStats(
+                  reservationCount: overview.reservationCount,
+                  wishCount: overview.wishCount,
+                ),
               ),
             ),
           ],

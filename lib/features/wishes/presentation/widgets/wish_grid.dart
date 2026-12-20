@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/wishes/presentation/widgets/add_wish_card.dart';
@@ -23,7 +24,7 @@ class WishGrid extends StatelessWidget {
     ),
     itemCount: wishes.length + 1,
     itemBuilder: (_, index) => index == 0
-        ? AddWishCard(onTap: onAdd)
+        ? Skeleton.keep(child: AddWishCard(onTap: onAdd))
         : WishCard(gift: wishes[index - 1], index: index - 1),
   );
 }

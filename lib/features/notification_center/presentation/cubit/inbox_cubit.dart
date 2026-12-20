@@ -2,10 +2,14 @@ import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
+import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/notification_center/presentation/cubit/inbox_state.dart';
 import 'package:memory_gifts/features/notifications/domain/repository/inbox_repository.dart';
 
-class InboxCubit extends SafeCubit<InboxState> {
+class InboxCubit extends SafeCubit<InboxState> with SkeletonLoading {
+  @override
+  bool isSkeleton(InboxState state) => state is InboxLoading;
+
   InboxCubit({required String uid, required InboxRepository inboxRepository})
     : _uid = uid,
       _inboxRepository = inboxRepository,
@@ -15,13 +19,16 @@ class InboxCubit extends SafeCubit<InboxState> {
   final InboxRepository _inboxRepository;
   Option<StreamSubscription<void>> _subscription = const None();
 
-  void start() => _subscription = Some(
-    _inboxRepository
-        .watchInbox(_uid)
-        .listen(
-          (result) => emit(result.match(InboxFailed.new, InboxLoaded.new)),
-        ),
-  );
+  void start() {
+    holdSkeleton();
+    _subscription = Some(
+      _inboxRepository
+          .watchInbox(_uid)
+          .listen(
+            (result) => emit(result.match(InboxFailed.new, InboxLoaded.new)),
+          ),
+    );
+  }
 
   Future<Unit> retry() async {
     await _cancel();

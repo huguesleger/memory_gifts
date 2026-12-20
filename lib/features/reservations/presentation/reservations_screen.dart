@@ -4,6 +4,7 @@ import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_cubit.dart';
 import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_state.dart';
 import 'package:memory_gifts/features/reservations/presentation/widgets/reservation_filters.dart';
@@ -12,11 +13,16 @@ import 'package:memory_gifts/features/reservations/presentation/widgets/reservat
 import 'package:memory_gifts/features/reservations/presentation/widgets/reservations_header.dart';
 
 class ReservationsScreen extends StatelessWidget {
-  const ReservationsScreen({super.key, required this.state});
+  const ReservationsScreen({
+    super.key,
+    required this.state,
+    this.isLoading = false,
+  });
 
   static const double _bottomBarSpace = 120;
 
   final ReservationsLoaded state;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -44,9 +50,12 @@ class ReservationsScreen extends StatelessWidget {
                 const ReservationsEmpty(),
               ] else ...[
                 const SizedBox(height: AppSpacing.l),
-                ReservationFilters(
-                  overview: state.overview,
-                  selected: state.filter,
+                AppSkeletonizer(
+                  enabled: isLoading,
+                  child: ReservationFilters(
+                    overview: state.overview,
+                    selected: state.filter,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.l),
                 if (groups.isEmpty)
@@ -66,7 +75,13 @@ class ReservationsScreen extends StatelessWidget {
                       20,
                       AppSpacing.l + 4,
                     ),
-                    child: ReservationGroupSection(group: group, index: index),
+                    child: AppSkeletonizer(
+                      enabled: isLoading,
+                      child: ReservationGroupSection(
+                        group: group,
+                        index: index,
+                      ),
+                    ),
                   ),
               ],
             ],
