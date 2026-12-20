@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader.dart';
 import 'package:memory_gifts/features/family/presentation/hub/cubit/family_cubit.dart';
 import 'package:memory_gifts/features/family/presentation/hub/cubit/family_state.dart';
 import 'package:memory_gifts/features/family/presentation/hub/family_screen.dart';
@@ -23,7 +24,7 @@ class FamilyPageRoute extends StatelessWidget {
     )..start(),
     child: BlocBuilder<FamilyCubit, FamilyState>(
       builder: (context, state) => switch (state) {
-        FamilyLoading() => const Center(child: CircularProgressIndicator()),
+        FamilyLoading() => const Center(child: AppLoader()),
         FamilyLoaded(:final overview) => FamilyScreen(
           user: user,
           overview: overview,

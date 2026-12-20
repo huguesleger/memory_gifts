@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
@@ -55,9 +56,7 @@ class GiftFormPageRoute extends StatelessWidget {
         GiftFormLoading() || GiftFormFailed() => null,
       },
       builder: (context, state) => switch (state) {
-        GiftFormLoading() => const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        ),
+        GiftFormLoading() => const AppLoaderPage(),
         final GiftFormReady form => GiftFormScreen(form: form),
         GiftFormFailed(:final failure) => ErrorPage(
           failure: failure,

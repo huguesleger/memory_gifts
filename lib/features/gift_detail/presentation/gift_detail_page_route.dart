@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/error/error_page.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
@@ -44,9 +45,7 @@ class GiftDetailPageRoute extends StatelessWidget {
         GiftDetailLoading() || GiftDetailFailed() => null,
       },
       builder: (context, state) => switch (state) {
-        GiftDetailLoading() => const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        ),
+        GiftDetailLoading() => const AppLoaderPage(),
         final GiftDetailLoaded loaded => GiftDetailScreen(state: loaded),
         GiftDetailGone() => DetailMessage(message: t.giftDetail.gone),
         GiftDetailFailed(:final failure) => ErrorPage(

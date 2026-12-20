@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_cubit.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_state.dart';
 import 'package:memory_gifts/features/home/presentation/home_screen.dart';
@@ -22,7 +23,7 @@ class HomePageRoute extends StatelessWidget {
     )..start(),
     child: BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) => switch (state) {
-        HomeLoading() => const Center(child: CircularProgressIndicator()),
+        HomeLoading() => const Center(child: AppLoader()),
         HomeLoaded(:final overview) => HomeScreen(
           user: user,
           overview: overview,

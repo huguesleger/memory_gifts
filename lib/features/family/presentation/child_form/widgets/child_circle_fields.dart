@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/cubit/child_form_state.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/widgets/child_groups_card.dart';
@@ -14,7 +15,7 @@ class ChildCircleFields extends StatelessWidget {
   Widget build(BuildContext context) => state.circle.match(
     () => const Padding(
       padding: EdgeInsets.all(AppSpacing.xl),
-      child: Center(child: CircularProgressIndicator()),
+      child: Center(child: AppLoader()),
     ),
     (circle) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

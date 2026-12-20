@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/wishes/presentation/cubit/wishes_cubit.dart';
 import 'package:memory_gifts/features/wishes/presentation/cubit/wishes_state.dart';
@@ -17,7 +18,7 @@ class WishesPageRoute extends StatelessWidget {
         WishesCubit(uid: user.uid, giftRepository: context.read())..start(),
     child: BlocBuilder<WishesCubit, WishesState>(
       builder: (context, state) => switch (state) {
-        WishesLoading() => const Center(child: CircularProgressIndicator()),
+        WishesLoading() => const Center(child: AppLoader()),
         final WishesLoaded loaded => WishesScreen(state: loaded, uid: user.uid),
         WishesFailed(:final failure) => ErrorView(
           failure: failure,

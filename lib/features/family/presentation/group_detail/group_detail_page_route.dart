@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
@@ -53,9 +54,7 @@ class GroupDetailPageRoute extends StatelessWidget {
       },
       builder: (context, state) => switch (state) {
         GroupDetailLoaded() => GroupDetailScreen(state: state, uid: uid),
-        GroupDetailLoading() => const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        ),
+        GroupDetailLoading() => const AppLoaderPage(),
         GroupDetailGone() ||
         GroupDetailFailed() => GroupDetailMessage(message: t.family.group.gone),
       },

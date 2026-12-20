@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:memory_gifts/core/widgets/loader/app_loader.dart';
 import 'package:memory_gifts/core/failures/failure_message.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
@@ -19,9 +20,7 @@ class GroupReadyContent extends StatelessWidget {
   Widget build(BuildContext context) => switch (state) {
     GroupReadyLoading() => const Padding(
       padding: EdgeInsets.all(AppSpacing.xl),
-      child: Center(
-        child: CircularProgressIndicator(color: AppColors.violet600),
-      ),
+      child: Center(child: AppLoader()),
     ),
     GroupReadyFailed(:final failure) => Text(
       failureMessage(failure),
