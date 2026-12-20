@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/features/people/domain/entities/circle.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
 sealed class ChildFormStatus extends Equatable {
   const ChildFormStatus();
@@ -48,6 +49,7 @@ class ChildFormState extends Equatable {
     this.existingPhotoUrl = const None(),
     this.otherParentId = const None(),
     this.groupIds = const [],
+    this.usefulInfo = const UsefulInfo(),
     this.status = const ChildFormEditing(),
   });
 
@@ -59,6 +61,7 @@ class ChildFormState extends Equatable {
   final Option<String> existingPhotoUrl;
   final Option<String> otherParentId;
   final List<String> groupIds;
+  final UsefulInfo usefulInfo;
   final ChildFormStatus status;
 
   bool get isEditing => editingId.isSome();
@@ -79,6 +82,7 @@ class ChildFormState extends Equatable {
     Option<String>? existingPhotoUrl,
     Option<String>? otherParentId,
     List<String>? groupIds,
+    UsefulInfo? usefulInfo,
     ChildFormStatus status = const ChildFormEditing(),
   }) => ChildFormState(
     editingId: editingId,
@@ -89,6 +93,7 @@ class ChildFormState extends Equatable {
     existingPhotoUrl: existingPhotoUrl ?? this.existingPhotoUrl,
     otherParentId: otherParentId ?? this.otherParentId,
     groupIds: groupIds ?? this.groupIds,
+    usefulInfo: usefulInfo ?? this.usefulInfo,
     status: status,
   );
 
@@ -102,6 +107,7 @@ class ChildFormState extends Equatable {
     existingPhotoUrl,
     otherParentId,
     groupIds,
+    usefulInfo,
     status,
   ];
 }

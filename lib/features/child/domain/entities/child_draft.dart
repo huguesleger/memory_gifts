@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
 class ChildDraft {
   const ChildDraft({
@@ -11,6 +12,7 @@ class ChildDraft {
     required this.keptPhotoUrl,
     required this.parentIds,
     required this.groupIds,
+    required this.usefulInfo,
   });
 
   final String displayName;
@@ -19,4 +21,5 @@ class ChildDraft {
   final Option<String> keptPhotoUrl;
   final List<String> parentIds;
   final List<String> groupIds;
+  final UsefulInfo usefulInfo;
 }

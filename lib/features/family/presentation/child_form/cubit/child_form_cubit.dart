@@ -7,8 +7,10 @@ import 'package:memory_gifts/features/child/domain/repository/child_repository.d
 import 'package:memory_gifts/features/family/presentation/child_form/cubit/child_form_state.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
+import 'package:memory_gifts/features/useful_info/presentation/useful_info_editing.dart';
 
-class ChildFormCubit extends SafeCubit<ChildFormState> {
+class ChildFormCubit extends SafeCubit<ChildFormState> with UsefulInfoEditing {
   ChildFormCubit({
     required String uid,
     required List<String> groupIds,
@@ -35,6 +37,7 @@ class ChildFormCubit extends SafeCubit<ChildFormState> {
                child.parentIds.where((id) => id != uid).firstOrNull,
              ),
              groupIds: child.groupIds,
+             usefulInfo: child.usefulInfo,
            ),
          ),
        );
@@ -53,6 +56,13 @@ class ChildFormCubit extends SafeCubit<ChildFormState> {
       )
       .map(emit)
       .run();
+
+  @override
+  UsefulInfo get usefulInfo => state.usefulInfo;
+
+  @override
+  void editUsefulInfo(UsefulInfo info) =>
+      emit(state.copyWith(usefulInfo: info));
 
   void updateName(String name) => emit(state.copyWith(name: name));
 
@@ -102,6 +112,7 @@ class ChildFormCubit extends SafeCubit<ChildFormState> {
         ...state.otherParentId.match(() => const <String>[], (id) => [id]),
       ],
       groupIds: state.groupIds.where(_groupIds.contains).toList(),
+      usefulInfo: state.usefulInfo.trimmed,
     );
     emit(state.copyWith(status: const ChildFormSaving()));
     return state.editingId

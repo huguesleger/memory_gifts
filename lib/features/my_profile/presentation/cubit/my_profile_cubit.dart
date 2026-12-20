@@ -5,9 +5,11 @@ import 'package:memory_gifts/features/my_profile/presentation/cubit/my_profile_s
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
+import 'package:memory_gifts/features/useful_info/presentation/useful_info_editing.dart';
 
-class MyProfileCubit extends SafeCubit<MyProfileState> {
+class MyProfileCubit extends SafeCubit<MyProfileState> with UsefulInfoEditing {
   MyProfileCubit({
     required AppUser user,
     required ProfileRepository profileRepository,
@@ -20,6 +22,7 @@ class MyProfileCubit extends SafeCubit<MyProfileState> {
            displayName: user.displayName,
            birthday: user.birthday.map(_toDate),
            currentPhotoUrl: user.photoUrl,
+           usefulInfo: user.usefulInfo,
          ),
        );
 
@@ -31,6 +34,13 @@ class MyProfileCubit extends SafeCubit<MyProfileState> {
 
   void changeBirthday(DateTime value) =>
       _edit(state.copyWith(birthday: Some(value)));
+
+  @override
+  UsefulInfo get usefulInfo => state.usefulInfo;
+
+  @override
+  void editUsefulInfo(UsefulInfo info) =>
+      _edit(state.copyWith(usefulInfo: info));
 
   void removePhoto() => _edit(state.copyWith(photo: const RemovePhoto()));
 
@@ -63,6 +73,7 @@ class MyProfileCubit extends SafeCubit<MyProfileState> {
             displayName: state.displayName.trim(),
             birthday: state.birthday.map(_toBirthday),
             photo: state.photo,
+            usefulInfo: state.usefulInfo.trimmed,
           ),
         )
         .match(

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
 sealed class PhotoChange {
   const PhotoChange();
@@ -27,10 +28,12 @@ class ProfileUpdate {
     required this.displayName,
     required this.birthday,
     required this.photo,
+    required this.usefulInfo,
   });
 
   final String uid;
   final String displayName;
   final Option<Birthday> birthday;
   final PhotoChange photo;
+  final UsefulInfo usefulInfo;
 }

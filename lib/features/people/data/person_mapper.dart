@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
+import 'package:memory_gifts/features/profile/data/useful_info_mapper.dart';
 
 Person personFromJson(
   String id,
@@ -24,4 +25,5 @@ Person personFromJson(
     final List<dynamic> ids => ids.whereType<String>().toList(),
     _ => const [],
   },
+  usefulInfo: usefulInfoFromJson(json),
 );

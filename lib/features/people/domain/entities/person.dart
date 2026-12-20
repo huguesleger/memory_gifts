@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
 sealed class PersonKind {
   const PersonKind();
@@ -23,6 +24,7 @@ class Person extends Equatable {
     required this.birthday,
     required this.groupNames,
     this.parentIds = const [],
+    this.usefulInfo = const UsefulInfo(),
   });
 
   final String id;
@@ -32,6 +34,7 @@ class Person extends Equatable {
   final Option<Birthday> birthday;
   final List<String> groupNames;
   final List<String> parentIds;
+  final UsefulInfo usefulInfo;
 
   bool get isChild => kind is ChildPerson;
 
@@ -48,5 +51,6 @@ class Person extends Equatable {
     birthday,
     groupNames,
     parentIds,
+    usefulInfo,
   ];
 }

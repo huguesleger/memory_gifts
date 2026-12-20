@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
 class ChildProfile extends Equatable {
   const ChildProfile({
@@ -10,6 +11,7 @@ class ChildProfile extends Equatable {
     required this.birthday,
     required this.parentIds,
     required this.groupIds,
+    this.usefulInfo = const UsefulInfo(),
   });
 
   final String id;
@@ -18,6 +20,7 @@ class ChildProfile extends Equatable {
   final Option<Birthday> birthday;
   final List<String> parentIds;
   final List<String> groupIds;
+  final UsefulInfo usefulInfo;
 
   @override
   List<Object?> get props => [
@@ -27,5 +30,6 @@ class ChildProfile extends Equatable {
     birthday,
     parentIds,
     groupIds,
+    usefulInfo,
   ];
 }

@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
+import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
 sealed class ProfileSaveStatus {
   const ProfileSaveStatus();
@@ -30,6 +31,7 @@ class MyProfileState extends Equatable {
     required this.displayName,
     required this.birthday,
     required this.currentPhotoUrl,
+    required this.usefulInfo,
     this.photo = const KeepPhoto(),
     this.showErrors = false,
     this.status = const ProfileEditing(),
@@ -38,6 +40,7 @@ class MyProfileState extends Equatable {
   final String displayName;
   final Option<DateTime> birthday;
   final Option<String> currentPhotoUrl;
+  final UsefulInfo usefulInfo;
   final PhotoChange photo;
   final bool showErrors;
   final ProfileSaveStatus status;
@@ -56,12 +59,14 @@ class MyProfileState extends Equatable {
     String? displayName,
     Option<DateTime>? birthday,
     PhotoChange? photo,
+    UsefulInfo? usefulInfo,
     bool? showErrors,
     ProfileSaveStatus? status,
   }) => MyProfileState(
     displayName: displayName ?? this.displayName,
     birthday: birthday ?? this.birthday,
     currentPhotoUrl: currentPhotoUrl,
+    usefulInfo: usefulInfo ?? this.usefulInfo,
     photo: photo ?? this.photo,
     showErrors: showErrors ?? this.showErrors,
     status: status ?? this.status,
@@ -72,6 +77,7 @@ class MyProfileState extends Equatable {
     displayName,
     birthday,
     currentPhotoUrl,
+    usefulInfo,
     photo,
     showErrors,
     status,

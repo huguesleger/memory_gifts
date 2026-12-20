@@ -58,6 +58,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$profileSetup$fr profileSetup = Translations$profileSetup$fr.internal(_root);
 	late final Translations$reservations$fr reservations = Translations$reservations$fr.internal(_root);
 	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
+	late final Translations$usefulInfo$fr usefulInfo = Translations$usefulInfo$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 	late final Translations$wishes$fr wishes = Translations$wishes$fr.internal(_root);
 }
@@ -1354,6 +1355,121 @@ class Translations$shell$fr {
 	String get comingSoon => 'Bientôt disponible';
 }
 
+// Path: usefulInfo
+class Translations$usefulInfo$fr {
+	Translations$usefulInfo$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Haut'
+	String get top => 'Haut';
+
+	/// fr: 'Bas'
+	String get bottom => 'Bas';
+
+	/// fr: 'Pointure'
+	String get shoes => 'Pointure';
+
+	/// fr: 'Bon à savoir'
+	String get goodToKnow => 'Bon à savoir';
+
+	/// fr: 'Tout voir'
+	String get seeAll => 'Tout voir';
+
+	/// fr: 'Tailles'
+	String get sizes => 'Tailles';
+
+	/// fr: 'Couleurs préférées'
+	String get colorsTitle => 'Couleurs préférées';
+
+	/// fr: 'Allergies et à éviter'
+	String get allergiesTitle => 'Allergies et à éviter';
+
+	/// fr: 'A déjà'
+	String get ownedTitle => 'A déjà';
+
+	/// fr: 'A déjà : $item'
+	String ownedShort({required Object item}) => 'A déjà : ${item}';
+
+	/// fr: 'A déjà : $item +$n'
+	String ownedMore({required Object item, required Object n}) => 'A déjà : ${item} +${n}';
+
+	/// fr: 'Mes infos utiles'
+	String get ownTitle => 'Mes infos utiles';
+
+	/// fr: 'Ses infos utiles'
+	String get childTitle => 'Ses infos utiles';
+
+	/// fr: 'Visible par ta famille'
+	String get visibleToFamily => 'Visible par ta famille';
+
+	/// fr: 'Pour que tes proches tombent juste à chaque cadeau. Tout est facultatif.'
+	String get ownSubtitle => 'Pour que tes proches tombent juste à chaque cadeau. Tout est facultatif.';
+
+	/// fr: 'Pour que la famille tombe juste à chaque cadeau. Tout est facultatif.'
+	String get childSubtitle => 'Pour que la famille tombe juste à chaque cadeau. Tout est facultatif.';
+
+	/// fr: 'Mes tailles'
+	String get ownSizes => 'Mes tailles';
+
+	/// fr: 'Ses tailles'
+	String get childSizes => 'Ses tailles';
+
+	/// fr: 'Mes couleurs préférées'
+	String get ownColors => 'Mes couleurs préférées';
+
+	/// fr: 'Ses couleurs préférées'
+	String get childColors => 'Ses couleurs préférées';
+
+	/// fr: 'Parfums, aliments, matières…'
+	String get allergiesHint => 'Parfums, aliments, matières…';
+
+	/// fr: 'Ex. : fruits à coque, laine…'
+	String get allergyPrompt => 'Ex. : fruits à coque, laine…';
+
+	/// fr: 'J'ai déjà…'
+	String get ownOwned => 'J\'ai déjà…';
+
+	/// fr: 'A déjà…'
+	String get childOwned => 'A déjà…';
+
+	/// fr: 'Pour éviter les doublons'
+	String get ownedHint => 'Pour éviter les doublons';
+
+	/// fr: 'Ex. : machine à café, Kindle…'
+	String get ownedPrompt => 'Ex. : machine à café, Kindle…';
+
+	/// fr: 'Ajouter'
+	String get add => 'Ajouter';
+
+	/// fr: 'Retirer $item'
+	String remove({required Object item}) => 'Retirer ${item}';
+
+	/// fr: 'Terminé'
+	String get done => 'Terminé';
+
+	Map<String, String> get colorNames => {
+		'navy': 'Bleu nuit',
+		'sky': 'Bleu ciel',
+		'forest': 'Vert sapin',
+		'khaki': 'Kaki',
+		'camel': 'Camel',
+		'beige': 'Beige',
+		'black': 'Noir',
+		'grey': 'Gris',
+		'white': 'Blanc',
+		'red': 'Rouge',
+		'burgundy': 'Bordeaux',
+		'pink': 'Rose',
+		'lavender': 'Lavande',
+		'mustard': 'Moutarde',
+		'orange': 'Orange',
+		'gold': 'Doré',
+	};
+}
+
 // Path: welcome
 class Translations$welcome$fr {
 	Translations$welcome$fr.internal(this._root);
@@ -2608,6 +2724,51 @@ extension on Translations {
 			'shell.groups' => 'Groupes',
 			'shell.add' => 'Noter une idée',
 			'shell.comingSoon' => 'Bientôt disponible',
+			'usefulInfo.top' => 'Haut',
+			'usefulInfo.bottom' => 'Bas',
+			'usefulInfo.shoes' => 'Pointure',
+			'usefulInfo.goodToKnow' => 'Bon à savoir',
+			'usefulInfo.seeAll' => 'Tout voir',
+			'usefulInfo.sizes' => 'Tailles',
+			'usefulInfo.colorsTitle' => 'Couleurs préférées',
+			'usefulInfo.allergiesTitle' => 'Allergies et à éviter',
+			'usefulInfo.ownedTitle' => 'A déjà',
+			'usefulInfo.ownedShort' => ({required Object item}) => 'A déjà : ${item}',
+			'usefulInfo.ownedMore' => ({required Object item, required Object n}) => 'A déjà : ${item} +${n}',
+			'usefulInfo.ownTitle' => 'Mes infos utiles',
+			'usefulInfo.childTitle' => 'Ses infos utiles',
+			'usefulInfo.visibleToFamily' => 'Visible par ta famille',
+			'usefulInfo.ownSubtitle' => 'Pour que tes proches tombent juste à chaque cadeau. Tout est facultatif.',
+			'usefulInfo.childSubtitle' => 'Pour que la famille tombe juste à chaque cadeau. Tout est facultatif.',
+			'usefulInfo.ownSizes' => 'Mes tailles',
+			'usefulInfo.childSizes' => 'Ses tailles',
+			'usefulInfo.ownColors' => 'Mes couleurs préférées',
+			'usefulInfo.childColors' => 'Ses couleurs préférées',
+			'usefulInfo.allergiesHint' => 'Parfums, aliments, matières…',
+			'usefulInfo.allergyPrompt' => 'Ex. : fruits à coque, laine…',
+			'usefulInfo.ownOwned' => 'J\'ai déjà…',
+			'usefulInfo.childOwned' => 'A déjà…',
+			'usefulInfo.ownedHint' => 'Pour éviter les doublons',
+			'usefulInfo.ownedPrompt' => 'Ex. : machine à café, Kindle…',
+			'usefulInfo.add' => 'Ajouter',
+			'usefulInfo.remove' => ({required Object item}) => 'Retirer ${item}',
+			'usefulInfo.done' => 'Terminé',
+			'usefulInfo.colorNames.navy' => 'Bleu nuit',
+			'usefulInfo.colorNames.sky' => 'Bleu ciel',
+			'usefulInfo.colorNames.forest' => 'Vert sapin',
+			'usefulInfo.colorNames.khaki' => 'Kaki',
+			'usefulInfo.colorNames.camel' => 'Camel',
+			'usefulInfo.colorNames.beige' => 'Beige',
+			'usefulInfo.colorNames.black' => 'Noir',
+			'usefulInfo.colorNames.grey' => 'Gris',
+			'usefulInfo.colorNames.white' => 'Blanc',
+			'usefulInfo.colorNames.red' => 'Rouge',
+			'usefulInfo.colorNames.burgundy' => 'Bordeaux',
+			'usefulInfo.colorNames.pink' => 'Rose',
+			'usefulInfo.colorNames.lavender' => 'Lavande',
+			'usefulInfo.colorNames.mustard' => 'Moutarde',
+			'usefulInfo.colorNames.orange' => 'Orange',
+			'usefulInfo.colorNames.gold' => 'Doré',
 			'welcome.tagline' => 'N\'oublie plus jamais une idée de cadeau',
 			'welcome.signIn' => 'Se connecter',
 			'welcome.register' => 'Créer un compte',

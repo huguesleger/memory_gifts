@@ -7,6 +7,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/failures/failure_mapper.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
+import 'package:memory_gifts/features/profile/data/useful_info_mapper.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/profile/domain/entities/notification_setting.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_draft.dart';
@@ -79,6 +80,7 @@ class FirestoreProfileRepository implements ProfileRepository {
               FieldValue.delete,
               birthdayToJson,
             ),
+            'usefulInfo': usefulInfoToJson(update.usefulInfo),
             ...photo,
           });
           return unit;

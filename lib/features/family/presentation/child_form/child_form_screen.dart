@@ -7,14 +7,15 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/navigation/back_square_button.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/cubit/child_form_cubit.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/cubit/child_form_state.dart';
-import 'package:memory_gifts/features/family/presentation/child_form/widgets/child_groups_card.dart';
+import 'package:memory_gifts/features/family/presentation/child_form/widgets/child_circle_fields.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/widgets/child_photo_picker.dart';
-import 'package:memory_gifts/features/family/presentation/child_form/widgets/other_parent_picker.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/widgets/save_child_bar.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/screen_title.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/form_section.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/form_text_field.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/widgets/birthday_field.dart';
+import 'package:memory_gifts/features/useful_info/presentation/useful_info_wording.dart';
+import 'package:memory_gifts/features/useful_info/presentation/widgets/editor/useful_info_section.dart';
 
 class ChildFormScreen extends StatelessWidget {
   const ChildFormScreen({super.key, required this.state, required this.uid});
@@ -67,27 +68,12 @@ class ChildFormScreen extends StatelessWidget {
               onPicked: cubit.updateBirthday,
               defaultAge: 0,
             ),
-            ...state.circle.match(
-              () => const [
-                Padding(
-                  padding: EdgeInsets.all(AppSpacing.xl),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ],
-              (circle) => [
-                const SizedBox(height: AppSpacing.l),
-                OtherParentPicker(
-                  adults: circle.people
-                      .where((p) => !p.isChild && p.id != uid)
-                      .toList(),
-                  selected: state.otherParentId,
-                ),
-                const SizedBox(height: AppSpacing.l),
-                ChildGroupsCard(
-                  groups: circle.groups,
-                  selected: state.groupIds,
-                ),
-              ],
+            ChildCircleFields(state: state, uid: uid),
+            const SizedBox(height: AppSpacing.xl),
+            UsefulInfoSection(
+              info: state.usefulInfo,
+              editor: cubit,
+              wording: const ChildWording(),
             ),
           ],
         ),

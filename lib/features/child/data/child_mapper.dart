@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/child/domain/entities/child_draft.dart';
 import 'package:memory_gifts/features/child/domain/entities/child_profile.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
+import 'package:memory_gifts/features/profile/data/useful_info_mapper.dart';
 
 List<String> _strings(Object? value) => switch (value) {
   final List<dynamic> ids => ids.whereType<String>().toList(),
@@ -22,6 +23,7 @@ ChildProfile childFromJson(String id, Map<String, dynamic> json) =>
       birthday: birthdayFromJson(json),
       parentIds: _strings(json['parentIds']),
       groupIds: _strings(json['groupIds']),
+      usefulInfo: usefulInfoFromJson(json),
     );
 
 Map<String, dynamic> childDraftToJson(ChildDraft draft) => {
@@ -29,4 +31,5 @@ Map<String, dynamic> childDraftToJson(ChildDraft draft) => {
   'birthday': birthdayToJson(draft.birthday),
   'parentIds': draft.parentIds,
   'groupIds': draft.groupIds,
+  'usefulInfo': usefulInfoToJson(draft.usefulInfo),
 };

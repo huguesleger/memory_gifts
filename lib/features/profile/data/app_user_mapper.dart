@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/features/profile/data/useful_info_mapper.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 
 Option<T> _read<T>(Map<String, dynamic> json, String key) =>
@@ -36,6 +37,7 @@ AppUser appUserFromJson(String uid, Map<String, dynamic> json) => AppUser(
     json,
     'newMemberAlertsEnabled',
   ).getOrElse(() => false),
+  usefulInfo: usefulInfoFromJson(json),
 );
 
 Map<String, dynamic> birthdayToJson(Birthday birthday) => {

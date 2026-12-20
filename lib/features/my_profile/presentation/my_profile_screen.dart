@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
-import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/auth/domain/entities/auth_user.dart';
@@ -15,6 +14,9 @@ import 'package:memory_gifts/features/my_profile/presentation/widgets/my_profile
 import 'package:memory_gifts/features/my_profile/presentation/widgets/photo_options_sheet.dart';
 import 'package:memory_gifts/features/my_profile/presentation/widgets/profile_photo_editor.dart';
 import 'package:memory_gifts/features/my_profile/presentation/widgets/reminder_line.dart';
+import 'package:memory_gifts/features/my_profile/presentation/widgets/save_profile_bar.dart';
+import 'package:memory_gifts/features/useful_info/presentation/useful_info_wording.dart';
+import 'package:memory_gifts/features/useful_info/presentation/widgets/editor/useful_info_section.dart';
 import 'package:memory_gifts/features/profile_setup/presentation/widgets/birthday_field.dart';
 
 class MyProfileScreen extends StatelessWidget {
@@ -82,16 +84,18 @@ class MyProfileScreen extends StatelessWidget {
                 EmailField(account: value),
               ],
             ),
+            const SizedBox(height: AppSpacing.xl),
+            UsefulInfoSection(
+              info: state.usefulInfo,
+              editor: cubit,
+              wording: const OwnWording(),
+            ),
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.m),
-        child: AppButton.primary(
-          label: t.myProfile.save,
-          isLoading: state.isSaving,
-          onPressed: state.isSaving ? const None() : Some(cubit.save),
-        ),
+      bottomNavigationBar: SaveProfileBar(
+        isSaving: state.isSaving,
+        onSave: cubit.save,
       ),
     );
   }
