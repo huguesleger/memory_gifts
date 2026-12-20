@@ -10,7 +10,6 @@ import 'package:memory_gifts/features/notification_center/presentation/cubit/inb
 import 'package:memory_gifts/features/notification_center/presentation/model/inbox_section.dart';
 import 'package:memory_gifts/features/notification_center/presentation/open_notification_target.dart';
 import 'package:memory_gifts/features/notification_center/presentation/widgets/inbox_empty.dart';
-import 'package:memory_gifts/features/notification_center/presentation/widgets/inbox_error.dart';
 import 'package:memory_gifts/features/notification_center/presentation/widgets/inbox_header.dart';
 import 'package:memory_gifts/features/notification_center/presentation/widgets/inbox_section_card.dart';
 import 'package:memory_gifts/features/notification_center/presentation/widgets/inbox_title.dart';
@@ -62,7 +61,7 @@ class NotificationCenterScreen extends StatelessWidget {
                   child: Center(child: CircularProgressIndicator()),
                 ),
               ],
-              InboxFailed(:final failure) => [InboxError(failure: failure)],
+              InboxFailed() => const <Widget>[],
               InboxLoaded(:final notifications) when notifications.isEmpty =>
                 const [InboxEmpty()],
               InboxLoaded(:final notifications) => [

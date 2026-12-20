@@ -26,5 +26,30 @@
   "setupStep": "Étape ${step} sur ${total} · ${label}",
   "later": "Plus tard",
   "setupStepShort": "Étape ${step} sur ${total}",
-  "back": "Retour"
+  "back": "Retour",
+  "errorPage": {
+    "generic": {
+      "title": "Oups, petit souci !",
+      "message": "Quelque chose ne s'est pas passé comme prévu. Pas d'inquiétude : tes idées et tes réservations sont bien gardées."
+    },
+    "network": {
+      "title": "Pas de connexion",
+      "message": "Vérifie ta connexion internet puis réessaie. Tes idées et tes réservations sont bien gardées."
+    },
+    "permission": {
+      "title": "Accès impossible",
+      "message": "Tu n'as plus accès à ce contenu. Il a peut-être été retiré de ton groupe."
+    },
+    "session": {
+      "title": "Session expirée",
+      "message": "Pour ta sécurité, reconnecte-toi pour retrouver ta famille et tes idées."
+    },
+    "notFound": {
+      "title": "Introuvable",
+      "message": "Ce contenu n'existe plus. Il a peut-être été supprimé."
+    },
+    "retry": "Réessayer",
+    "reconnect": "Se reconnecter",
+    "back": "Retour"
+  }
 }

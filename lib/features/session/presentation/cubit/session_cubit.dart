@@ -36,6 +36,17 @@ class SessionCubit extends SafeCubit<SessionState> {
     _authRepository.watchAuthUser().listen(_onAuthUser),
   );
 
+  Future<Unit> retry() async {
+    _cancelProfile();
+    await _authSubscription.match(
+      () async {},
+      (subscription) => subscription.cancel(),
+    );
+    emit(const SessionLoading());
+    start();
+    return unit;
+  }
+
   void _onAuthUser(Option<AuthUser> authUser) {
     _cancelProfile();
     authUser.match(

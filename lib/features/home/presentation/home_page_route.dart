@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_cubit.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_state.dart';
 import 'package:memory_gifts/features/home/presentation/home_screen.dart';
-import 'package:memory_gifts/features/home/presentation/widgets/home_error.dart';
+import 'package:memory_gifts/core/widgets/error/error_view.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class HomePageRoute extends StatelessWidget {
@@ -27,7 +27,10 @@ class HomePageRoute extends StatelessWidget {
           user: user,
           overview: overview,
         ),
-        HomeFailed(:final failure) => HomeError(failure: failure),
+        HomeFailed(:final failure) => ErrorView(
+          failure: failure,
+          onRetry: context.read<HomeCubit>().retry,
+        ),
       },
     ),
   );

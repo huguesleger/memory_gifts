@@ -55,6 +55,14 @@ class PersonCubit extends SafeCubit<PersonState> {
         .then(_update);
   }
 
+  Future<Unit> retry() async {
+    await Future.wait(_subscriptions.map((s) => s.cancel()));
+    _sources = const PersonSources();
+    emit(const PersonLoading());
+    start();
+    return unit;
+  }
+
   void selectFilter(GiftFilter filter) =>
       _whenLoaded((loaded) => emit(loaded.copyWith(filter: filter)));
 

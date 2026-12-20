@@ -5,7 +5,7 @@ import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_cubit.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_state.dart';
 import 'package:memory_gifts/features/person/presentation/person_screen.dart';
-import 'package:memory_gifts/features/person/presentation/widgets/person_error.dart';
+import 'package:memory_gifts/core/widgets/error/error_page.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class PersonPageRoute extends StatelessWidget {
@@ -40,7 +40,10 @@ class PersonPageRoute extends StatelessWidget {
           body: Center(child: CircularProgressIndicator()),
         ),
         final PersonLoaded loaded => PersonScreen(state: loaded),
-        PersonFailed(:final failure) => PersonError(failure: failure),
+        PersonFailed(:final failure) => ErrorPage(
+          failure: failure,
+          onRetry: context.read<PersonCubit>().retry,
+        ),
       },
     ),
   );

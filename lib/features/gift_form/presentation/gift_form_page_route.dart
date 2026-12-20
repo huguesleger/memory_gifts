@@ -10,7 +10,7 @@ import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_sta
 import 'package:memory_gifts/features/gift_form/presentation/gift_form_screen.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/form_submission.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/gift_form_choices.dart';
-import 'package:memory_gifts/features/gift_form/presentation/widgets/gift_form_error.dart';
+import 'package:memory_gifts/core/widgets/error/error_page.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class GiftFormPageRoute extends StatelessWidget {
@@ -59,7 +59,10 @@ class GiftFormPageRoute extends StatelessWidget {
           body: Center(child: CircularProgressIndicator()),
         ),
         final GiftFormReady form => GiftFormScreen(form: form),
-        GiftFormFailed(:final failure) => GiftFormError(failure: failure),
+        GiftFormFailed(:final failure) => ErrorPage(
+          failure: failure,
+          onRetry: context.read<GiftFormCubit>().retry,
+        ),
       },
     ),
   );

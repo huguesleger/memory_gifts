@@ -6,7 +6,7 @@ import 'package:memory_gifts/features/group_setup/presentation/group_ready/group
 import 'package:memory_gifts/features/profile_setup/presentation/profile_setup_page_route.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.dart';
 import 'package:memory_gifts/features/session/presentation/cubit/session_state.dart';
-import 'package:memory_gifts/features/session/presentation/widgets/session_error_screen.dart';
+import 'package:memory_gifts/core/widgets/error/error_page.dart';
 import 'package:memory_gifts/features/session/presentation/widgets/splash_screen.dart';
 import 'package:memory_gifts/features/shell/presentation/shell_page_route.dart';
 import 'package:memory_gifts/features/notifications_setup/presentation/notifications_setup_page_route.dart';
@@ -35,7 +35,10 @@ class SessionPageRoute extends StatelessWidget {
             user: user,
           ),
           SessionReady(:final user) => ShellPageRoute(user: user),
-          SessionFailed(:final failure) => SessionErrorScreen(failure: failure),
+          SessionFailed(:final failure) => ErrorPage(
+            failure: failure,
+            onRetry: context.read<SessionCubit>().retry,
+          ),
         },
       );
 }

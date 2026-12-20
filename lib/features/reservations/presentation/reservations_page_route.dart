@@ -4,7 +4,7 @@ import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_cubit.dart';
 import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_state.dart';
 import 'package:memory_gifts/features/reservations/presentation/reservations_screen.dart';
-import 'package:memory_gifts/features/reservations/presentation/widgets/reservations_error.dart';
+import 'package:memory_gifts/core/widgets/error/error_view.dart';
 
 class ReservationsPageRoute extends StatelessWidget {
   const ReservationsPageRoute({super.key, required this.user});
@@ -26,8 +26,9 @@ class ReservationsPageRoute extends StatelessWidget {
           child: CircularProgressIndicator(),
         ),
         final ReservationsLoaded loaded => ReservationsScreen(state: loaded),
-        ReservationsFailed(:final failure) => ReservationsError(
+        ReservationsFailed(:final failure) => ErrorView(
           failure: failure,
+          onRetry: context.read<ReservationsCubit>().retry,
         ),
       },
     ),

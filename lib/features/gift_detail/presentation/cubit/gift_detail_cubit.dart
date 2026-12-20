@@ -53,6 +53,14 @@ class GiftDetailCubit extends SafeCubit<GiftDetailState> {
         .then(_update);
   }
 
+  Future<Unit> retry() async {
+    await Future.wait(_subscriptions.map((s) => s.cancel()));
+    _sources = const GiftDetailSources();
+    emit(const GiftDetailLoading());
+    start();
+    return unit;
+  }
+
   void reserve() => _loaded(
     (loaded) =>
         _act(_giftRepository.reserve(gift: loaded.view.gift, uid: _uid)),

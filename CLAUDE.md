@@ -29,6 +29,7 @@ Application Flutter (Android uniquement, distribuée en APK). Gestion d'état av
   - `<feature>_screen.dart` : l'écran, qui définit uniquement la structure globale et délègue header, contenu, footer, etc. à des widgets dédiés.
 - Un widget ne dépasse pas 100 lignes.
 - Construire l'écran à partir de l'état du Cubit avec `BlocBuilder`.
+- Erreurs : un état d'échec de chargement dans un `BlocBuilder` affiche `ErrorView` (dans un onglet) ou `ErrorPage` (écran poussé) de `lib/core/widgets/error/` ; une action ratée ou réussie dans un `BlocListener` affiche un toast (`showFailure` / `showSuccess`).
 
 ## Programmation fonctionnelle (fpdart)
 

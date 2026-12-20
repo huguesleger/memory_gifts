@@ -15,7 +15,5 @@
   "wishesNone": "Aucun souhait noté",
   "wishesOne": "1 souhait noté",
   "wishesMany": "$n souhaits notés",
-  "empty": "Aucun anniversaire renseigné dans ce groupe pour l'instant.",
-  "loadError": "Impossible de charger les anniversaires.",
-  "retry": "Réessayer"
+  "empty": "Aucun anniversaire renseigné dans ce groupe pour l'instant."
 }

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/wishes/presentation/cubit/wishes_cubit.dart';
 import 'package:memory_gifts/features/wishes/presentation/cubit/wishes_state.dart';
-import 'package:memory_gifts/features/wishes/presentation/widgets/wishes_error.dart';
+import 'package:memory_gifts/core/widgets/error/error_view.dart';
 import 'package:memory_gifts/features/wishes/presentation/wishes_screen.dart';
 
 class WishesPageRoute extends StatelessWidget {
@@ -19,7 +19,10 @@ class WishesPageRoute extends StatelessWidget {
       builder: (context, state) => switch (state) {
         WishesLoading() => const Center(child: CircularProgressIndicator()),
         final WishesLoaded loaded => WishesScreen(state: loaded, uid: user.uid),
-        WishesFailed(:final failure) => WishesError(failure: failure),
+        WishesFailed(:final failure) => ErrorView(
+          failure: failure,
+          onRetry: context.read<WishesCubit>().retry,
+        ),
       },
     ),
   );

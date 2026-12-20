@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/widgets/error/error_page.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/cubit/gift_detail_cubit.dart';
@@ -48,7 +49,10 @@ class GiftDetailPageRoute extends StatelessWidget {
         ),
         final GiftDetailLoaded loaded => GiftDetailScreen(state: loaded),
         GiftDetailGone() => DetailMessage(message: t.giftDetail.gone),
-        GiftDetailFailed(:final failure) => DetailMessage.failure(failure),
+        GiftDetailFailed(:final failure) => ErrorPage(
+          failure: failure,
+          onRetry: context.read<GiftDetailCubit>().retry,
+        ),
       },
     ),
   );

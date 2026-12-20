@@ -204,12 +204,6 @@ class Translations$birthdays$fr {
 
 	/// fr: 'Aucun anniversaire renseigné dans ce groupe pour l'instant.'
 	String get empty => 'Aucun anniversaire renseigné dans ce groupe pour l\'instant.';
-
-	/// fr: 'Impossible de charger les anniversaires.'
-	String get loadError => 'Impossible de charger les anniversaires.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
 }
 
 // Path: common
@@ -244,6 +238,8 @@ class Translations$common$fr {
 
 	/// fr: 'Retour'
 	String get back => 'Retour';
+
+	late final Translations$common$errorPage$fr errorPage = Translations$common$errorPage$fr.internal(_root);
 }
 
 // Path: family
@@ -334,12 +330,6 @@ class Translations$family$fr {
 
 	/// fr: 'Se déconnecter'
 	String get signOut => 'Se déconnecter';
-
-	/// fr: 'Impossible de charger ta famille.'
-	String get loadError => 'Impossible de charger ta famille.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
 
 	late final Translations$family$group$fr group = Translations$family$group$fr.internal(_root);
 	late final Translations$family$settings$fr settings = Translations$family$settings$fr.internal(_root);
@@ -652,12 +642,6 @@ class Translations$giftForm$fr {
 	/// fr: 'Souhait enregistré'
 	String get savedWish => 'Souhait enregistré';
 
-	/// fr: 'Impossible de charger tes groupes.'
-	String get loadError => 'Impossible de charger tes groupes.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
-
 	/// fr: 'Rempli depuis le lien'
 	String get filledFromLink => 'Rempli depuis le lien';
 
@@ -767,9 +751,6 @@ class Translations$home$fr {
 
 	/// fr: 'Aucun anniversaire renseigné dans tes groupes pour l'instant.'
 	String get noBirthdays => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
 
 	/// fr: 'Bonjour'
 	String get greetingAnonymous => 'Bonjour';
@@ -974,9 +955,6 @@ class Translations$notificationCenter$fr {
 
 	/// fr: 'Cette personne n'est plus dans tes groupes.'
 	String get personGone => 'Cette personne n\'est plus dans tes groupes.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
 }
 
 // Path: notificationsSetup
@@ -1323,9 +1301,6 @@ class Translations$reservations$fr {
 
 	/// fr: 'Rien dans cette liste pour l'instant.'
 	String get filteredEmpty => 'Rien dans cette liste pour l\'instant.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
 }
 
 // Path: shell
@@ -1528,9 +1503,6 @@ class Translations$wishes$fr {
 
 	/// fr: 'Aucun souhait pour cette occasion.'
 	String get filteredEmpty => 'Aucun souhait pour cette occasion.';
-
-	/// fr: 'Réessayer'
-	String get retry => 'Réessayer';
 }
 
 // Path: auth.rules
@@ -1713,6 +1685,29 @@ class Translations$common$validation$fr {
 
 	/// fr: 'Ce champ est obligatoire.'
 	String get required => 'Ce champ est obligatoire.';
+}
+
+// Path: common.errorPage
+class Translations$common$errorPage$fr {
+	Translations$common$errorPage$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$common$errorPage$generic$fr generic = Translations$common$errorPage$generic$fr.internal(_root);
+	late final Translations$common$errorPage$network$fr network = Translations$common$errorPage$network$fr.internal(_root);
+	late final Translations$common$errorPage$permission$fr permission = Translations$common$errorPage$permission$fr.internal(_root);
+	late final Translations$common$errorPage$session$fr session = Translations$common$errorPage$session$fr.internal(_root);
+	late final Translations$common$errorPage$notFound$fr notFound = Translations$common$errorPage$notFound$fr.internal(_root);
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
+
+	/// fr: 'Se reconnecter'
+	String get reconnect => 'Se reconnecter';
+
+	/// fr: 'Retour'
+	String get back => 'Retour';
 }
 
 // Path: family.group
@@ -2152,6 +2147,81 @@ class Translations$auth$forgotPassword$sent$fr {
 	String get spam => 'Rien reçu ? Pense à regarder dans tes spams.';
 }
 
+// Path: common.errorPage.generic
+class Translations$common$errorPage$generic$fr {
+	Translations$common$errorPage$generic$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Oups, petit souci !'
+	String get title => 'Oups, petit souci !';
+
+	/// fr: 'Quelque chose ne s'est pas passé comme prévu. Pas d'inquiétude : tes idées et tes réservations sont bien gardées.'
+	String get message => 'Quelque chose ne s\'est pas passé comme prévu. Pas d\'inquiétude : tes idées et tes réservations sont bien gardées.';
+}
+
+// Path: common.errorPage.network
+class Translations$common$errorPage$network$fr {
+	Translations$common$errorPage$network$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Pas de connexion'
+	String get title => 'Pas de connexion';
+
+	/// fr: 'Vérifie ta connexion internet puis réessaie. Tes idées et tes réservations sont bien gardées.'
+	String get message => 'Vérifie ta connexion internet puis réessaie. Tes idées et tes réservations sont bien gardées.';
+}
+
+// Path: common.errorPage.permission
+class Translations$common$errorPage$permission$fr {
+	Translations$common$errorPage$permission$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Accès impossible'
+	String get title => 'Accès impossible';
+
+	/// fr: 'Tu n'as plus accès à ce contenu. Il a peut-être été retiré de ton groupe.'
+	String get message => 'Tu n\'as plus accès à ce contenu. Il a peut-être été retiré de ton groupe.';
+}
+
+// Path: common.errorPage.session
+class Translations$common$errorPage$session$fr {
+	Translations$common$errorPage$session$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Session expirée'
+	String get title => 'Session expirée';
+
+	/// fr: 'Pour ta sécurité, reconnecte-toi pour retrouver ta famille et tes idées.'
+	String get message => 'Pour ta sécurité, reconnecte-toi pour retrouver ta famille et tes idées.';
+}
+
+// Path: common.errorPage.notFound
+class Translations$common$errorPage$notFound$fr {
+	Translations$common$errorPage$notFound$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Introuvable'
+	String get title => 'Introuvable';
+
+	/// fr: 'Ce contenu n'existe plus. Il a peut-être été supprimé.'
+	String get message => 'Ce contenu n\'existe plus. Il a peut-être été supprimé.';
+}
+
 /// The flat map containing all translations for locale <fr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -2238,8 +2308,6 @@ extension on Translations {
 			'birthdays.wishesOne' => '1 souhait noté',
 			'birthdays.wishesMany' => ({required Object n}) => '${n} souhaits notés',
 			'birthdays.empty' => 'Aucun anniversaire renseigné dans ce groupe pour l\'instant.',
-			'birthdays.loadError' => 'Impossible de charger les anniversaires.',
-			'birthdays.retry' => 'Réessayer',
 			'common.appName' => 'MemoryGifts',
 			'common.signOut' => 'Se déconnecter',
 			'common.retry' => 'Réessayer',
@@ -2262,6 +2330,19 @@ extension on Translations {
 			'common.later' => 'Plus tard',
 			'common.setupStepShort' => ({required Object step, required Object total}) => 'Étape ${step} sur ${total}',
 			'common.back' => 'Retour',
+			'common.errorPage.generic.title' => 'Oups, petit souci !',
+			'common.errorPage.generic.message' => 'Quelque chose ne s\'est pas passé comme prévu. Pas d\'inquiétude : tes idées et tes réservations sont bien gardées.',
+			'common.errorPage.network.title' => 'Pas de connexion',
+			'common.errorPage.network.message' => 'Vérifie ta connexion internet puis réessaie. Tes idées et tes réservations sont bien gardées.',
+			'common.errorPage.permission.title' => 'Accès impossible',
+			'common.errorPage.permission.message' => 'Tu n\'as plus accès à ce contenu. Il a peut-être été retiré de ton groupe.',
+			'common.errorPage.session.title' => 'Session expirée',
+			'common.errorPage.session.message' => 'Pour ta sécurité, reconnecte-toi pour retrouver ta famille et tes idées.',
+			'common.errorPage.notFound.title' => 'Introuvable',
+			'common.errorPage.notFound.message' => 'Ce contenu n\'existe plus. Il a peut-être été supprimé.',
+			'common.errorPage.retry' => 'Réessayer',
+			'common.errorPage.reconnect' => 'Se reconnecter',
+			'common.errorPage.back' => 'Retour',
 			'family.title' => 'Ma famille',
 			'family.myProfile' => 'Mon profil',
 			'family.profileLine' => ({required Object date}) => '${date} · Mon profil',
@@ -2289,8 +2370,6 @@ extension on Translations {
 			'family.activeOne' => '1 active',
 			'family.activeMany' => ({required Object n}) => '${n} actives',
 			'family.signOut' => 'Se déconnecter',
-			'family.loadError' => 'Impossible de charger ta famille.',
-			'family.retry' => 'Réessayer',
 			'family.group.rename' => 'Renommer',
 			'family.group.renameTitle' => 'Renommer le groupe',
 			'family.group.renameHint' => 'Nom du groupe',
@@ -2457,8 +2536,6 @@ extension on Translations {
 			'giftForm.saveWish' => 'Enregistrer le souhait',
 			'giftForm.savedIdea' => 'Idée enregistrée',
 			'giftForm.savedWish' => 'Souhait enregistré',
-			'giftForm.loadError' => 'Impossible de charger tes groupes.',
-			'giftForm.retry' => 'Réessayer',
 			'giftForm.filledFromLink' => 'Rempli depuis le lien',
 			'giftForm.auto' => 'Auto',
 			'giftForm.priceShort' => 'Prix',
@@ -2523,7 +2600,6 @@ extension on Translations {
 			'home.wishesMany' => 'souhaits notés',
 			'home.upcoming' => 'Prochains anniversaires',
 			'home.noBirthdays' => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.',
-			'home.retry' => 'Réessayer',
 			'home.greetingAnonymous' => 'Bonjour',
 			'home.title' => 'Qui veux-tu gâter ?',
 			'home.birthdayOf' => ({required Object name}) => 'Anniversaire de ${name}',
@@ -2597,7 +2673,6 @@ extension on Translations {
 			'notificationCenter.unread' => 'Non lue',
 			'notificationCenter.see' => 'Voir',
 			'notificationCenter.personGone' => 'Cette personne n\'est plus dans tes groupes.',
-			'notificationCenter.retry' => 'Réessayer',
 			'notificationsSetup.step' => 'Notifications',
 			'notificationsSetup.title' => 'Ne rate aucun anniversaire',
 			'notificationsSetup.subtitle' => 'Active les notifications pour être prévenu au bon moment.',
@@ -2667,13 +2742,13 @@ extension on Translations {
 			'profileSetup.title' => ({required Object name}) => 'Ravi de te rencontrer, ${name} !',
 			'profileSetup.titleAnonymous' => 'Ravi de te rencontrer !',
 			'profileSetup.subtitle' => 'Une photo et ta date d\'anniversaire, et ta famille te reconnaîtra tout de suite.',
+			_ => null,
+		} ?? switch (path) {
 			'profileSetup.photo' => 'Ajouter une photo',
 			'profileSetup.changePhoto' => 'Changer la photo',
 			'profileSetup.camera' => 'Prendre une photo',
 			'profileSetup.gallery' => 'Choisir dans la galerie',
 			'profileSetup.birthday' => 'Ta date d\'anniversaire',
-			_ => null,
-		} ?? switch (path) {
 			'profileSetup.birthdayHint' => 'JJ / MM / AAAA',
 			'profileSetup.reminder' => 'Ta famille sera prévenue un mois avant, pour avoir le temps de te trouver un beau cadeau.',
 			'profileSetup.submit' => 'Continuer',
@@ -2717,7 +2792,6 @@ extension on Translations {
 			'reservations.emptyBody' => 'Quand tu réserves un cadeau pour un proche, il apparaît ici pour que tu n\'oublies pas de l\'acheter.',
 			'reservations.emptyAction' => 'Voir les idées de ma famille',
 			'reservations.filteredEmpty' => 'Rien dans cette liste pour l\'instant.',
-			'reservations.retry' => 'Réessayer',
 			'shell.home' => 'Accueil',
 			'shell.reservations' => 'À offrir',
 			'shell.wishes' => 'Souhaits',
@@ -2783,7 +2857,6 @@ extension on Translations {
 			'wishes.emptyBody' => 'Note ce qui te ferait plaisir : ta famille saura quoi t\'offrir, et tu garderas la surprise de qui l\'a réservé.',
 			'wishes.emptyAction' => 'Ajouter mon premier souhait',
 			'wishes.filteredEmpty' => 'Aucun souhait pour cette occasion.',
-			'wishes.retry' => 'Réessayer',
 			_ => null,
 		};
 	}

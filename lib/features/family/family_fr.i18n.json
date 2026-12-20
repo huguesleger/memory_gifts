@@ -26,8 +26,6 @@
   "activeOne": "1 active",
   "activeMany": "${n} actives",
   "signOut": "Se déconnecter",
-  "loadError": "Impossible de charger ta famille.",
-  "retry": "Réessayer",
   "group": {
     "rename": "Renommer",
     "renameTitle": "Renommer le groupe",
