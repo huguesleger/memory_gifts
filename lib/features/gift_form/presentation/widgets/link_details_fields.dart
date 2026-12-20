@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/widgets/loader/loading_screen.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_cubit.dart';
@@ -12,7 +13,6 @@ import 'package:memory_gifts/features/gift_form/presentation/widgets/link_photo_
 import 'package:memory_gifts/features/gift_form/presentation/widgets/link_title_section.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/link_url_field.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/occasion_section.dart';
-import 'package:memory_gifts/features/gift_form/presentation/widgets/reading_page_line.dart';
 
 class LinkDetailsFields extends StatelessWidget {
   const LinkDetailsFields({super.key, required this.form});
@@ -38,7 +38,7 @@ class LinkDetailsFields extends StatelessWidget {
             onChanged: cubit.changeUrl,
           ),
         ),
-        if (form.preview.isLoading) const ReadingPageLine(),
+        if (form.preview.isLoading) const LoadingScreen(),
         const SizedBox(height: AppSpacing.m),
         FieldMessage(text: t.giftForm.moreBelow),
         gap,

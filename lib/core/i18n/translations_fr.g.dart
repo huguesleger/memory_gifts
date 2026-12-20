@@ -654,9 +654,6 @@ class Translations$giftForm$fr {
 	/// fr: 'Ex. : Liseuse noire'
 	String get linkTitleHint => 'Ex. : Liseuse noire';
 
-	/// fr: 'Lecture de la page…'
-	String get readingPage => 'Lecture de la page…';
-
 	/// fr: 'Aperçu indisponible, ajoute un titre'
 	String get previewUnavailable => 'Aperçu indisponible, ajoute un titre';
 
@@ -2540,7 +2537,6 @@ extension on Translations {
 			'giftForm.auto' => 'Auto',
 			'giftForm.priceShort' => 'Prix',
 			'giftForm.linkTitleHint' => 'Ex. : Liseuse noire',
-			'giftForm.readingPage' => 'Lecture de la page…',
 			'giftForm.previewUnavailable' => 'Aperçu indisponible, ajoute un titre',
 			'giftForm.moreBelow' => 'Occasion, note et visibilité plus bas · tout reste modifiable',
 			'giftForm.clearLink' => 'Effacer le lien',
@@ -2742,9 +2738,9 @@ extension on Translations {
 			'profileSetup.title' => ({required Object name}) => 'Ravi de te rencontrer, ${name} !',
 			'profileSetup.titleAnonymous' => 'Ravi de te rencontrer !',
 			'profileSetup.subtitle' => 'Une photo et ta date d\'anniversaire, et ta famille te reconnaîtra tout de suite.',
+			'profileSetup.photo' => 'Ajouter une photo',
 			_ => null,
 		} ?? switch (path) {
-			'profileSetup.photo' => 'Ajouter une photo',
 			'profileSetup.changePhoto' => 'Changer la photo',
 			'profileSetup.camera' => 'Prendre une photo',
 			'profileSetup.gallery' => 'Choisir dans la galerie',

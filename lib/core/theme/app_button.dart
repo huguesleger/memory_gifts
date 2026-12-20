@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:memory_gifts/core/theme/app_button_spinner.dart';
 import 'package:memory_gifts/core/theme/app_button_variant.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
+import 'package:memory_gifts/core/widgets/loader/loading_screen.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton._({
@@ -137,29 +137,32 @@ class AppButton extends StatelessWidget {
   final bool isCompact;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: isExpanded ? double.infinity : null,
-    child: FilledButton(
-      style: switch ((isExpanded, isCompact)) {
-        (_, true) => variant.style.copyWith(
-          minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: AppSpacing.m - 2),
+  Widget build(BuildContext context) => LoadingScreen(
+    isActive: isLoading,
+    child: SizedBox(
+      width: isExpanded ? double.infinity : null,
+      child: FilledButton(
+        style: switch ((isExpanded, isCompact)) {
+          (_, true) => variant.style.copyWith(
+            minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: AppSpacing.m - 2),
+            ),
+            textStyle: WidgetStatePropertyAll(
+              AppTypo.button.copyWith(fontSize: 15),
+            ),
           ),
-          textStyle: WidgetStatePropertyAll(
-            AppTypo.button.copyWith(fontSize: 15),
+          (true, false) => variant.style,
+          (false, false) => variant.style.copyWith(
+            minimumSize: const WidgetStatePropertyAll(Size(0, 52)),
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: AppSpacing.l - 4),
+            ),
           ),
-        ),
-        (true, false) => variant.style,
-        (false, false) => variant.style.copyWith(
-          minimumSize: const WidgetStatePropertyAll(Size(0, 52)),
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: AppSpacing.l - 4),
-          ),
-        ),
-      },
-      onPressed: isLoading ? () {} : onPressed.toNullable(),
-      child: isLoading ? AppButtonSpinner(color: variant.foreground) : _content,
+        },
+        onPressed: isLoading ? () {} : onPressed.toNullable(),
+        child: _content,
+      ),
     ),
   );
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:memory_gifts/core/widgets/loader/loading_screen.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/group_setup/presentation/join_group/cubit/join_group_state.dart';
@@ -23,13 +24,7 @@ class PreviewIcon extends StatelessWidget {
       borderRadius: AppRadius.fieldBorder,
     ),
     child: switch (preview) {
-      PreviewLoading() => const SizedBox.square(
-        dimension: 22,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.5,
-          color: AppColors.violet600,
-        ),
-      ),
+      PreviewLoading() => const LoadingScreen(),
       PreviewFailed() => const Icon(
         LucideIcons.circleAlert,
         color: AppColors.error,
