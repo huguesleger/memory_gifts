@@ -36,6 +36,7 @@ import 'package:memory_gifts/features/session/presentation/cubit/session_cubit.d
 import 'package:memory_gifts/features/share/data/platform_share_repository.dart';
 import 'package:memory_gifts/features/share/domain/share_repository.dart';
 import 'package:memory_gifts/features/session/presentation/session_page_route.dart';
+import 'package:memory_gifts/features/session/presentation/widgets/splash_remover.dart';
 import 'package:toastification/toastification.dart';
 
 class MyApp extends StatelessWidget {
@@ -102,7 +103,7 @@ class MyApp extends StatelessWidget {
                 ..check(),
         ),
       ],
-      child: const _AppView(),
+      child: const SplashRemover(child: _AppView()),
     ),
   );
 }
