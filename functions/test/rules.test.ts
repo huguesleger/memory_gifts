@@ -234,3 +234,15 @@ describe("notifications", () => {
     await assertFails(deleteDoc(mine("hugues")));
   });
 });
+
+describe("configuration de l'app", () => {
+  it("tout le monde lit la version, personne ne l'écrit", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), "config", "app"), { latestBuild: 2 });
+    });
+    const anonymous = env.unauthenticatedContext().firestore();
+    await assertSucceeds(getDoc(doc(anonymous, "config", "app")));
+    await assertSucceeds(getDoc(doc(db("hugues"), "config", "app")));
+    await assertFails(setDoc(doc(db("hugues"), "config", "app"), { latestBuild: 9 }));
+  });
+});

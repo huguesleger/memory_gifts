@@ -41,6 +41,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
+	late final Translations$appUpdate$fr appUpdate = Translations$appUpdate$fr.internal(_root);
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$birthdays$fr birthdays = Translations$birthdays$fr.internal(_root);
 	late final Translations$common$fr common = Translations$common$fr.internal(_root);
@@ -59,6 +60,42 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 	late final Translations$wishes$fr wishes = Translations$wishes$fr.internal(_root);
+}
+
+// Path: appUpdate
+class Translations$appUpdate$fr {
+	Translations$appUpdate$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Version $version'
+	String version({required Object version}) => 'Version ${version}';
+
+	/// fr: 'Nouvelle version disponible'
+	String get availableTitle => 'Nouvelle version disponible';
+
+	/// fr: 'Une nouvelle version de MemoryGifts t'attend, avec quelques surprises.'
+	String get availableMessage => 'Une nouvelle version de MemoryGifts t\'attend, avec quelques surprises.';
+
+	/// fr: 'Mise à jour requise'
+	String get requiredTitle => 'Mise à jour requise';
+
+	/// fr: 'Cette version est nécessaire pour continuer à utiliser MemoryGifts.'
+	String get requiredMessage => 'Cette version est nécessaire pour continuer à utiliser MemoryGifts.';
+
+	/// fr: 'Quoi de neuf ?'
+	String get whatsNew => 'Quoi de neuf ?';
+
+	/// fr: 'Mettre à jour'
+	String get update => 'Mettre à jour';
+
+	/// fr: 'Plus tard'
+	String get later => 'Plus tard';
+
+	/// fr: 'Impossible d'ouvrir le lien de téléchargement.'
+	String get openFailed => 'Impossible d\'ouvrir le lien de téléchargement.';
 }
 
 // Path: auth
@@ -2007,6 +2044,15 @@ class Translations$auth$forgotPassword$sent$fr {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'appUpdate.version' => ({required Object version}) => 'Version ${version}',
+			'appUpdate.availableTitle' => 'Nouvelle version disponible',
+			'appUpdate.availableMessage' => 'Une nouvelle version de MemoryGifts t\'attend, avec quelques surprises.',
+			'appUpdate.requiredTitle' => 'Mise à jour requise',
+			'appUpdate.requiredMessage' => 'Cette version est nécessaire pour continuer à utiliser MemoryGifts.',
+			'appUpdate.whatsNew' => 'Quoi de neuf ?',
+			'appUpdate.update' => 'Mettre à jour',
+			'appUpdate.later' => 'Plus tard',
+			'appUpdate.openFailed' => 'Impossible d\'ouvrir le lien de téléchargement.',
 			'auth.firstNameHint' => 'Ton prénom',
 			'auth.emailHint' => 'Ton email',
 			'auth.passwordHint' => 'Ton mot de passe',
@@ -2510,6 +2556,8 @@ extension on Translations {
 			'profileSetup.camera' => 'Prendre une photo',
 			'profileSetup.gallery' => 'Choisir dans la galerie',
 			'profileSetup.birthday' => 'Ta date d\'anniversaire',
+			_ => null,
+		} ?? switch (path) {
 			'profileSetup.birthdayHint' => 'JJ / MM / AAAA',
 			'profileSetup.reminder' => 'Ta famille sera prévenue un mois avant, pour avoir le temps de te trouver un beau cadeau.',
 			'profileSetup.submit' => 'Continuer',
@@ -2519,8 +2567,6 @@ extension on Translations {
 			'profileSetup.nextMonth' => 'Mois suivant',
 			'profileSetup.errors.nameRequired' => 'Indique ton prénom.',
 			'profileSetup.months.0' => 'Janvier',
-			_ => null,
-		} ?? switch (path) {
 			'profileSetup.months.1' => 'Février',
 			'profileSetup.months.2' => 'Mars',
 			'profileSetup.months.3' => 'Avril',

@@ -21,6 +21,11 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     match /users/{userId}/notifications/{notificationId} {
       allow read: if signedIn() && userId == uid();
       allow update: if signedIn()

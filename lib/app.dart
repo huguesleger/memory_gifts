@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/services/image/image_picker_service.dart';
 import 'package:memory_gifts/core/theme/app_theme.dart';
+import 'package:memory_gifts/features/app_update/data/firebase_app_update_repository.dart';
+import 'package:memory_gifts/features/app_update/domain/repository/app_update_repository.dart';
+import 'package:memory_gifts/features/app_update/presentation/app_update_gate.dart';
+import 'package:memory_gifts/features/app_update/presentation/cubit/app_update_cubit.dart';
 import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/core/util/navigation/app_route_observer.dart';
 import 'package:memory_gifts/features/auth/data/firebase_auth_repository.dart';
@@ -73,6 +78,9 @@ class MyApp extends StatelessWidget {
         create: (_) => FirestoreChildRepository(),
       ),
       RepositoryProvider(create: (_) => ImagePickerService()),
+      RepositoryProvider<AppUpdateRepository>(
+        create: (_) => FirebaseAppUpdateRepository(),
+      ),
     ],
     child: MultiBlocProvider(
       providers: [
@@ -87,6 +95,11 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               AuthCubit(authRepository: context.read<AuthRepository>()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              AppUpdateCubit(repository: context.read<AppUpdateRepository>())
+                ..check(),
         ),
       ],
       child: const _AppView(),
@@ -108,6 +121,9 @@ class _AppView extends StatelessWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       navigatorObservers: [appRouteObserver],
+      builder: (_, child) => AppUpdateGate(
+        child: Option.fromNullable(child).getOrElse(SizedBox.shrink),
+      ),
       home: const SessionPageRoute(),
     ),
   );

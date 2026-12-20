@@ -1,0 +1,11 @@
+{
+  "version": "Version $version",
+  "availableTitle": "Nouvelle version disponible",
+  "availableMessage": "Une nouvelle version de MemoryGifts t'attend, avec quelques surprises.",
+  "requiredTitle": "Mise à jour requise",
+  "requiredMessage": "Cette version est nécessaire pour continuer à utiliser MemoryGifts.",
+  "whatsNew": "Quoi de neuf ?",
+  "update": "Mettre à jour",
+  "later": "Plus tard",
+  "openFailed": "Impossible d'ouvrir le lien de téléchargement."
+}
