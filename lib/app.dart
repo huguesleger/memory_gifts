@@ -23,6 +23,8 @@ import 'package:memory_gifts/features/people/domain/repository/people_repository
 import 'package:memory_gifts/features/group/data/firebase_group_repository.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
 import 'package:memory_gifts/features/link_preview/data/cloud_link_preview_repository.dart';
+import 'package:memory_gifts/features/link_preview/data/fallback_link_preview_repository.dart';
+import 'package:memory_gifts/features/link_preview/data/webview_link_preview_repository.dart';
 import 'package:memory_gifts/features/link_preview/domain/repository/link_preview_repository.dart';
 import 'package:memory_gifts/features/notifications/data/firebase_notification_repository.dart';
 import 'package:memory_gifts/features/notifications/data/firestore_inbox_repository.dart';
@@ -61,7 +63,10 @@ class MyApp extends StatelessWidget {
         create: (_) => FirestoreInboxRepository(),
       ),
       RepositoryProvider<LinkPreviewRepository>(
-        create: (_) => CloudLinkPreviewRepository(),
+        create: (_) => FallbackLinkPreviewRepository(
+          primary: CloudLinkPreviewRepository(),
+          fallback: WebViewLinkPreviewRepository(),
+        ),
       ),
       RepositoryProvider<ShareRepository>(
         create: (_) => PlatformShareRepository(),

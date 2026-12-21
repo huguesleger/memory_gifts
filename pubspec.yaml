@@ -66,6 +66,7 @@ dependencies:
   flutter_native_splash: ^2.4.7
   lottie: ^3.7.0
   skeletonizer: ^3.0.0
+  flutter_inappwebview: ^6.1.5
 
 dev_dependencies:
   flutter_test:

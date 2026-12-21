@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:memory_gifts/features/link_preview/domain/entities/shared_link.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -19,7 +20,7 @@ class QuickNoteField extends StatelessWidget {
       (link) => link.match(
         () => Future.value(),
         (value) => context.mounted
-            ? openGiftForm(context, sharedLink: Some(value))
+            ? openGiftForm(context, sharedLink: readShare(value, const None()))
             : Future.value(),
       ),
     );

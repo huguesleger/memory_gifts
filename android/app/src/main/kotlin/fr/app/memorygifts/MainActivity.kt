@@ -7,7 +7,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private var pendingShare: String? = null
+    private var pendingShare: Map<String, String>? = null
     private var channel: MethodChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -40,7 +40,11 @@ class MainActivity : FlutterActivity() {
         if (intent?.action != Intent.ACTION_SEND || intent.type != "text/plain") return false
         val text = intent.getStringExtra(Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }
             ?: return false
-        pendingShare = text.take(MAX_SHARE_LENGTH)
+        val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)?.takeIf { it.isNotBlank() }
+        pendingShare = buildMap {
+            put("text", text.take(MAX_SHARE_LENGTH))
+            subject?.let { put("subject", it.take(MAX_SHARE_LENGTH)) }
+        }
         return true
     }
 

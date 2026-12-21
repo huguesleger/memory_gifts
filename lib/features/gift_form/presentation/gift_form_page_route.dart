@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/features/link_preview/domain/entities/shared_link.dart';
 import 'package:memory_gifts/core/widgets/loader/app_loader_page.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
@@ -26,7 +27,7 @@ class GiftFormPageRoute extends StatelessWidget {
   final AppUser user;
   final Option<String> recipientId;
   final Option<Gift> editing;
-  final Option<String> sharedLink;
+  final Option<SharedLink> sharedLink;
 
   @override
   Widget build(BuildContext context) => BlocProvider(

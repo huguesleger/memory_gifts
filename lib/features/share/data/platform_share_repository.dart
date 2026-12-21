@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/share/domain/share_repository.dart';
+import 'package:memory_gifts/features/share/domain/shared_text.dart';
 
 class PlatformShareRepository extends ShareRepository {
   PlatformShareRepository() {
@@ -20,11 +21,20 @@ class PlatformShareRepository extends ShareRepository {
   final StreamController<Unit> _received = StreamController.broadcast();
 
   @override
-  Task<Option<String>> takeSharedText() => Task(
+  Task<Option<SharedText>> takeSharedText() => Task(
     () => _channel
-        .invokeMethod<String>('takeSharedText')
-        .then<Option<String>>(Option.fromNullable)
-        .catchError((Object _) => Option<String>.none()),
+        .invokeMapMethod<String, String>('takeSharedText')
+        .then(
+          (share) => Option.fromNullable(share).flatMap(
+            (values) => Option.fromNullable(values['text']).map(
+              (text) => SharedText(
+                text: text,
+                subject: Option.fromNullable(values['subject']),
+              ),
+            ),
+          ),
+        )
+        .catchError((Object _) => Option<SharedText>.none()),
   );
 
   @override

@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
+import 'package:memory_gifts/features/link_preview/domain/entities/shared_link.dart';
 import 'package:memory_gifts/core/services/image/image_picker_service.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
@@ -19,7 +20,7 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
     required List<String> groupIds,
     required Option<String> recipientId,
     required Option<Gift> editing,
-    required Option<String> sharedLink,
+    required Option<SharedLink> sharedLink,
     required PeopleRepository peopleRepository,
     required LinkPreviewRepository linkPreviewRepository,
     required GiftRepository giftRepository,
@@ -39,7 +40,7 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
   final List<String> _groupIds;
   final Option<String> _recipientId;
   final Option<Gift> _editing;
-  final Option<String> _sharedLink;
+  final Option<SharedLink> _sharedLink;
   final PeopleRepository _peopleRepository;
   final LinkPreviewRepository _linkPreviewRepository;
   final GiftRepository _giftRepository;
@@ -60,7 +61,8 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
             uid: _uid,
             recipientId: const None(),
             groupIds: const {},
-            url: link,
+            url: link.url,
+            title: link.title.getOrElse(() => ''),
             isFromLink: true,
             preview: const PreviewLoading(),
           ),
@@ -75,7 +77,12 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
       })
       .map(emit)
       .run()
-      .then((_) => _sharedLink.match(() => Future.value(unit), _loadPreview));
+      .then(
+        (_) => _sharedLink.match(
+          () => Future.value(unit),
+          (link) => _loadPreview(link.url),
+        ),
+      );
 
   void retry() {
     emit(const GiftFormLoading());
@@ -157,8 +164,11 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
   Future<Unit> _loadPreview(String url) => _linkPreviewRepository
       .preview(url)
       .match(
-        (_) =>
-            _current((form) => form.copyWith(preview: const PreviewFailed())),
+        (_) => _current(
+          (form) => form.copyWith(
+            preview: _status(form, titleFilled: false, priceFilled: false),
+          ),
+        ),
         (preview) => _current((form) => _withPreview(form, preview)),
       )
       .map((next) => next.map(emit))
@@ -166,19 +176,35 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
       .run();
 
   GiftFormReady _withPreview(GiftFormReady form, LinkPreview preview) {
-    final title = preview.title.filter((_) => form.title.trim().isEmpty);
+    final title = preview.title.filter(
+      (_) => form.title.trim().isEmpty || _isSharedTitle(form),
+    );
     final price = preview.price.filter((_) => form.price.trim().isEmpty);
     return form.copyWith(
       title: title.getOrElse(() => form.title),
       price: price.map(_priceFormat.format).getOrElse(() => form.price),
       photo: form.photo.isSome() ? form.photo : preview.image,
-      preview: title.isSome()
-          ? PreviewDone(titleFilled: true, priceFilled: price.isSome())
-          : form.title.trim().isNotEmpty
-          ? PreviewDone(titleFilled: false, priceFilled: price.isSome())
-          : PreviewFailed(priceFilled: price.isSome()),
+      preview: _status(
+        form,
+        titleFilled: title.isSome(),
+        priceFilled: price.isSome(),
+      ),
     );
   }
+
+  LinkPreviewStatus _status(
+    GiftFormReady form, {
+    required bool titleFilled,
+    required bool priceFilled,
+  }) => titleFilled || _isSharedTitle(form)
+      ? PreviewDone(titleFilled: true, priceFilled: priceFilled)
+      : form.title.trim().isNotEmpty
+      ? PreviewDone(titleFilled: false, priceFilled: priceFilled)
+      : PreviewFailed(priceFilled: priceFilled);
+
+  bool _isSharedTitle(GiftFormReady form) => _sharedLink
+      .flatMap((link) => link.title)
+      .match(() => false, (title) => title == form.title);
 
   GiftFormReady _fromGift(GiftFormReady blank, Gift gift) => GiftFormReady(
     circle: blank.circle,

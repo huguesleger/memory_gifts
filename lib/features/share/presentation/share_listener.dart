@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' hide State;
+import 'package:memory_gifts/features/share/domain/shared_text.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
@@ -33,10 +34,10 @@ class _ShareListenerState extends State<ShareListener> {
   }
 
   Future<Unit> _take() => _repository.takeSharedText().run().then(
-    (text) => text.match(() => unit, _open),
+    (shared) => shared.match(() => unit, _open),
   );
 
-  Unit _open(String text) => extractLink(text).match(
+  Unit _open(SharedText shared) => readShare(shared.text, shared.subject).match(
     () => Option.fromNullable(appNavigatorKey.currentContext).match(
       () => unit,
       (context) {
