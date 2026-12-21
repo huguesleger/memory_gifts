@@ -5,6 +5,9 @@ import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
 import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/cubit/group_detail_state.dart';
+import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
+import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
+import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
 import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
@@ -20,17 +23,22 @@ class GroupDetailCubit extends SafeCubit<GroupDetailState>
     required String uid,
     required GroupRepository groupRepository,
     required PeopleRepository peopleRepository,
+    required GiftRepository giftRepository,
   }) : _groupId = groupId,
        _uid = uid,
        _groupRepository = groupRepository,
        _peopleRepository = peopleRepository,
+       _giftRepository = giftRepository,
        super(const GroupDetailLoading());
 
   final String _groupId;
   final String _uid;
   final GroupRepository _groupRepository;
   final PeopleRepository _peopleRepository;
-  Option<StreamSubscription<void>> _subscription = const None();
+  final GiftRepository _giftRepository;
+  List<StreamSubscription<void>> _subscriptions = const [];
+  List<Gift> _gifts = const [];
+  List<Reservation> _reservations = const [];
   Option<FamilyGroup> _group = const None();
   Option<List<Person>> _people = const None();
   Option<String> _membership = const None();
@@ -38,9 +46,11 @@ class GroupDetailCubit extends SafeCubit<GroupDetailState>
 
   void start() {
     holdSkeleton();
-    _subscription = Some(
+    _subscriptions = [
       _groupRepository.watchGroup(_groupId).listen(_onGroup),
-    );
+      _giftRepository.watchVisibleGifts(_uid).listen(_onGifts),
+      _giftRepository.watchVisibleReservations(_uid).listen(_onReservations),
+    ];
   }
 
   void rename(String name) => _run(
@@ -61,11 +71,22 @@ class GroupDetailCubit extends SafeCubit<GroupDetailState>
     MemberRemoved(member.displayName),
   );
 
-  void leave() {
+  void leave() =>
+      _leave(_groupRepository.removeMember(groupId: _groupId, memberId: _uid));
+
+  void handOverAndLeave(Person next) => _leave(
+    _groupRepository
+        .promoteMember(groupId: _groupId, memberId: next.id)
+        .flatMap(
+          (_) =>
+              _groupRepository.removeMember(groupId: _groupId, memberId: _uid),
+        ),
+  );
+
+  void _leave(TaskEither<Failure, Unit> action) {
     _isLeaving = true;
     _emitLoaded((state) => state.copyWith(isBusy: true, isLeaving: true));
-    _groupRepository
-        .removeMember(groupId: _groupId, memberId: _uid)
+    action
         .match<GroupDetailState>((failure) {
           _isLeaving = false;
           return _loaded(
@@ -107,6 +128,28 @@ class GroupDetailCubit extends SafeCubit<GroupDetailState>
           ),
         );
 
+  void _onGifts(Either<Failure, List<Gift>> result) => result.map((gifts) {
+    _gifts = gifts;
+    _whenLoaded((state) => state.copyWith(gifts: gifts));
+  });
+
+  void _onReservations(Either<Failure, List<Reservation>> result) =>
+      result.map((reservations) {
+        _reservations = reservations;
+        _whenLoaded((state) => state.copyWith(reservations: reservations));
+      });
+
+  void _whenLoaded(GroupDetailLoaded Function(GroupDetailLoaded) update) =>
+      switch (state) {
+        final GroupDetailLoaded current when !_isLeaving => emit(
+          update(current),
+        ),
+        GroupDetailLoaded() ||
+        GroupDetailLoading() ||
+        GroupDetailFailed() ||
+        GroupDetailGone() => null,
+      };
+
   void _refreshPeopleWhenNeeded(FamilyGroup group) {
     final key = ([...group.memberIds, ...group.childIds]..sort()).join(',');
     if (_membership != Some(key)) {
@@ -132,13 +175,18 @@ class GroupDetailCubit extends SafeCubit<GroupDetailState>
     GroupDetailLoading() ||
     GroupDetailFailed() ||
     GroupDetailGone() => Option.Do(
-      ($) => GroupDetailLoaded(group: $(_group), people: $(_people)),
+      ($) => GroupDetailLoaded(
+        group: $(_group),
+        people: $(_people),
+        gifts: _gifts,
+        reservations: _reservations,
+      ),
     ).match<GroupDetailState>(() => const GroupDetailLoading(), update),
   };
 
   @override
   Future<void> close() async {
-    await _subscription.match(() async {}, (s) => s.cancel());
+    await Future.wait(_subscriptions.map((s) => s.cancel()));
     return super.close();
   }
 }

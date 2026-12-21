@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
+import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
+import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
@@ -61,6 +63,8 @@ final class GroupDetailLoaded extends GroupDetailState {
   const GroupDetailLoaded({
     required this.group,
     required this.people,
+    this.gifts = const [],
+    this.reservations = const [],
     this.isBusy = false,
     this.isLeaving = false,
     this.feedback = const None(),
@@ -68,6 +72,8 @@ final class GroupDetailLoaded extends GroupDetailState {
 
   final FamilyGroup group;
   final List<Person> people;
+  final List<Gift> gifts;
+  final List<Reservation> reservations;
   final bool isBusy;
   final bool isLeaving;
   final Option<GroupFeedback> feedback;
@@ -75,19 +81,31 @@ final class GroupDetailLoaded extends GroupDetailState {
   GroupDetailLoaded copyWith({
     FamilyGroup? group,
     List<Person>? people,
+    List<Gift>? gifts,
+    List<Reservation>? reservations,
     bool? isBusy,
     bool? isLeaving,
     Option<GroupFeedback> feedback = const None(),
   }) => GroupDetailLoaded(
     group: group ?? this.group,
     people: people ?? this.people,
+    gifts: gifts ?? this.gifts,
+    reservations: reservations ?? this.reservations,
     isBusy: isBusy ?? this.isBusy,
     isLeaving: isLeaving ?? this.isLeaving,
     feedback: feedback,
   );
 
   @override
-  List<Object?> get props => [group, people, isBusy, isLeaving, feedback];
+  List<Object?> get props => [
+    group,
+    people,
+    gifts,
+    reservations,
+    isBusy,
+    isLeaving,
+    feedback,
+  ];
 }
 
 final class GroupDetailGone extends GroupDetailState {

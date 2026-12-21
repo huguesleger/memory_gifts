@@ -46,7 +46,7 @@ class FamilyBody extends StatelessWidget {
         children: [
           AppSkeletonizer(
             enabled: isLoading,
-            child: GroupsSection(groups: overview.groups, uid: user.uid),
+            child: GroupsSection(groups: overview.groups, user: user),
           ),
           JoinGroupButton(
             hasGroups: overview.groups.isNotEmpty,

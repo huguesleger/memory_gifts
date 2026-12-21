@@ -9,24 +9,26 @@ import 'package:memory_gifts/features/family/presentation/group_detail/cubit/gro
 import 'package:memory_gifts/features/family/presentation/group_detail/cubit/group_detail_state.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/group_detail_screen.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/widgets/group_detail_message.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class GroupDetailPageRoute extends StatelessWidget {
   const GroupDetailPageRoute({
     super.key,
     required this.groupId,
-    required this.uid,
+    required this.user,
   });
 
   final String groupId;
-  final String uid;
+  final AppUser user;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (context) => GroupDetailCubit(
       groupId: groupId,
-      uid: uid,
+      uid: user.uid,
       groupRepository: context.read(),
       peopleRepository: context.read(),
+      giftRepository: context.read(),
     )..start(),
     child: BlocConsumer<GroupDetailCubit, GroupDetailState>(
       listener: (context, state) => switch (state) {
@@ -54,13 +56,13 @@ class GroupDetailPageRoute extends StatelessWidget {
         GroupDetailFailed() => null,
       },
       builder: (context, state) => switch (state) {
-        GroupDetailLoaded() => GroupDetailScreen(state: state, uid: uid),
+        GroupDetailLoaded() => GroupDetailScreen(state: state, user: user),
         GroupDetailLoading() => GroupDetailScreen(
           state: GroupDetailLoaded(
             group: boneGroup,
             people: List.generate(4, bonePerson),
           ),
-          uid: uid,
+          user: user,
           isLoading: true,
         ),
         GroupDetailGone() ||

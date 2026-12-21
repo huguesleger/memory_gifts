@@ -7,12 +7,13 @@ import 'package:memory_gifts/features/family/presentation/group_detail/group_det
 import 'package:memory_gifts/features/family/presentation/hub/model/family_overview.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/admin_badge.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/group_card.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class GroupsSection extends StatelessWidget {
-  const GroupsSection({super.key, required this.groups, required this.uid});
+  const GroupsSection({super.key, required this.groups, required this.user});
 
   final List<GroupSummary> groups;
-  final String uid;
+  final AppUser user;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -36,7 +37,7 @@ class GroupsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(summary.group.name, style: AppTypo.sectionTitle),
-              if (summary.group.isAdmin(uid)) ...[
+              if (summary.group.isAdmin(user.uid)) ...[
                 const SizedBox(height: AppSpacing.s),
                 const AdminBadge(),
               ],
@@ -47,7 +48,7 @@ class GroupsSection extends StatelessWidget {
           summary: summary,
           onTap: () => pushPage(
             context,
-            GroupDetailPageRoute(groupId: summary.group.id, uid: uid),
+            GroupDetailPageRoute(groupId: summary.group.id, user: user),
           ),
         ),
         const SizedBox(height: AppSpacing.l),

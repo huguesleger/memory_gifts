@@ -14,6 +14,7 @@ class ListRow extends StatelessWidget {
     this.subtitle = const None(),
     this.detail = const None(),
     this.trailing = const None(),
+    this.trailingIcon = const None(),
     this.titleColor = AppColors.ink,
     this.hasChevron = true,
   });
@@ -24,6 +25,7 @@ class ListRow extends StatelessWidget {
   final Option<String> subtitle;
   final Option<String> detail;
   final Option<String> trailing;
+  final Option<Widget> trailingIcon;
   final Color titleColor;
   final bool hasChevron;
 
@@ -72,6 +74,7 @@ class ListRow extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
             ],
           ),
+          ...trailingIcon.match(() => const <Widget>[], (icon) => [icon]),
           if (hasChevron)
             const Icon(LucideIcons.chevronRight, color: AppColors.violet300),
         ],

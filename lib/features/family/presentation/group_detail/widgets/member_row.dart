@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/widgets/member_badge.dart';
+import 'package:memory_gifts/features/family/presentation/group_detail/widgets/member_birthday_line.dart';
+import 'package:memory_gifts/features/family/presentation/group_detail/widgets/member_name_line.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 class MemberRow extends StatelessWidget {
@@ -14,76 +14,71 @@ class MemberRow extends StatelessWidget {
     super.key,
     required this.member,
     required this.index,
-    required this.details,
+    required this.counts,
     required this.isMe,
     required this.isAdmin,
     required this.onTap,
+    required this.onLongPress,
   });
 
   final Person member;
   final int index;
-  final String details;
+  final List<String> counts;
   final bool isMe;
   final bool isAdmin;
-  final Option<VoidCallback> onTap;
+  final VoidCallback onTap;
+  final Option<VoidCallback> onLongPress;
 
   @override
   Widget build(BuildContext context) => InkWell(
-    onTap: onTap.toNullable(),
+    onTap: onTap,
+    onLongPress: onLongPress.toNullable(),
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      padding: const EdgeInsets.fromLTRB(18, 18, 14, 18),
       child: Row(
         children: [
           PersonAvatar(
             initial: member.initial,
             photoUrl: member.photoUrl,
-            size: 48,
-            background: isMe
-                ? AppColors.apricot
-                : PersonAvatar.palette[index % 4].$1,
-            foreground: isMe
-                ? AppColors.violet700
-                : PersonAvatar.palette[index % 4].$2,
+            size: 56,
+            background: PersonAvatar.palette[index % 4].$1,
+            foreground: PersonAvatar.palette[index % 4].$2,
           ),
-          const SizedBox(width: AppSpacing.m - 2),
+          const SizedBox(width: AppSpacing.m),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
               children: [
-                Text(
-                  isMe
-                      ? t.family.group.you(name: member.displayName)
-                      : member.displayName,
-                  style: GoogleFonts.inter(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.ink,
-                  ),
+                MemberNameLine(member: member, isMe: isMe, isAdmin: isAdmin),
+                ...member.birthday.match(
+                  () => const <Widget>[],
+                  (birthday) => [MemberBirthdayLine(birthday: birthday)],
                 ),
-                if (details.isNotEmpty)
-                  Text(
-                    details,
-                    style: GoogleFonts.inter(
-                      fontSize: 14.5,
-                      color: AppColors.ink2,
+                if (counts.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                    child: Wrap(
+                      spacing: AppSpacing.s,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        for (final (position, label) in counts.indexed)
+                          MemberBadge(
+                            label: label,
+                            background: position == 0
+                                ? AppColors.violet100
+                                : AppColors.apricotLight,
+                            foreground: position == 0
+                                ? AppColors.violet700
+                                : AppColors.apricotDark,
+                          ),
+                      ],
                     ),
                   ),
               ],
             ),
           ),
-          if (isAdmin)
-            MemberBadge(
-              label: t.family.group.admin,
-              icon: const Some(LucideIcons.crown),
-              background: AppColors.apricotLight,
-              foreground: AppColors.apricotDark,
-            ),
-          if (member.isChild)
-            MemberBadge(
-              label: t.family.group.child,
-              background: AppColors.mint,
-              foreground: AppColors.mintDark,
-            ),
+          const Icon(LucideIcons.chevronRight, color: AppColors.violet300),
         ],
       ),
     ),

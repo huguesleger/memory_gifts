@@ -1786,29 +1786,11 @@ class Translations$family$group$fr {
 	/// fr: 'Annuler'
 	String get cancel => 'Annuler';
 
-	/// fr: '${members} · tu es administrateur'
-	String youAreAdmin({required Object members}) => '${members} · tu es administrateur';
-
-	/// fr: 'Code du groupe'
-	String get codeTitle => 'Code du groupe';
-
-	/// fr: 'Régénérer le code'
-	String get regenerate => 'Régénérer le code';
-
 	/// fr: 'Nouveau code créé'
 	String get regenerated => 'Nouveau code créé';
 
-	/// fr: 'Partager'
-	String get share => 'Partager';
-
-	/// fr: 'Copier'
-	String get copy => 'Copier';
-
 	/// fr: 'Rejoins « ${name} » sur MemoryGifts avec le code ${code}'
 	String shareMessage({required Object name, required Object code}) => 'Rejoins « ${name} » sur MemoryGifts avec le code ${code}';
-
-	/// fr: 'À donner de vive voix ou par message. Seul l'admin peut le régénérer.'
-	String get codeHint => 'À donner de vive voix ou par message. Seul l\'admin peut le régénérer.';
 
 	/// fr: 'Membres'
 	String get membersTitle => 'Membres';
@@ -1846,12 +1828,6 @@ class Translations$family$group$fr {
 	/// fr: 'Quitter le groupe'
 	String get leave => 'Quitter le groupe';
 
-	/// fr: 'Tu es le seul admin : tu devras en nommer un autre avant de partir.'
-	String get soleAdmin => 'Tu es le seul admin : tu devras en nommer un autre avant de partir.';
-
-	/// fr: 'Tu es le dernier membre : le groupe sera supprimé si tu pars.'
-	String get lastMember => 'Tu es le dernier membre : le groupe sera supprimé si tu pars.';
-
 	/// fr: 'Quitter « ${name} » ?'
 	String leaveTitle({required Object name}) => 'Quitter « ${name} » ?';
 
@@ -1869,6 +1845,81 @@ class Translations$family$group$fr {
 
 	/// fr: 'Retour'
 	String get back => 'Retour';
+
+	/// fr: 'Tu es administrateur'
+	String get youAreAdminShort => 'Tu es administrateur';
+
+	/// fr: 'Tu es membre'
+	String get youAreMember => 'Tu es membre';
+
+	/// fr: 'Touche un membre pour voir sa liste'
+	String get membersHint => 'Touche un membre pour voir sa liste';
+
+	/// fr: '${date}, ${when}'
+	String birthdayIn({required Object date, required Object when}) => '${date}, ${when}';
+
+	/// fr: 'aujourd'hui'
+	String get today => 'aujourd\'hui';
+
+	/// fr: 'demain'
+	String get tomorrow => 'demain';
+
+	/// fr: 'dans ${n} j'
+	String inDays({required Object n}) => 'dans ${n} j';
+
+	/// fr: '1 souhait'
+	String get wishesOne => '1 souhait';
+
+	/// fr: '${n} souhaits'
+	String wishesMany({required Object n}) => '${n} souhaits';
+
+	/// fr: 'Aucune idée'
+	String get ideasNone => 'Aucune idée';
+
+	/// fr: '1 idée'
+	String get ideasOne => '1 idée';
+
+	/// fr: '${n} idées'
+	String ideasMany({required Object n}) => '${n} idées';
+
+	/// fr: '1 réservée'
+	String get reservedOne => '1 réservée';
+
+	/// fr: '${n} réservées'
+	String reservedMany({required Object n}) => '${n} réservées';
+
+	/// fr: 'Il manque quelqu'un ?'
+	String get missingTitle => 'Il manque quelqu\'un ?';
+
+	/// fr: 'Envoie-lui le code, il l'entrera à l'inscription.'
+	String get missingBody => 'Envoie-lui le code, il l\'entrera à l\'inscription.';
+
+	/// fr: 'Inviter'
+	String get invite => 'Inviter';
+
+	/// fr: 'Gestion du groupe'
+	String get manageTitle => 'Gestion du groupe';
+
+	/// fr: 'Changer le code'
+	String get changeCode => 'Changer le code';
+
+	/// fr: 'L'ancien code ne marchera plus'
+	String get changeCodeHint => 'L\'ancien code ne marchera plus';
+
+	/// fr: 'Tu ne verras plus les idées du groupe'
+	String get leaveHint => 'Tu ne verras plus les idées du groupe';
+
+	/// fr: 'Tu choisiras d'abord le prochain admin'
+	String get leaveHintAdmin => 'Tu choisiras d\'abord le prochain admin';
+
+	/// fr: 'Le groupe sera supprimé'
+	String get leaveHintLast => 'Le groupe sera supprimé';
+
+	/// fr: 'Choisis le prochain admin'
+	String get nextAdminTitle => 'Choisis le prochain admin';
+
+	/// fr: 'Il gérera les membres et le code, puis tu quitteras le groupe.'
+	String get nextAdminBody => 'Il gérera les membres et le code, puis tu quitteras le groupe.';
 }
 
 // Path: family.settings
@@ -2455,14 +2506,8 @@ extension on Translations {
 			'family.group.renamed' => 'Groupe renommé',
 			'family.group.save' => 'Enregistrer',
 			'family.group.cancel' => 'Annuler',
-			'family.group.youAreAdmin' => ({required Object members}) => '${members} · tu es administrateur',
-			'family.group.codeTitle' => 'Code du groupe',
-			'family.group.regenerate' => 'Régénérer le code',
 			'family.group.regenerated' => 'Nouveau code créé',
-			'family.group.share' => 'Partager',
-			'family.group.copy' => 'Copier',
 			'family.group.shareMessage' => ({required Object name, required Object code}) => 'Rejoins « ${name} » sur MemoryGifts avec le code ${code}',
-			'family.group.codeHint' => 'À donner de vive voix ou par message. Seul l\'admin peut le régénérer.',
 			'family.group.membersTitle' => 'Membres',
 			'family.group.you' => ({required Object name}) => '${name} (toi)',
 			'family.group.admin' => 'Admin',
@@ -2475,14 +2520,37 @@ extension on Translations {
 			'family.group.promoted' => ({required Object name}) => '${name} est maintenant administrateur',
 			'family.group.removed' => ({required Object name}) => '${name} a été retiré du groupe',
 			'family.group.leave' => 'Quitter le groupe',
-			'family.group.soleAdmin' => 'Tu es le seul admin : tu devras en nommer un autre avant de partir.',
-			'family.group.lastMember' => 'Tu es le dernier membre : le groupe sera supprimé si tu pars.',
 			'family.group.leaveTitle' => ({required Object name}) => 'Quitter « ${name} » ?',
 			'family.group.leaveBody' => 'Tu ne verras plus les idées et les souhaits partagés dans ce groupe.',
 			'family.group.leaveConfirm' => 'Quitter',
 			'family.group.left' => 'Tu as quitté le groupe',
 			'family.group.gone' => 'Ce groupe n\'est plus disponible.',
 			'family.group.back' => 'Retour',
+			'family.group.youAreAdminShort' => 'Tu es administrateur',
+			'family.group.youAreMember' => 'Tu es membre',
+			'family.group.membersHint' => 'Touche un membre pour voir sa liste',
+			'family.group.birthdayIn' => ({required Object date, required Object when}) => '${date}, ${when}',
+			'family.group.today' => 'aujourd\'hui',
+			'family.group.tomorrow' => 'demain',
+			'family.group.inDays' => ({required Object n}) => 'dans ${n} j',
+			'family.group.wishesOne' => '1 souhait',
+			'family.group.wishesMany' => ({required Object n}) => '${n} souhaits',
+			'family.group.ideasNone' => 'Aucune idée',
+			'family.group.ideasOne' => '1 idée',
+			'family.group.ideasMany' => ({required Object n}) => '${n} idées',
+			'family.group.reservedOne' => '1 réservée',
+			'family.group.reservedMany' => ({required Object n}) => '${n} réservées',
+			'family.group.missingTitle' => 'Il manque quelqu\'un ?',
+			'family.group.missingBody' => 'Envoie-lui le code, il l\'entrera à l\'inscription.',
+			'family.group.invite' => 'Inviter',
+			'family.group.manageTitle' => 'Gestion du groupe',
+			'family.group.changeCode' => 'Changer le code',
+			'family.group.changeCodeHint' => 'L\'ancien code ne marchera plus',
+			'family.group.leaveHint' => 'Tu ne verras plus les idées du groupe',
+			'family.group.leaveHintAdmin' => 'Tu choisiras d\'abord le prochain admin',
+			'family.group.leaveHintLast' => 'Le groupe sera supprimé',
+			'family.group.nextAdminTitle' => 'Choisis le prochain admin',
+			'family.group.nextAdminBody' => 'Il gérera les membres et le code, puis tu quitteras le groupe.',
 			'family.settings.title' => 'Notifications',
 			'family.settings.subtitle' => 'Choisis ce qui mérite de te déranger.',
 			'family.settings.reminders' => 'Rappels d\'anniversaire et de Noël',
@@ -2790,6 +2858,8 @@ extension on Translations {
 			'person.occasionChristmas' => 'Noël',
 			'person.occasionOther' => 'Autre',
 			'person.theirWish' => 'Son souhait',
+			_ => null,
+		} ?? switch (path) {
 			'person.myWish' => 'Mon souhait',
 			'person.myIdea' => 'Ton idée',
 			'person.ideaOf' => ({required Object name}) => 'Idée de ${name}',
@@ -2807,8 +2877,6 @@ extension on Translations {
 			'person.addFor' => ({required Object name}) => 'Ajouter une idée pour ${name}',
 			'person.addWish' => 'Ajouter un souhait',
 			'person.dayOne' => 'jour',
-			_ => null,
-		} ?? switch (path) {
 			'person.dayMany' => 'jours',
 			'person.reservedSummary' => ({required Object reserved, required Object gifts, required Object total, required Object ideas}) => '${reserved} ${gifts} sur ${total} ${ideas}',
 			'person.giftOne' => 'cadeau réservé',
