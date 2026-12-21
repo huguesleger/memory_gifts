@@ -71,6 +71,13 @@ class FirestoreChildRepository implements ChildRepository {
     return unit;
   }, (error, _) => mapError(error)).flatMap((_) => _savePhoto(childId, draft));
 
+  @override
+  TaskEither<Failure, Unit> deleteChild(String childId) =>
+      TaskEither.tryCatch(() async {
+        await _children.doc(childId).delete();
+        return unit;
+      }, (error, _) => mapError(error));
+
   TaskEither<Failure, Unit> _savePhoto(String childId, ChildDraft draft) =>
       draft.photo
           .match(

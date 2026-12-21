@@ -1915,6 +1915,21 @@ class Translations$family$child$fr {
 
 	/// fr: 'Modifications enregistrées'
 	String get saved => 'Modifications enregistrées';
+
+	/// fr: 'Supprimer le profil'
+	String get delete => 'Supprimer le profil';
+
+	/// fr: 'Supprimer ${name} ?'
+	String deleteTitle({required Object name}) => 'Supprimer ${name} ?';
+
+	/// fr: 'Son profil, ses idées et leurs réservations seront supprimés pour tout le monde, l'autre parent compris. C'est définitif.'
+	String get deleteBody => 'Son profil, ses idées et leurs réservations seront supprimés pour tout le monde, l\'autre parent compris. C\'est définitif.';
+
+	/// fr: 'Supprimer'
+	String get deleteConfirm => 'Supprimer';
+
+	/// fr: '${name} a été supprimé'
+	String deleted({required Object name}) => '${name} a été supprimé';
 }
 
 // Path: groupSetup.choice
@@ -2428,6 +2443,11 @@ extension on Translations {
 			'family.child.save' => 'Enregistrer',
 			'family.child.added' => ({required Object name}) => '${name} a été ajouté',
 			'family.child.saved' => 'Modifications enregistrées',
+			'family.child.delete' => 'Supprimer le profil',
+			'family.child.deleteTitle' => ({required Object name}) => 'Supprimer ${name} ?',
+			'family.child.deleteBody' => 'Son profil, ses idées et leurs réservations seront supprimés pour tout le monde, l\'autre parent compris. C\'est définitif.',
+			'family.child.deleteConfirm' => 'Supprimer',
+			'family.child.deleted' => ({required Object name}) => '${name} a été supprimé',
 			'giftDetail.back' => 'Retour',
 			'giftDetail.more' => 'Plus d\'options',
 			'giftDetail.available' => 'Disponible',
@@ -2734,13 +2754,13 @@ extension on Translations {
 			'person.mine' => 'Tes proches voient tes souhaits, mais qui les offre reste une surprise',
 			'person.ideasFor' => ({required Object name}) => 'Idées pour ${name}',
 			'person.note' => 'Note',
+			_ => null,
+		} ?? switch (path) {
 			'profileSetup.step' => 'Ton profil',
 			'profileSetup.title' => ({required Object name}) => 'Ravi de te rencontrer, ${name} !',
 			'profileSetup.titleAnonymous' => 'Ravi de te rencontrer !',
 			'profileSetup.subtitle' => 'Une photo et ta date d\'anniversaire, et ta famille te reconnaîtra tout de suite.',
 			'profileSetup.photo' => 'Ajouter une photo',
-			_ => null,
-		} ?? switch (path) {
 			'profileSetup.changePhoto' => 'Changer la photo',
 			'profileSetup.camera' => 'Prendre une photo',
 			'profileSetup.gallery' => 'Choisir dans la galerie',

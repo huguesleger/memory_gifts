@@ -127,4 +127,19 @@ class ChildFormCubit extends SafeCubit<ChildFormState> with UsefulInfoEditing {
         .map(emit)
         .run();
   });
+
+  Future<Unit> delete() =>
+      state.editingId.match(() => Future.value(unit), (id) {
+        final name = state.name.trim();
+        emit(state.copyWith(status: const ChildFormDeleting()));
+        return _childRepository
+            .deleteChild(id)
+            .match<ChildFormState>(
+              (failure) => state.copyWith(status: ChildFormFailed(failure)),
+              (_) => state.copyWith(status: ChildFormDeleted(name)),
+            )
+            .map(emit)
+            .map((_) => unit)
+            .run();
+      });
 }

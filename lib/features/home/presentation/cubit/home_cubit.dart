@@ -4,7 +4,9 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/core/util/safe_cubit.dart';
 import 'package:memory_gifts/core/util/skeleton_loading.dart';
+import 'package:memory_gifts/features/child/domain/repository/child_repository.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
+import 'package:memory_gifts/features/group/domain/repository/group_repository.dart';
 import 'package:memory_gifts/features/home/presentation/cubit/home_state.dart';
 import 'package:memory_gifts/features/home/presentation/model/home_sources.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
@@ -18,16 +20,22 @@ class HomeCubit extends SafeCubit<HomeState> with SkeletonLoading {
     required List<String> groupIds,
     required PeopleRepository peopleRepository,
     required GiftRepository giftRepository,
+    required GroupRepository groupRepository,
+    required ChildRepository childRepository,
   }) : _uid = uid,
        _groupIds = groupIds,
        _peopleRepository = peopleRepository,
        _giftRepository = giftRepository,
+       _groupRepository = groupRepository,
+       _childRepository = childRepository,
        super(const HomeLoading());
 
   final String _uid;
   final List<String> _groupIds;
   final PeopleRepository _peopleRepository;
   final GiftRepository _giftRepository;
+  final GroupRepository _groupRepository;
+  final ChildRepository _childRepository;
   HomeSources _sources = const HomeSources();
   List<StreamSubscription<void>> _subscriptions = const [];
 
@@ -51,6 +59,15 @@ class HomeCubit extends SafeCubit<HomeState> with SkeletonLoading {
               ),
             ),
           ),
+      for (final groupId in _groupIds)
+        _groupRepository
+            .watchGroup(groupId)
+            .skip(1)
+            .listen((_) => refreshPeople()),
+      _childRepository
+          .watchChildrenOf(_uid)
+          .skip(1)
+          .listen((_) => refreshPeople()),
     ];
     refreshPeople();
   }

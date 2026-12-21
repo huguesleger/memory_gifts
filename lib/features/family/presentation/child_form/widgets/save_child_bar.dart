@@ -25,7 +25,7 @@ class SaveChildBar extends StatelessWidget {
             ? t.family.child.submit
             : t.family.child.submitNamed(name: state.name.trim()),
         isLoading: state.isSaving,
-        onPressed: state.canSubmit
+        onPressed: state.canSubmit && !state.isBusy
             ? Some(context.read<ChildFormCubit>().submit)
             : const None(),
       ),

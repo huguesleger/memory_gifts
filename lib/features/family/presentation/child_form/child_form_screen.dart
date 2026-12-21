@@ -9,6 +9,7 @@ import 'package:memory_gifts/features/family/presentation/child_form/cubit/child
 import 'package:memory_gifts/features/family/presentation/child_form/cubit/child_form_state.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/widgets/child_circle_fields.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/widgets/child_photo_picker.dart';
+import 'package:memory_gifts/features/family/presentation/child_form/widgets/delete_child_section.dart';
 import 'package:memory_gifts/features/family/presentation/child_form/widgets/save_child_bar.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/screen_title.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/form_section.dart';
@@ -75,6 +76,10 @@ class ChildFormScreen extends StatelessWidget {
               editor: cubit,
               wording: const ChildWording(),
             ),
+            if (state.isEditing) ...[
+              const SizedBox(height: AppSpacing.xl),
+              DeleteChildSection(state: state),
+            ],
           ],
         ),
       ),

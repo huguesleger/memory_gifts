@@ -91,6 +91,11 @@
     "submit": "Ajouter l'enfant",
     "save": "Enregistrer",
     "added": "${name} a été ajouté",
-    "saved": "Modifications enregistrées"
+    "saved": "Modifications enregistrées",
+    "delete": "Supprimer le profil",
+    "deleteTitle": "Supprimer ${name} ?",
+    "deleteBody": "Son profil, ses idées et leurs réservations seront supprimés pour tout le monde, l'autre parent compris. C'est définitif.",
+    "deleteConfirm": "Supprimer",
+    "deleted": "${name} a été supprimé"
   }
 }

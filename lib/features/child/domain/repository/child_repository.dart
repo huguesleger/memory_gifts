@@ -12,4 +12,6 @@ abstract class ChildRepository {
     required String childId,
     required ChildDraft draft,
   });
+
+  TaskEither<Failure, Unit> deleteChild(String childId);
 }

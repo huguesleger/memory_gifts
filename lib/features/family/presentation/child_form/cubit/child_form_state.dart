@@ -30,6 +30,19 @@ final class ChildFormSaved extends ChildFormStatus {
   List<Object?> get props => [name];
 }
 
+final class ChildFormDeleting extends ChildFormStatus {
+  const ChildFormDeleting();
+}
+
+final class ChildFormDeleted extends ChildFormStatus {
+  const ChildFormDeleted(this.name);
+
+  final String name;
+
+  @override
+  List<Object?> get props => [name];
+}
+
 final class ChildFormFailed extends ChildFormStatus {
   const ChildFormFailed(this.failure);
 
@@ -68,11 +81,23 @@ class ChildFormState extends Equatable {
 
   bool get isSaving => switch (status) {
     ChildFormSaving() || ChildFormSaved() => true,
-    ChildFormEditing() || ChildFormFailed() => false,
+    ChildFormEditing() ||
+    ChildFormDeleting() ||
+    ChildFormDeleted() ||
+    ChildFormFailed() => false,
   };
 
-  bool get canSubmit =>
-      name.trim().isNotEmpty && birthday.isSome() && !isSaving;
+  bool get isDeleting => switch (status) {
+    ChildFormDeleting() || ChildFormDeleted() => true,
+    ChildFormEditing() ||
+    ChildFormSaving() ||
+    ChildFormSaved() ||
+    ChildFormFailed() => false,
+  };
+
+  bool get isBusy => isSaving || isDeleting;
+
+  bool get canSubmit => name.trim().isNotEmpty && birthday.isSome() && !isBusy;
 
   ChildFormState copyWith({
     Option<Circle>? circle,

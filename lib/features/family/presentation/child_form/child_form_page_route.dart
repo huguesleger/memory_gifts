@@ -35,11 +35,17 @@ class ChildFormPageRoute extends StatelessWidget {
       listener: (context, state) => switch (state.status) {
         ChildFormFailed(:final failure) => showFailure(context, failure),
         ChildFormSaved(:final name) => _close(context, state, name),
-        ChildFormEditing() || ChildFormSaving() => null,
+        ChildFormDeleted(:final name) => _deleted(context, name),
+        ChildFormEditing() || ChildFormSaving() || ChildFormDeleting() => null,
       },
       builder: (context, state) => ChildFormScreen(state: state, uid: user.uid),
     ),
   );
+
+  void _deleted(BuildContext context, String name) {
+    showSuccess(context, t.family.child.deleted(name: name));
+    Navigator.of(context).pop();
+  }
 
   void _close(BuildContext context, ChildFormState state, String name) {
     showSuccess(

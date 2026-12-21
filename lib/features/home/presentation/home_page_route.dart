@@ -20,6 +20,8 @@ class HomePageRoute extends StatelessWidget {
       groupIds: user.groupIds,
       peopleRepository: context.read(),
       giftRepository: context.read(),
+      groupRepository: context.read(),
+      childRepository: context.read(),
     )..start(),
     child: BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) => switch (state) {

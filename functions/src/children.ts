@@ -1,10 +1,29 @@
 import { FieldValue } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
 import { onDocumentWritten } from "firebase-functions/v2/firestore";
 import { db } from "./config.js";
 import { asStringList, userGroupIds } from "./helpers.js";
 
 const parentsGroupIds = async (parentIds: string[]): Promise<string[]> =>
   [...new Set((await Promise.all(parentIds.map(userGroupIds))).flat())];
+
+const deleteChildData = async (childId: string): Promise<void> => {
+  const gifts = await db.collection("gifts")
+    .where("recipient.type", "==", "child")
+    .where("recipient.id", "==", childId)
+    .get();
+  const bucket = getStorage().bucket();
+  await Promise.all([
+    bucket.deleteFiles({ prefix: `children/${childId}/` }),
+    ...gifts.docs.map((gift) => bucket.deleteFiles({ prefix: `gifts/${gift.id}/` })),
+  ]);
+  const writer = db.bulkWriter();
+  gifts.docs.forEach((gift) => {
+    writer.delete(db.collection("reservations").doc(gift.id));
+    writer.delete(gift.ref);
+  });
+  await writer.close();
+};
 
 const existingGroupIds = async (ids: string[]): Promise<string[]> =>
   ids.length === 0
@@ -40,5 +59,6 @@ export const onChildWrite = onDocumentWritten(
       batch.update(after.ref, { groupIds });
     }
     await batch.commit();
+    if (!after?.exists) await deleteChildData(childId);
   },
 );
