@@ -60,6 +60,7 @@ class Gift extends Equatable {
     required this.occasion,
     required this.readerIds,
     required this.visibility,
+    this.createdAt = const None(),
   });
 
   final String id;
@@ -75,6 +76,7 @@ class Gift extends Equatable {
   final Option<GiftOccasion> occasion;
   final List<String> readerIds;
   final GiftVisibility visibility;
+  final Option<DateTime> createdAt;
 
   bool get isWish => kind is GiftWish;
 
@@ -93,5 +95,6 @@ class Gift extends Equatable {
     occasion,
     readerIds,
     visibility,
+    createdAt,
   ];
 }

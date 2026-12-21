@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:skeletonizer/skeletonizer.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/theme/app_typo.dart';
+import 'package:memory_gifts/core/widgets/dashed/dashed_border_painter.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/stat_card_content.dart';
 
 class StatCard extends StatelessWidget {
   const StatCard({
@@ -11,70 +10,56 @@ class StatCard extends StatelessWidget {
     required this.icon,
     required this.iconColor,
     required this.iconBackground,
-    required this.count,
-    required this.label,
+    required this.title,
+    required this.action,
+    required this.isEmpty,
     required this.onTap,
   });
 
   final IconData icon;
   final Color iconColor;
   final Color iconBackground;
-  final int count;
-  final String label;
+  final String title;
+  final String action;
+  final bool isEmpty;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: AppColors.white,
-    shape: RoundedRectangleBorder(
-      borderRadius: AppRadius.cardBorder,
-      side: const BorderSide(color: AppColors.violet100, width: 1.5),
-    ),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: AppRadius.cardBorder,
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.m - 2),
-        child: Row(
-          children: [
-            Skeleton.keep(
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: iconBackground,
-                  borderRadius: AppRadius.fieldBorder,
-                ),
-                child: Icon(icon, color: iconColor),
+  Widget build(BuildContext context) {
+    final content = StatCardContent(
+      icon: icon,
+      iconColor: iconColor,
+      iconBackground: iconBackground,
+      title: title,
+      action: action,
+    );
+    return isEmpty
+        ? CustomPaint(
+            painter: const DashedBorderPainter(
+              color: AppColors.violet300,
+              fill: Colors.transparent,
+              radius: AppRadius.card,
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                borderRadius: AppRadius.cardBorder,
+                onTap: onTap,
+                child: content,
               ),
             ),
-            const SizedBox(width: AppSpacing.m - 4),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '$count',
-                    style: GoogleFonts.outfit(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.ink,
-                      height: 1.1,
-                    ),
-                  ),
-                  Skeleton.keep(
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      style: AppTypo.body.copyWith(fontSize: 14),
-                    ),
-                  ),
-                ],
-              ),
+          )
+        : Material(
+            color: AppColors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: AppRadius.cardBorder,
+              side: const BorderSide(color: AppColors.violet100, width: 1.5),
             ),
-          ],
-        ),
-      ),
-    ),
-  );
+            child: InkWell(
+              borderRadius: AppRadius.cardBorder,
+              onTap: onTap,
+              child: content,
+            ),
+          );
+  }
 }

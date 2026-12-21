@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -12,37 +12,51 @@ class HomeStats extends StatelessWidget {
   const HomeStats({
     super.key,
     required this.reservationCount,
+    required this.toBuyCount,
     required this.wishCount,
   });
 
   final int reservationCount;
+  final int toBuyCount;
   final int wishCount;
 
   @override
   Widget build(BuildContext context) {
     final shell = context.read<ShellCubit>();
     return Row(
+      spacing: AppSpacing.m - 4,
       children: [
         Expanded(
           child: StatCard(
-            icon: LucideIcons.gift,
+            icon: LucideIcons.shoppingCart,
             iconColor: AppColors.apricotDark,
             iconBackground: AppColors.apricotLight,
-            count: reservationCount,
-            label: reservationCount > 1
-                ? t.home.reservationsMany
-                : t.home.reservationsOne,
+            title: switch (reservationCount) {
+              0 => t.home.reservationCountNone,
+              1 => t.home.reservationCountOne,
+              final n => t.home.reservationCountMany(n: n),
+            },
+            action: reservationCount == 0
+                ? t.home.nothingReserved
+                : toBuyCount > 0
+                ? t.home.toBuy
+                : t.home.allBought,
+            isEmpty: false,
             onTap: () => shell.select(const ReservationsTab()),
           ),
         ),
-        const SizedBox(width: AppSpacing.m - 4),
         Expanded(
           child: StatCard(
             icon: LucideIcons.heart,
             iconColor: AppColors.violet600,
             iconBackground: AppColors.violet100,
-            count: wishCount,
-            label: wishCount > 1 ? t.home.wishesMany : t.home.wishesOne,
+            title: switch (wishCount) {
+              0 => t.home.wishCountNone,
+              1 => t.home.wishCountOne,
+              final n => t.home.wishCountMany(n: n),
+            },
+            action: wishCount == 0 ? t.home.toComplete : t.home.myList,
+            isEmpty: wishCount == 0,
             onTap: () => shell.select(const WishesTab()),
           ),
         ),

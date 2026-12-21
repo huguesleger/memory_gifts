@@ -2,7 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/home/presentation/model/home_overview.dart';
-import 'package:memory_gifts/features/home/presentation/model/upcoming_birthday.dart';
+import 'package:memory_gifts/features/home/presentation/model/home_overview_builder.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 class HomeSources {
@@ -43,37 +43,11 @@ class HomeSources {
     List<Reservation> reservations,
     String uid,
     DateTime today,
-  ) {
-    final reservedIds = reservations.map((r) => r.giftId).toSet();
-    final active = gifts.where((gift) => !gift.archived);
-    int available(Person person) => active
-        .where((g) => g.recipientId == person.id && !reservedIds.contains(g.id))
-        .length;
-    return HomeOverview(
-      upcoming:
-          people
-              .expand<UpcomingBirthday>(
-                (person) => person.birthday
-                    .map(
-                      (birthday) => UpcomingBirthday(
-                        person: person,
-                        daysLeft: birthday.daysUntilNext(today),
-                        isMe: person.id == uid,
-                        availableIdeas: person.id == uid
-                            ? const None()
-                            : Some(available(person)),
-                      ),
-                    )
-                    .match(() => const [], (upcoming) => [upcoming]),
-              )
-              .toList()
-            ..sort((a, b) => a.daysLeft.compareTo(b.daysLeft)),
-      reservationCount: reservations
-          .where((r) => r.reservedBy == uid && r.isActive)
-          .length,
-      wishCount: active
-          .where((g) => g.kind is GiftWish && g.recipientId == uid)
-          .length,
-    );
-  }
+  ) => buildHomeOverview(
+    people: people,
+    gifts: gifts,
+    reservations: reservations,
+    uid: uid,
+    today: today,
+  );
 }

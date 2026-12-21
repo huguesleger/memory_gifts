@@ -62,7 +62,7 @@ class UpcomingBirthdays extends StatelessWidget {
           : AppSkeletonizer(
               enabled: isLoading,
               child: SizedBox(
-                height: 214,
+                height: 236,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: AppSpacing.paddingHorizontal,
@@ -72,7 +72,6 @@ class UpcomingBirthdays extends StatelessWidget {
                   itemBuilder: (_, index) => UpcomingBirthdayCard(
                     birthday: upcoming[index],
                     user: user,
-                    isNext: index == 0,
                     colors: PersonAvatar
                         .palette[index % PersonAvatar.palette.length],
                   ),

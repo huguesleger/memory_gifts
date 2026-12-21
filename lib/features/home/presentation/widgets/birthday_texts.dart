@@ -26,3 +26,19 @@ String shortIdeasLabel(int count) => switch (count) {
   1 => t.home.ideasOne,
   _ => t.home.ideasMany(n: count),
 };
+
+String agoLabel(DateTime at, DateTime now) {
+  final elapsed = now.difference(at);
+  final days = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(at.year, at.month, at.day)).inDays;
+  return switch (elapsed) {
+    _ when elapsed.inMinutes < 1 => t.home.agoNow,
+    _ when elapsed.inHours < 1 => t.home.agoMinutes(n: elapsed.inMinutes),
+    _ when days == 0 => t.home.agoHours(n: elapsed.inHours),
+    _ when days == 1 => t.home.agoYesterday,
+    _ => t.home.agoDays(n: days),
+  };
+}

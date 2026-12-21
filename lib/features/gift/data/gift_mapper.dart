@@ -37,6 +37,7 @@ Gift giftFromJson(String id, Map<String, dynamic> json) => Gift(
   visibility: _read<String>(json, 'visibility').getOrElse(() => '') == 'private'
       ? PrivateVisibility(_strings(json, 'invitedIds'))
       : GroupsVisibility(_strings(json, 'groupIds')),
+  createdAt: _read<Timestamp>(json, 'createdAt').map((t) => t.toDate()),
 );
 
 List<String> _strings(Map<String, dynamic> json, String key) =>

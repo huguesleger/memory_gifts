@@ -724,18 +724,6 @@ class Translations$home$fr {
 	/// fr: 'Note une idée…'
 	String get quickNote => 'Note une idée…';
 
-	/// fr: 'Ajouter un lien'
-	String get addLink => 'Ajouter un lien';
-
-	/// fr: 'Ajouter une photo'
-	String get addPhoto => 'Ajouter une photo';
-
-	/// fr: 'Voir les idées'
-	String get seeIdeas => 'Voir les idées';
-
-	/// fr: 'Voir mes souhaits'
-	String get seeWishes => 'Voir mes souhaits';
-
 	/// fr: 'Aujourd'hui'
 	String get today => 'Aujourd\'hui';
 
@@ -744,21 +732,6 @@ class Translations$home$fr {
 
 	/// fr: 'Dans $n jours'
 	String inDays({required Object n}) => 'Dans ${n} jours';
-
-	/// fr: 'Toi'
-	String get me => 'Toi';
-
-	/// fr: 'réservation'
-	String get reservationsOne => 'réservation';
-
-	/// fr: 'réservations'
-	String get reservationsMany => 'réservations';
-
-	/// fr: 'souhait noté'
-	String get wishesOne => 'souhait noté';
-
-	/// fr: 'souhaits notés'
-	String get wishesMany => 'souhaits notés';
 
 	/// fr: 'Prochains anniversaires'
 	String get upcoming => 'Prochains anniversaires';
@@ -774,12 +747,6 @@ class Translations$home$fr {
 
 	/// fr: 'Anniversaire de $name'
 	String birthdayOf({required Object name}) => 'Anniversaire de ${name}';
-
-	/// fr: 'Ton anniversaire'
-	String get myBirthday => 'Ton anniversaire';
-
-	/// fr: 'Pense à compléter tes souhaits'
-	String get myBirthdayHint => 'Pense à compléter tes souhaits';
 
 	/// fr: 'Dans $n mois'
 	String inMonths({required Object n}) => 'Dans ${n} mois';
@@ -828,6 +795,129 @@ class Translations$home$fr {
 
 	/// fr: 'Continuer'
 	String get kContinue => 'Continuer';
+
+	/// fr: 'C'est l'anniversaire de $name'
+	String heroNow({required Object name}) => 'C\'est l\'anniversaire de ${name}';
+
+	/// fr: '$when, $date'
+	String heroDate({required Object when, required Object date}) => '${when}, ${date}';
+
+	/// fr: 'Tu as réservé un cadeau, pense à l'acheter.'
+	String get reservedToBuy => 'Tu as réservé un cadeau, pense à l\'acheter.';
+
+	/// fr: 'Tu as réservé un cadeau, pense à l'emballer.'
+	String get reservedToWrap => 'Tu as réservé un cadeau, pense à l\'emballer.';
+
+	/// fr: 'Voir sa liste'
+	String get seeList => 'Voir sa liste';
+
+	/// fr: 'Noël dans $n jours'
+	String christmasIn({required Object n}) => 'Noël dans ${n} jours';
+
+	/// fr: 'Noël, c'est demain'
+	String get christmasTomorrow => 'Noël, c\'est demain';
+
+	/// fr: 'Joyeux Noël !'
+	String get christmasToday => 'Joyeux Noël !';
+
+	/// fr: '25 déc.'
+	String get christmasDate => '25 déc.';
+
+	/// fr: '$covered personne sur $total a son cadeau'
+	String christmasCoveredOne({required Object covered, required Object total}) => '${covered} personne sur ${total} a son cadeau';
+
+	/// fr: '$covered personnes sur $total ont leur cadeau'
+	String christmasCoveredMany({required Object covered, required Object total}) => '${covered} personnes sur ${total} ont leur cadeau';
+
+	/// fr: '$name n'a aucune idée'
+	String noIdeaTitle({required Object name}) => '${name} n\'a aucune idée';
+
+	/// fr: 'Note la première'
+	String get noIdeaHint => 'Note la première';
+
+	/// fr: 'Ajouter'
+	String get add => 'Ajouter';
+
+	/// fr: '1 réservation'
+	String get reservationCountOne => '1 réservation';
+
+	/// fr: '$n réservations'
+	String reservationCountMany({required Object n}) => '${n} réservations';
+
+	/// fr: '0 réservation'
+	String get reservationCountNone => '0 réservation';
+
+	/// fr: 'À acheter'
+	String get toBuy => 'À acheter';
+
+	/// fr: 'Tout est acheté'
+	String get allBought => 'Tout est acheté';
+
+	/// fr: 'Rien pour l'instant'
+	String get nothingReserved => 'Rien pour l\'instant';
+
+	/// fr: '1 souhait'
+	String get wishCountOne => '1 souhait';
+
+	/// fr: '$n souhaits'
+	String wishCountMany({required Object n}) => '${n} souhaits';
+
+	/// fr: '0 souhait'
+	String get wishCountNone => '0 souhait';
+
+	/// fr: 'À compléter'
+	String get toComplete => 'À compléter';
+
+	/// fr: 'Voir ma liste'
+	String get myList => 'Voir ma liste';
+
+	/// fr: '1 idée libre'
+	String get freeIdeasOne => '1 idée libre';
+
+	/// fr: '$n idées libres'
+	String freeIdeasMany({required Object n}) => '${n} idées libres';
+
+	/// fr: 'Cadeau réservé'
+	String get giftReserved => 'Cadeau réservé';
+
+	/// fr: 'Dans la famille'
+	String get familyTitle => 'Dans la famille';
+
+	/// fr: 'a réservé une idée pour $name'
+	String activityReserved({required Object name}) => 'a réservé une idée pour ${name}';
+
+	/// fr: 'a ajouté 1 souhait à sa liste'
+	String get activityWishesOne => 'a ajouté 1 souhait à sa liste';
+
+	/// fr: 'a ajouté $n souhaits à sa liste'
+	String activityWishesMany({required Object n}) => 'a ajouté ${n} souhaits à sa liste';
+
+	/// fr: 'a ajouté une idée pour $name'
+	String activityIdeaOne({required Object name}) => 'a ajouté une idée pour ${name}';
+
+	/// fr: 'a ajouté $n idées pour $name'
+	String activityIdeasMany({required Object n, required Object name}) => 'a ajouté ${n} idées pour ${name}';
+
+	/// fr: 'À l'instant'
+	String get agoNow => 'À l\'instant';
+
+	/// fr: 'Il y a $n min'
+	String agoMinutes({required Object n}) => 'Il y a ${n} min';
+
+	/// fr: 'Il y a $n h'
+	String agoHours({required Object n}) => 'Il y a ${n} h';
+
+	/// fr: 'Hier'
+	String get agoYesterday => 'Hier';
+
+	/// fr: 'Il y a $n jours'
+	String agoDays({required Object n}) => 'Il y a ${n} jours';
+
+	/// fr: 'Aucune idée libre'
+	String get freeIdeasNone => 'Aucune idée libre';
+
+	/// fr: 'Rien de nouveau dans la famille ces 30 derniers jours.'
+	String get familyEmpty => 'Rien de nouveau dans la famille ces 30 derniers jours.';
 }
 
 // Path: myProfile
@@ -2737,25 +2827,14 @@ extension on Translations {
 			'home.notifications' => 'Notifications',
 			'home.profile' => 'Mon profil',
 			'home.quickNote' => 'Note une idée…',
-			'home.addLink' => 'Ajouter un lien',
-			'home.addPhoto' => 'Ajouter une photo',
-			'home.seeIdeas' => 'Voir les idées',
-			'home.seeWishes' => 'Voir mes souhaits',
 			'home.today' => 'Aujourd\'hui',
 			'home.tomorrow' => 'Demain',
 			'home.inDays' => ({required Object n}) => 'Dans ${n} jours',
-			'home.me' => 'Toi',
-			'home.reservationsOne' => 'réservation',
-			'home.reservationsMany' => 'réservations',
-			'home.wishesOne' => 'souhait noté',
-			'home.wishesMany' => 'souhaits notés',
 			'home.upcoming' => 'Prochains anniversaires',
 			'home.noBirthdays' => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.',
 			'home.greetingAnonymous' => 'Bonjour',
 			'home.title' => 'Qui veux-tu gâter ?',
 			'home.birthdayOf' => ({required Object name}) => 'Anniversaire de ${name}',
-			'home.myBirthday' => 'Ton anniversaire',
-			'home.myBirthdayHint' => 'Pense à compléter tes souhaits',
 			'home.inMonths' => ({required Object n}) => 'Dans ${n} mois',
 			'home.availableNone' => 'Aucune idée pour l\'instant',
 			'home.availableOne' => '1 idée disponible',
@@ -2772,6 +2851,47 @@ extension on Translations {
 			'home.orPasteHere' => 'ou colle-le ici',
 			'home.linkFieldHint' => 'https://…',
 			'home.kContinue' => 'Continuer',
+			'home.heroNow' => ({required Object name}) => 'C\'est l\'anniversaire de ${name}',
+			'home.heroDate' => ({required Object when, required Object date}) => '${when}, ${date}',
+			'home.reservedToBuy' => 'Tu as réservé un cadeau, pense à l\'acheter.',
+			'home.reservedToWrap' => 'Tu as réservé un cadeau, pense à l\'emballer.',
+			'home.seeList' => 'Voir sa liste',
+			'home.christmasIn' => ({required Object n}) => 'Noël dans ${n} jours',
+			'home.christmasTomorrow' => 'Noël, c\'est demain',
+			'home.christmasToday' => 'Joyeux Noël !',
+			'home.christmasDate' => '25 déc.',
+			'home.christmasCoveredOne' => ({required Object covered, required Object total}) => '${covered} personne sur ${total} a son cadeau',
+			'home.christmasCoveredMany' => ({required Object covered, required Object total}) => '${covered} personnes sur ${total} ont leur cadeau',
+			'home.noIdeaTitle' => ({required Object name}) => '${name} n\'a aucune idée',
+			'home.noIdeaHint' => 'Note la première',
+			'home.add' => 'Ajouter',
+			'home.reservationCountOne' => '1 réservation',
+			'home.reservationCountMany' => ({required Object n}) => '${n} réservations',
+			'home.reservationCountNone' => '0 réservation',
+			'home.toBuy' => 'À acheter',
+			'home.allBought' => 'Tout est acheté',
+			'home.nothingReserved' => 'Rien pour l\'instant',
+			'home.wishCountOne' => '1 souhait',
+			'home.wishCountMany' => ({required Object n}) => '${n} souhaits',
+			'home.wishCountNone' => '0 souhait',
+			'home.toComplete' => 'À compléter',
+			'home.myList' => 'Voir ma liste',
+			'home.freeIdeasOne' => '1 idée libre',
+			'home.freeIdeasMany' => ({required Object n}) => '${n} idées libres',
+			'home.giftReserved' => 'Cadeau réservé',
+			'home.familyTitle' => 'Dans la famille',
+			'home.activityReserved' => ({required Object name}) => 'a réservé une idée pour ${name}',
+			'home.activityWishesOne' => 'a ajouté 1 souhait à sa liste',
+			'home.activityWishesMany' => ({required Object n}) => 'a ajouté ${n} souhaits à sa liste',
+			'home.activityIdeaOne' => ({required Object name}) => 'a ajouté une idée pour ${name}',
+			'home.activityIdeasMany' => ({required Object n, required Object name}) => 'a ajouté ${n} idées pour ${name}',
+			'home.agoNow' => 'À l\'instant',
+			'home.agoMinutes' => ({required Object n}) => 'Il y a ${n} min',
+			'home.agoHours' => ({required Object n}) => 'Il y a ${n} h',
+			'home.agoYesterday' => 'Hier',
+			'home.agoDays' => ({required Object n}) => 'Il y a ${n} jours',
+			'home.freeIdeasNone' => 'Aucune idée libre',
+			'home.familyEmpty' => 'Rien de nouveau dans la famille ces 30 derniers jours.',
 			'myProfile.title' => 'Mon profil',
 			'myProfile.changePhoto' => 'Changer la photo',
 			'myProfile.addPhoto' => 'Ajouter une photo',
@@ -2828,6 +2948,8 @@ extension on Translations {
 			'notificationsSetup.title' => 'Ne rate aucun anniversaire',
 			'notificationsSetup.subtitle' => 'Active les notifications pour être prévenu au bon moment.',
 			'notificationsSetup.birthdayTitle' => 'Un anniversaire approche',
+			_ => null,
+		} ?? switch (path) {
 			'notificationsSetup.birthdayBody' => 'Un mois avant, pour trouver le bon cadeau',
 			'notificationsSetup.reservedTitle' => 'Un cadeau est réservé',
 			'notificationsSetup.reservedBody' => 'Pour ne jamais offrir la même chose',
@@ -2858,8 +2980,6 @@ extension on Translations {
 			'person.occasionChristmas' => 'Noël',
 			'person.occasionOther' => 'Autre',
 			'person.theirWish' => 'Son souhait',
-			_ => null,
-		} ?? switch (path) {
 			'person.myWish' => 'Mon souhait',
 			'person.myIdea' => 'Ton idée',
 			'person.ideaOf' => ({required Object name}) => 'Idée de ${name}',

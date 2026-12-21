@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
@@ -7,7 +7,7 @@ import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/home/presentation/model/upcoming_birthday.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.dart';
-import 'package:memory_gifts/features/home/presentation/widgets/days_chip.dart';
+import 'package:memory_gifts/features/home/presentation/widgets/upcoming_ideas_chip.dart';
 import 'package:memory_gifts/features/person/presentation/person_page_route.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
@@ -16,26 +16,21 @@ class UpcomingBirthdayCard extends StatelessWidget {
     super.key,
     required this.birthday,
     required this.user,
-    required this.isNext,
     required this.colors,
   });
 
   final UpcomingBirthday birthday;
   final AppUser user;
-  final bool isNext;
   final (Color, Color) colors;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 156,
+    width: 168,
     child: Material(
-      color: AppColors.white,
+      color: colors.$1,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.cardBorder,
-        side: BorderSide(
-          color: isNext ? AppColors.violet600 : AppColors.violet100,
-          width: isNext ? 2 : 1.5,
-        ),
+        side: BorderSide(color: colors.$2.withValues(alpha: 0.18), width: 1.5),
       ),
       child: InkWell(
         borderRadius: AppRadius.cardBorder,
@@ -44,22 +39,23 @@ class UpcomingBirthdayCard extends StatelessWidget {
           PersonPageRoute(person: birthday.person, user: user),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.m - 2),
+          padding: const EdgeInsets.all(AppSpacing.m + 2),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               PersonAvatar(
                 initial: birthday.person.initial,
                 photoUrl: birthday.person.photoUrl,
-                background: colors.$1,
+                size: 52,
+                background: AppColors.white,
                 foreground: colors.$2,
               ),
               const SizedBox(height: AppSpacing.m - 4),
               Text(
-                birthday.isMe ? t.home.me : birthday.person.displayName,
+                birthday.person.displayName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypo.itemTitle.copyWith(fontSize: 17),
+                style: AppTypo.sectionTitle.copyWith(fontSize: 20),
               ),
               ...birthday.person.birthday.match(
                 () => const <Widget>[],
@@ -70,26 +66,16 @@ class UpcomingBirthdayCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.s + 2),
-              DaysChip(
-                label: daysLeftLabel(birthday.daysLeft),
-                background: isNext
-                    ? AppColors.apricotLight
-                    : AppColors.violet100,
-                foreground: isNext
-                    ? AppColors.apricotDark
-                    : AppColors.violet700,
+              Text(
+                daysLeftLabel(birthday.daysLeft),
+                style: GoogleFonts.inter(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: colors.$2,
+                ),
               ),
-              ...birthday.availableIdeas.match(
-                () => const <Widget>[],
-                (count) => [
-                  const SizedBox(height: AppSpacing.s + 2),
-                  Text(
-                    shortIdeasLabel(count),
-                    style: AppTypo.body.copyWith(fontSize: 15),
-                  ),
-                ],
-              ),
+              const Spacer(),
+              UpcomingIdeasChip(birthday: birthday, color: colors.$2),
             ],
           ),
         ),
