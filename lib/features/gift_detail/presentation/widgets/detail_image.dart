@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
-import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/skeleton/image_bone.dart';
 
 class DetailImage extends StatelessWidget {
@@ -22,17 +21,16 @@ class DetailImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => isLoading
-      ? ClipRRect(borderRadius: AppRadius.fieldBorder, child: const ImageBone())
+      ? const ImageBone()
       : imageUrl.match(
           () => _placeholder,
-          (url) => ClipRRect(
-            borderRadius: AppRadius.fieldBorder,
-            child: CachedNetworkImage(
-              imageUrl: url,
-              fit: BoxFit.contain,
-              placeholder: (_, _) => const ImageBone(),
-              errorWidget: (_, _, _) => _placeholder,
-            ),
+          (url) => CachedNetworkImage(
+            imageUrl: url,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            placeholder: (_, _) => const ImageBone(),
+            errorWidget: (_, _, _) => _placeholder,
           ),
         );
 }

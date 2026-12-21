@@ -15,6 +15,8 @@ class DetailHeader extends StatelessWidget {
     this.isLoading = false,
   });
 
+  static const double _imageHeight = 300;
+
   final Option<String> imageUrl;
   final Option<VoidCallback> onMore;
   final bool isLoading;
@@ -22,46 +24,47 @@ class DetailHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background = Theme.of(context).scaffoldBackgroundColor;
-    return ColoredBox(
-      color: AppColors.violet100,
-      child: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, 0),
-              child: Row(
-                children: [
-                  DetailSquareButton(
-                    icon: LucideIcons.chevronLeft,
-                    tooltip: t.giftDetail.back,
-                    onTap: () => Navigator.of(context).pop(),
-                  ),
-                  const Spacer(),
-                  ...onMore.match(
-                    () => const <Widget>[],
-                    (open) => [
-                      DetailSquareButton(
-                        icon: LucideIcons.ellipsis,
-                        tooltip: t.giftDetail.more,
-                        onTap: open,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+    final top = MediaQuery.paddingOf(context).top;
+    return SizedBox(
+      height: top + _imageHeight,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: ColoredBox(
+              color: AppColors.violet100,
+              child: DetailImage(imageUrl: imageUrl, isLoading: isLoading),
             ),
-            SizedBox(
-              height: 190,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 40,
-                  vertical: AppSpacing.m,
+          ),
+          Positioned(
+            top: top + AppSpacing.s,
+            left: 20,
+            right: 20,
+            child: Row(
+              children: [
+                DetailSquareButton(
+                  icon: LucideIcons.chevronLeft,
+                  tooltip: t.giftDetail.back,
+                  onTap: () => Navigator.of(context).pop(),
                 ),
-                child: DetailImage(imageUrl: imageUrl, isLoading: isLoading),
-              ),
+                const Spacer(),
+                ...onMore.match(
+                  () => const <Widget>[],
+                  (open) => [
+                    DetailSquareButton(
+                      icon: LucideIcons.ellipsis,
+                      tooltip: t.giftDetail.more,
+                      onTap: open,
+                    ),
+                  ],
+                ),
+              ],
             ),
-            Container(
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: -1,
+            child: Container(
               height: AppRadius.hero,
               decoration: BoxDecoration(
                 color: background,
@@ -70,8 +73,8 @@ class DetailHeader extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
