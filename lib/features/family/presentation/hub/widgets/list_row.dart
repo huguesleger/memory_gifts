@@ -12,6 +12,7 @@ class ListRow extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.subtitle = const None(),
+    this.detail = const None(),
     this.trailing = const None(),
     this.titleColor = AppColors.ink,
     this.hasChevron = true,
@@ -21,6 +22,7 @@ class ListRow extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
   final Option<String> subtitle;
+  final Option<String> detail;
   final Option<String> trailing;
   final Color titleColor;
   final bool hasChevron;
@@ -46,18 +48,17 @@ class ListRow extends StatelessWidget {
                     color: titleColor,
                   ),
                 ),
-                ...subtitle.match(
-                  () => const <Widget>[],
-                  (text) => [
-                    Text(
-                      text,
-                      style: GoogleFonts.inter(
-                        fontSize: 14.5,
-                        color: AppColors.ink2,
-                      ),
+                for (final text in [
+                  ...subtitle.match(() => const <String>[], (v) => [v]),
+                  ...detail.match(() => const <String>[], (v) => [v]),
+                ])
+                  Text(
+                    text,
+                    style: GoogleFonts.inter(
+                      fontSize: 14.5,
+                      color: AppColors.ink2,
                     ),
-                  ],
-                ),
+                  ),
               ],
             ),
           ),

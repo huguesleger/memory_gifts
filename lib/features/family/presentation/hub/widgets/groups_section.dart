@@ -5,6 +5,7 @@ import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/core/util/navigation/app_navigator.dart';
 import 'package:memory_gifts/features/family/presentation/group_detail/group_detail_page_route.dart';
 import 'package:memory_gifts/features/family/presentation/hub/model/family_overview.dart';
+import 'package:memory_gifts/features/family/presentation/hub/widgets/admin_badge.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/group_card.dart';
 
 class GroupsSection extends StatelessWidget {
@@ -25,18 +26,32 @@ class GroupsSection extends StatelessWidget {
             style: AppTypo.body.copyWith(fontSize: 15),
           ),
         ),
-      for (final summary in groups)
+      for (final summary in groups) ...[
         Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.m - 4),
-          child: GroupCard(
-            summary: summary,
-            uid: uid,
-            onTap: () => pushPage(
-              context,
-              GroupDetailPageRoute(groupId: summary.group.id, uid: uid),
-            ),
+          padding: const EdgeInsets.only(
+            left: AppSpacing.xs,
+            bottom: AppSpacing.m - 4,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(summary.group.name, style: AppTypo.sectionTitle),
+              if (summary.group.isAdmin(uid)) ...[
+                const SizedBox(height: AppSpacing.s),
+                const AdminBadge(),
+              ],
+            ],
           ),
         ),
+        GroupCard(
+          summary: summary,
+          onTap: () => pushPage(
+            context,
+            GroupDetailPageRoute(groupId: summary.group.id, uid: uid),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.l),
+      ],
     ],
   );
 }

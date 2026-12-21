@@ -9,21 +9,27 @@ class SquareIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onTap,
     this.showBadge = false,
+    this.background = AppColors.white,
+    this.foreground = AppColors.ink,
+    this.border = AppColors.violet100,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
   final bool showBadge;
+  final Color background;
+  final Color foreground;
+  final Color border;
 
   @override
   Widget build(BuildContext context) => Tooltip(
     message: tooltip,
     child: Material(
-      color: AppColors.white,
+      color: background,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.fieldBorder,
-        side: const BorderSide(color: AppColors.violet100, width: 1.5),
+        side: BorderSide(color: border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: AppRadius.fieldBorder,
@@ -33,7 +39,7 @@ class SquareIconButton extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Icon(icon, color: AppColors.ink),
+              Icon(icon, color: foreground),
               if (showBadge)
                 const Positioned(
                   top: 13,

@@ -9,7 +9,6 @@ import 'package:memory_gifts/features/family/presentation/hub/model/family_overv
 import 'package:memory_gifts/features/family/presentation/hub/widgets/list_row.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/family_texts.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/check_list_card.dart';
-import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.dart';
 
 class ChildrenCard extends StatelessWidget {
   const ChildrenCard({
@@ -42,20 +41,13 @@ class ChildrenCard extends StatelessWidget {
             foreground: PersonAvatar.palette[(index + 2) % 4].$2,
           ),
           title: summary.child.displayName,
-          subtitle: Some(_details(summary)),
+          subtitle: Some(childBirthdayLine(summary.child, DateTime.now())),
+          detail: Some(_details(summary)),
           onTap: () => onOpen(summary),
         ),
       Skeleton.keep(
         child: ListRow(
-          leading: Container(
-            width: 48,
-            height: 48,
-            decoration: const BoxDecoration(
-              color: AppColors.violet100,
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(LucideIcons.plus, color: AppColors.violet600),
-          ),
+          leading: const Icon(LucideIcons.plus, color: AppColors.violet600),
           title: t.family.addChild,
           titleColor: AppColors.violet600,
           hasChevron: false,
@@ -66,10 +58,6 @@ class ChildrenCard extends StatelessWidget {
   );
 
   String _details(ChildSummary summary) => [
-    ...summary.child.birthday.match(
-      () => const <String>[],
-      (birthday) => [birthdayDateLabel(birthday)],
-    ),
     if (summary.otherParents.isNotEmpty)
       t.family.childWith(
         name: summary.otherParents.map((p) => p.displayName).join(', '),

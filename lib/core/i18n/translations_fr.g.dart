@@ -250,17 +250,16 @@ class Translations$family$fr {
 
 	// Translations
 
-	/// fr: 'Ma famille'
-	String get title => 'Ma famille';
+	/// fr: 'Groupes'
+	String get title => 'Groupes';
 
-	/// fr: 'Mon profil'
-	String get myProfile => 'Mon profil';
+	/// fr: 'Anniversaire le ${date}'
+	String birthdayLine({required Object date}) => 'Anniversaire le ${date}';
 
-	/// fr: '${date} · Mon profil'
-	String profileLine({required Object date}) => '${date} · Mon profil';
+	/// fr: 'Modifier mon profil'
+	String get editProfile => 'Modifier mon profil';
 
-	/// fr: 'Mes groupes'
-	String get groupsTitle => 'Mes groupes';
+	late final Translations$family$usefulInfo$fr usefulInfo = Translations$family$usefulInfo$fr.internal(_root);
 
 	/// fr: '1 membre'
 	String get membersOne => '1 membre';
@@ -271,8 +270,14 @@ class Translations$family$fr {
 	/// fr: 'Administrateur'
 	String get roleAdmin => 'Administrateur';
 
-	/// fr: 'Membre'
-	String get roleMember => 'Membre';
+	/// fr: 'Code d'invitation'
+	String get inviteCode => 'Code d\'invitation';
+
+	/// fr: 'Inviter'
+	String get invite => 'Inviter';
+
+	/// fr: 'Ouvrir le groupe ${name}'
+	String openGroup({required Object name}) => 'Ouvrir le groupe ${name}';
 
 	/// fr: 'Copier le code ${code}'
 	String copyCode({required Object code}) => 'Copier le code ${code}';
@@ -282,6 +287,9 @@ class Translations$family$fr {
 
 	/// fr: 'Rejoindre ou créer un groupe'
 	String get joinOrCreate => 'Rejoindre ou créer un groupe';
+
+	/// fr: 'Rejoindre ou créer un autre groupe'
+	String get joinOrCreateAnother => 'Rejoindre ou créer un autre groupe';
 
 	/// fr: 'Créer un groupe'
 	String get createGroup => 'Créer un groupe';
@@ -298,8 +306,11 @@ class Translations$family$fr {
 	/// fr: 'Tu ne fais partie d'aucun groupe pour l'instant.'
 	String get noGroups => 'Tu ne fais partie d\'aucun groupe pour l\'instant.';
 
-	/// fr: 'Mes enfants'
-	String get childrenTitle => 'Mes enfants';
+	/// fr: 'Enfants que tu gères'
+	String get childrenTitle => 'Enfants que tu gères';
+
+	/// fr: '${age}, anniversaire le ${date}'
+	String childAge({required Object age, required Object date}) => '${age}, anniversaire le ${date}';
 
 	/// fr: 'avec ${name}'
 	String childWith({required Object name}) => 'avec ${name}';
@@ -313,8 +324,14 @@ class Translations$family$fr {
 	/// fr: 'Ajouter un enfant'
 	String get addChild => 'Ajouter un enfant';
 
-	/// fr: 'Paramètres'
-	String get settingsTitle => 'Paramètres';
+	/// fr: 'Réglages'
+	String get settingsTitle => 'Réglages';
+
+	/// fr: 'À propos'
+	String get about => 'À propos';
+
+	/// fr: 'Version ${version}'
+	String version({required Object version}) => 'Version ${version}';
 
 	/// fr: 'Notifications'
 	String get notifications => 'Notifications';
@@ -1707,6 +1724,42 @@ class Translations$common$errorPage$fr {
 	String get back => 'Retour';
 }
 
+// Path: family.usefulInfo
+class Translations$family$usefulInfo$fr {
+	Translations$family$usefulInfo$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mes infos utiles'
+	String get title => 'Mes infos utiles';
+
+	/// fr: '${n} sur ${total}'
+	String progress({required Object n, required Object total}) => '${n} sur ${total}';
+
+	/// fr: 'Il manque tes tailles'
+	String get missingSizes => 'Il manque tes tailles';
+
+	/// fr: 'Il manque tes couleurs préférées'
+	String get missingColors => 'Il manque tes couleurs préférées';
+
+	/// fr: 'Il manque tes allergies'
+	String get missingAllergies => 'Il manque tes allergies';
+
+	/// fr: 'Il manque ce que tu as déjà'
+	String get missingOwned => 'Il manque ce que tu as déjà';
+
+	/// fr: 'Tout est rempli'
+	String get complete => 'Tout est rempli';
+
+	/// fr: 'Compléter'
+	String get fill => 'Compléter';
+
+	/// fr: 'Modifier'
+	String get edit => 'Modifier';
+}
+
 // Path: family.group
 class Translations$family$group$fr {
 	Translations$family$group$fr.internal(this._root);
@@ -2355,28 +2408,42 @@ extension on Translations {
 			'common.errorPage.retry' => 'Réessayer',
 			'common.errorPage.reconnect' => 'Se reconnecter',
 			'common.errorPage.back' => 'Retour',
-			'family.title' => 'Ma famille',
-			'family.myProfile' => 'Mon profil',
-			'family.profileLine' => ({required Object date}) => '${date} · Mon profil',
-			'family.groupsTitle' => 'Mes groupes',
+			'family.title' => 'Groupes',
+			'family.birthdayLine' => ({required Object date}) => 'Anniversaire le ${date}',
+			'family.editProfile' => 'Modifier mon profil',
+			'family.usefulInfo.title' => 'Mes infos utiles',
+			'family.usefulInfo.progress' => ({required Object n, required Object total}) => '${n} sur ${total}',
+			'family.usefulInfo.missingSizes' => 'Il manque tes tailles',
+			'family.usefulInfo.missingColors' => 'Il manque tes couleurs préférées',
+			'family.usefulInfo.missingAllergies' => 'Il manque tes allergies',
+			'family.usefulInfo.missingOwned' => 'Il manque ce que tu as déjà',
+			'family.usefulInfo.complete' => 'Tout est rempli',
+			'family.usefulInfo.fill' => 'Compléter',
+			'family.usefulInfo.edit' => 'Modifier',
 			'family.membersOne' => '1 membre',
 			'family.membersMany' => ({required Object n}) => '${n} membres',
 			'family.roleAdmin' => 'Administrateur',
-			'family.roleMember' => 'Membre',
+			'family.inviteCode' => 'Code d\'invitation',
+			'family.invite' => 'Inviter',
+			'family.openGroup' => ({required Object name}) => 'Ouvrir le groupe ${name}',
 			'family.copyCode' => ({required Object code}) => 'Copier le code ${code}',
 			'family.codeCopied' => 'Code copié',
 			'family.joinOrCreate' => 'Rejoindre ou créer un groupe',
+			'family.joinOrCreateAnother' => 'Rejoindre ou créer un autre groupe',
 			'family.createGroup' => 'Créer un groupe',
 			'family.createGroupHint' => 'Tu deviens administrateur et tu partages le code.',
 			'family.joinGroup' => 'Rejoindre avec un code',
 			'family.joinGroupHint' => 'Un proche t\'a donné un code à 6 caractères.',
 			'family.noGroups' => 'Tu ne fais partie d\'aucun groupe pour l\'instant.',
-			'family.childrenTitle' => 'Mes enfants',
+			'family.childrenTitle' => 'Enfants que tu gères',
+			'family.childAge' => ({required Object age, required Object date}) => '${age}, anniversaire le ${date}',
 			'family.childWith' => ({required Object name}) => 'avec ${name}',
 			'family.groupsOne' => '1 groupe',
 			'family.groupsMany' => ({required Object n}) => '${n} groupes',
 			'family.addChild' => 'Ajouter un enfant',
-			'family.settingsTitle' => 'Paramètres',
+			'family.settingsTitle' => 'Réglages',
+			'family.about' => 'À propos',
+			'family.version' => ({required Object version}) => 'Version ${version}',
 			'family.notifications' => 'Notifications',
 			'family.activeNone' => 'Aucune active',
 			'family.activeOne' => '1 active',
@@ -2740,6 +2807,8 @@ extension on Translations {
 			'person.addFor' => ({required Object name}) => 'Ajouter une idée pour ${name}',
 			'person.addWish' => 'Ajouter un souhait',
 			'person.dayOne' => 'jour',
+			_ => null,
+		} ?? switch (path) {
 			'person.dayMany' => 'jours',
 			'person.reservedSummary' => ({required Object reserved, required Object gifts, required Object total, required Object ideas}) => '${reserved} ${gifts} sur ${total} ${ideas}',
 			'person.giftOne' => 'cadeau réservé',
@@ -2754,8 +2823,6 @@ extension on Translations {
 			'person.mine' => 'Tes proches voient tes souhaits, mais qui les offre reste une surprise',
 			'person.ideasFor' => ({required Object name}) => 'Idées pour ${name}',
 			'person.note' => 'Note',
-			_ => null,
-		} ?? switch (path) {
 			'profileSetup.step' => 'Ton profil',
 			'profileSetup.title' => ({required Object name}) => 'Ravi de te rencontrer, ${name} !',
 			'profileSetup.titleAnonymous' => 'Ravi de te rencontrer !',

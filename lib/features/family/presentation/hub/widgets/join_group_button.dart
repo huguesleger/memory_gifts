@@ -7,9 +7,14 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/dashed/dashed_border_painter.dart';
 
 class JoinGroupButton extends StatelessWidget {
-  const JoinGroupButton({super.key, required this.onTap});
+  const JoinGroupButton({
+    super.key,
+    required this.onTap,
+    this.hasGroups = false,
+  });
 
   final VoidCallback onTap;
+  final bool hasGroups;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
@@ -35,7 +40,9 @@ class JoinGroupButton extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.s),
               Text(
-                t.family.joinOrCreate,
+                hasGroups
+                    ? t.family.joinOrCreateAnother
+                    : t.family.joinOrCreate,
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,

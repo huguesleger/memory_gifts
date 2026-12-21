@@ -3,6 +3,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/features/family/presentation/hub/widgets/about_row.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/icon_square.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/list_row.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/family_texts.dart';
@@ -33,6 +34,7 @@ class SettingsCard extends StatelessWidget {
         trailing: Some(activeLabel(activeNotifications)),
         onTap: onNotifications,
       ),
+      const AboutRow(),
       ListRow(
         leading: const IconSquare(
           icon: LucideIcons.logOut,
