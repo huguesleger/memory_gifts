@@ -13,18 +13,7 @@ class StatusStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final steps = t.giftDetail.steps;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s,
-        20,
-        AppSpacing.s,
-        AppSpacing.m,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: AppRadius.cardBorder,
-        border: Border.all(color: AppColors.violet100, width: 1.5),
-      ),
+    return SizedBox(
       child: Row(
         children: [
           for (final (index, label) in steps.indexed)

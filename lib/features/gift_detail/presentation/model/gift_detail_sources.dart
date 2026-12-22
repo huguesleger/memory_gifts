@@ -70,6 +70,7 @@ class GiftDetailSources {
         isAuthor: gift.authorId == uid,
         authorName: name(gift.authorId),
         recipientName: name(gift.recipientId),
+        recipientPhoto: person(gift.recipientId).flatMap((p) => p.photoUrl),
         occasionDate: gift.occasion.flatMap(
           (occasion) => nextOccasionDate(
             occasion: occasion,

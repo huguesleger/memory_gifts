@@ -32,6 +32,10 @@ class StepMarker extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isReached ? AppColors.violet600 : AppColors.white,
+        boxShadow: [
+          if (state is StepCurrent)
+            const BoxShadow(color: AppColors.violet100, spreadRadius: 5),
+        ],
         border: Border.all(
           color: isReached
               ? AppColors.violet600

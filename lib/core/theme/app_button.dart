@@ -122,6 +122,15 @@ class AppButton extends StatelessWidget {
     onPressed: onPressed,
   );
 
+  factory AppButton.ghost({
+    required String label,
+    required Option<VoidCallback> onPressed,
+  }) => AppButton._(
+    variant: const AppButtonGhost(),
+    label: label,
+    onPressed: onPressed,
+  );
+
   factory AppButton.ghostLight({
     required String label,
     required Option<VoidCallback> onPressed,

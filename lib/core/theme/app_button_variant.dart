@@ -30,7 +30,7 @@ sealed class AppButtonVariant {
     AppButtonOutlineAccent() ||
     AppButtonOutlineDanger() ||
     AppButtonLight() => AppColors.white,
-    AppButtonOutlineLight() => Colors.transparent,
+    AppButtonOutlineLight() || AppButtonGhost() => Colors.transparent,
     AppButtonGhostLight() => AppColors.white.withValues(alpha: 0.14),
   };
 
@@ -41,6 +41,7 @@ sealed class AppButtonVariant {
     AppButtonGhostLight() => AppColors.white,
     AppButtonTonal() || AppButtonLight() => AppColors.violet700,
     AppButtonOutline() => AppColors.ink,
+    AppButtonGhost() => AppColors.ink2,
     AppButtonOutlineAccent() => AppColors.violet600,
     AppButtonOutlineDanger() => AppColors.error,
   };
@@ -54,6 +55,7 @@ sealed class AppButtonVariant {
     AppButtonDanger() ||
     AppButtonTonal() ||
     AppButtonLight() ||
+    AppButtonGhost() ||
     AppButtonGhostLight() => const None(),
   };
 
@@ -66,6 +68,7 @@ sealed class AppButtonVariant {
     AppButtonOutlineDanger() ||
     AppButtonLight() ||
     AppButtonOutlineLight() ||
+    AppButtonGhost() ||
     AppButtonGhostLight() => background.withValues(alpha: 0.6),
   };
 
@@ -77,6 +80,7 @@ sealed class AppButtonVariant {
     AppButtonOutlineDanger() ||
     AppButtonLight() ||
     AppButtonOutlineLight() ||
+    AppButtonGhost() ||
     AppButtonGhostLight() => foreground.withValues(alpha: 0.5),
   };
 }
@@ -115,4 +119,8 @@ class AppButtonOutlineLight extends AppButtonVariant {
 
 class AppButtonGhostLight extends AppButtonVariant {
   const AppButtonGhostLight();
+}
+
+class AppButtonGhost extends AppButtonVariant {
+  const AppButtonGhost();
 }

@@ -22,7 +22,7 @@ class VisibilityLine extends StatelessWidget {
           child: Icon(
             view.gift.isWish ? LucideIcons.eye : LucideIcons.lock,
             size: 18,
-            color: AppColors.violet600,
+            color: AppColors.ink2,
           ),
         ),
         const SizedBox(width: AppSpacing.m - 4),

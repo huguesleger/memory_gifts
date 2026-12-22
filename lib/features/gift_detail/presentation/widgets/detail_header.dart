@@ -12,6 +12,7 @@ class DetailHeader extends StatelessWidget {
     super.key,
     required this.imageUrl,
     required this.onMore,
+    required this.colors,
     this.isLoading = false,
   });
 
@@ -19,20 +20,30 @@ class DetailHeader extends StatelessWidget {
 
   final Option<String> imageUrl;
   final Option<VoidCallback> onMore;
+  final (Color, Color) colors;
   final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
-    final background = Theme.of(context).scaffoldBackgroundColor;
     final top = MediaQuery.paddingOf(context).top;
     return SizedBox(
       height: top + _imageHeight,
       child: Stack(
         children: [
           Positioned.fill(
-            child: ColoredBox(
-              color: AppColors.violet100,
-              child: DetailImage(imageUrl: imageUrl, isLoading: isLoading),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [colors.$1, AppColors.violet50],
+                ),
+              ),
+              child: DetailImage(
+                imageUrl: imageUrl,
+                isLoading: isLoading,
+                color: colors.$2,
+              ),
             ),
           ),
           Positioned(
@@ -67,7 +78,7 @@ class DetailHeader extends StatelessWidget {
             child: Container(
               height: AppRadius.hero,
               decoration: BoxDecoration(
-                color: background,
+                color: AppColors.violet50,
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(AppRadius.hero),
                 ),

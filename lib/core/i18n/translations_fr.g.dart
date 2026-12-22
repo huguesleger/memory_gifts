@@ -433,14 +433,14 @@ class Translations$giftDetail$fr {
 	/// fr: 'Réservé par toi'
 	String get reservedByMe => 'Réservé par toi';
 
-	/// fr: 'Réservé par $name'
-	String reservedBy({required Object name}) => 'Réservé par ${name}';
+	/// fr: 'Réservé par $name.'
+	String reservedBy({required Object name}) => 'Réservé par ${name}.';
 
 	/// fr: 'Acheté par toi'
 	String get boughtByMe => 'Acheté par toi';
 
-	/// fr: 'Acheté par $name'
-	String boughtBy({required Object name}) => 'Acheté par ${name}';
+	/// fr: 'Acheté par $name.'
+	String boughtBy({required Object name}) => 'Acheté par ${name}.';
 
 	/// fr: 'Offert'
 	String get given => 'Offert';
@@ -460,26 +460,8 @@ class Translations$giftDetail$fr {
 	/// fr: 'Souhait de $name'
 	String wishOf({required Object name}) => 'Souhait de ${name}';
 
-	/// fr: 'pour $name'
-	String forName({required Object name}) => 'pour ${name}';
-
-	/// fr: 'Anniversaire'
-	String get birthday => 'Anniversaire';
-
-	/// fr: 'Noël'
-	String get christmas => 'Noël';
-
-	/// fr: 'Autre occasion'
-	String get other => 'Autre occasion';
-
-	/// fr: 'Réservé le $date · tes proches sont prévenus'
-	String reservedOn({required Object date}) => 'Réservé le ${date} · tes proches sont prévenus';
-
-	/// fr: 'Réservé · tes proches sont prévenus'
-	String get reservedNow => 'Réservé · tes proches sont prévenus';
-
-	/// fr: 'Passera en « Offert » après le $date'
-	String givenAfter({required Object date}) => 'Passera en « Offert » après le ${date}';
+	/// fr: 'Acheté. Il passera en « Offert » après le $date.'
+	String givenAfter({required Object date}) => 'Acheté. Il passera en « Offert » après le ${date}.';
 
 	/// fr: 'Voir sur $site'
 	String seeOn({required Object site}) => 'Voir sur ${site}';
@@ -497,17 +479,17 @@ class Translations$giftDetail$fr {
 		'Offert',
 	];
 
-	/// fr: 'Secret pour $name · visible par $groups'
-	String secretGroups({required Object name, required Object groups}) => 'Secret pour ${name} · visible par ${groups}';
+	/// fr: 'Secret pour $name, visible par $groups.'
+	String secretGroups({required Object name, required Object groups}) => 'Secret pour ${name}, visible par ${groups}.';
 
-	/// fr: 'Secret pour $name · partagé en privé'
-	String secretPrivate({required Object name}) => 'Secret pour ${name} · partagé en privé';
+	/// fr: 'Secret pour $name, partagé en privé.'
+	String secretPrivate({required Object name}) => 'Secret pour ${name}, partagé en privé.';
 
-	/// fr: 'Visible par $groups'
-	String wishGroups({required Object groups}) => 'Visible par ${groups}';
+	/// fr: 'Visible par $groups.'
+	String wishGroups({required Object groups}) => 'Visible par ${groups}.';
 
-	/// fr: 'Partagé en privé'
-	String get wishPrivate => 'Partagé en privé';
+	/// fr: 'Partagé en privé.'
+	String get wishPrivate => 'Partagé en privé.';
 
 	/// fr: 'et'
 	String get and => 'et';
@@ -565,6 +547,42 @@ class Translations$giftDetail$fr {
 		'nov.',
 		'déc.',
 	];
+
+	/// fr: 'Pour $name'
+	String forPerson({required Object name}) => 'Pour ${name}';
+
+	/// fr: 'Pour toi'
+	String get forYou => 'Pour toi';
+
+	/// fr: 'anniversaire le $date'
+	String birthdayOn({required Object date}) => 'anniversaire le ${date}';
+
+	/// fr: 'anniversaire'
+	String get birthdayOccasion => 'anniversaire';
+
+	/// fr: 'Noël, le $date'
+	String christmasOn({required Object date}) => 'Noël, le ${date}';
+
+	/// fr: 'Noël'
+	String get christmasOccasion => 'Noël';
+
+	/// fr: 'autre occasion'
+	String get otherOccasion => 'autre occasion';
+
+	/// fr: 'Tu l'as réservé le $date, la famille est prévenue.'
+	String reservedMessage({required Object date}) => 'Tu l\'as réservé le ${date}, la famille est prévenue.';
+
+	/// fr: 'Tu l'as réservé, la famille est prévenue.'
+	String get reservedNowMessage => 'Tu l\'as réservé, la famille est prévenue.';
+
+	/// fr: 'Il a été offert.'
+	String get givenMessage => 'Il a été offert.';
+
+	/// fr: 'Ta note'
+	String get yourNote => 'Ta note';
+
+	/// fr: 'Note de $name'
+	String noteOf({required Object name}) => 'Note de ${name}';
 }
 
 // Path: giftForm
@@ -2876,22 +2894,16 @@ extension on Translations {
 			'giftDetail.more' => 'Plus d\'options',
 			'giftDetail.available' => 'Disponible',
 			'giftDetail.reservedByMe' => 'Réservé par toi',
-			'giftDetail.reservedBy' => ({required Object name}) => 'Réservé par ${name}',
+			'giftDetail.reservedBy' => ({required Object name}) => 'Réservé par ${name}.',
 			'giftDetail.boughtByMe' => 'Acheté par toi',
-			'giftDetail.boughtBy' => ({required Object name}) => 'Acheté par ${name}',
+			'giftDetail.boughtBy' => ({required Object name}) => 'Acheté par ${name}.',
 			'giftDetail.given' => 'Offert',
 			'giftDetail.someone' => 'quelqu\'un',
 			'giftDetail.yourIdea' => 'Ton idée',
 			'giftDetail.ideaOf' => ({required Object name}) => 'Idée de ${name}',
 			'giftDetail.yourWish' => 'Ton souhait',
 			'giftDetail.wishOf' => ({required Object name}) => 'Souhait de ${name}',
-			'giftDetail.forName' => ({required Object name}) => 'pour ${name}',
-			'giftDetail.birthday' => 'Anniversaire',
-			'giftDetail.christmas' => 'Noël',
-			'giftDetail.other' => 'Autre occasion',
-			'giftDetail.reservedOn' => ({required Object date}) => 'Réservé le ${date} · tes proches sont prévenus',
-			'giftDetail.reservedNow' => 'Réservé · tes proches sont prévenus',
-			'giftDetail.givenAfter' => ({required Object date}) => 'Passera en « Offert » après le ${date}',
+			'giftDetail.givenAfter' => ({required Object date}) => 'Acheté. Il passera en « Offert » après le ${date}.',
 			'giftDetail.seeOn' => ({required Object site}) => 'Voir sur ${site}',
 			'giftDetail.openLink' => 'Ouvrir le lien',
 			'giftDetail.linkError' => 'Impossible d\'ouvrir ce lien.',
@@ -2899,10 +2911,10 @@ extension on Translations {
 			'giftDetail.steps.1' => 'Réservé',
 			'giftDetail.steps.2' => 'Acheté',
 			'giftDetail.steps.3' => 'Offert',
-			'giftDetail.secretGroups' => ({required Object name, required Object groups}) => 'Secret pour ${name} · visible par ${groups}',
-			'giftDetail.secretPrivate' => ({required Object name}) => 'Secret pour ${name} · partagé en privé',
-			'giftDetail.wishGroups' => ({required Object groups}) => 'Visible par ${groups}',
-			'giftDetail.wishPrivate' => 'Partagé en privé',
+			'giftDetail.secretGroups' => ({required Object name, required Object groups}) => 'Secret pour ${name}, visible par ${groups}.',
+			'giftDetail.secretPrivate' => ({required Object name}) => 'Secret pour ${name}, partagé en privé.',
+			'giftDetail.wishGroups' => ({required Object groups}) => 'Visible par ${groups}.',
+			'giftDetail.wishPrivate' => 'Partagé en privé.',
 			'giftDetail.and' => 'et',
 			'giftDetail.take' => 'Je le prends',
 			'giftDetail.bought' => 'Je l\'ai acheté',
@@ -2929,6 +2941,18 @@ extension on Translations {
 			'giftDetail.monthsShort.9' => 'oct.',
 			'giftDetail.monthsShort.10' => 'nov.',
 			'giftDetail.monthsShort.11' => 'déc.',
+			'giftDetail.forPerson' => ({required Object name}) => 'Pour ${name}',
+			'giftDetail.forYou' => 'Pour toi',
+			'giftDetail.birthdayOn' => ({required Object date}) => 'anniversaire le ${date}',
+			'giftDetail.birthdayOccasion' => 'anniversaire',
+			'giftDetail.christmasOn' => ({required Object date}) => 'Noël, le ${date}',
+			'giftDetail.christmasOccasion' => 'Noël',
+			'giftDetail.otherOccasion' => 'autre occasion',
+			'giftDetail.reservedMessage' => ({required Object date}) => 'Tu l\'as réservé le ${date}, la famille est prévenue.',
+			'giftDetail.reservedNowMessage' => 'Tu l\'as réservé, la famille est prévenue.',
+			'giftDetail.givenMessage' => 'Il a été offert.',
+			'giftDetail.yourNote' => 'Ta note',
+			'giftDetail.noteOf' => ({required Object name}) => 'Note de ${name}',
 			'giftForm.back' => 'Retour',
 			'giftForm.newIdea' => 'Nouvelle idée',
 			'giftForm.newWish' => 'Nouveau souhait',
@@ -3122,14 +3146,14 @@ extension on Translations {
 			'home.familyEmpty' => 'Rien de nouveau dans la famille ces 30 derniers jours.',
 			'myProfile.title' => 'Mon profil',
 			'myProfile.photoTitle' => 'Photo de profil',
+			_ => null,
+		} ?? switch (path) {
 			'myProfile.takePhoto' => 'Prendre une photo',
 			'myProfile.gallery' => 'Choisir dans la galerie',
 			'myProfile.removePhoto' => 'Retirer la photo',
 			'myProfile.firstName' => 'Prénom',
 			'myProfile.firstNameHint' => 'Ton prénom',
 			'myProfile.nameRequired' => 'Ajoute ton prénom.',
-			_ => null,
-		} ?? switch (path) {
 			'myProfile.birthday' => 'Date d\'anniversaire',
 			'myProfile.reminder' => 'Ta famille reçoit un rappel 30 et 7 jours avant.',
 			'myProfile.email' => 'Email',

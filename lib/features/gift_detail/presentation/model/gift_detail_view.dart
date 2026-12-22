@@ -11,6 +11,7 @@ class GiftDetailView extends Equatable {
     required this.authorName,
     required this.recipientName,
     required this.occasionDate,
+    this.recipientPhoto = const None(),
     required this.groupNames,
   });
 
@@ -20,6 +21,7 @@ class GiftDetailView extends Equatable {
   final String authorName;
   final String recipientName;
   final Option<DateTime> occasionDate;
+  final Option<String> recipientPhoto;
   final List<String> groupNames;
 
   bool get canEdit =>
@@ -40,6 +42,7 @@ class GiftDetailView extends Equatable {
     authorName,
     recipientName,
     occasionDate,
+    recipientPhoto,
     groupNames,
   ];
 }
