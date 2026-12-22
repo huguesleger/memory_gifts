@@ -1,7 +1,5 @@
 {
   "title": "Mon profil",
-  "changePhoto": "Changer la photo",
-  "addPhoto": "Ajouter une photo",
   "photoTitle": "Photo de profil",
   "takePhoto": "Prendre une photo",
   "gallery": "Choisir dans la galerie",
@@ -12,9 +10,17 @@
   "birthday": "Date d'anniversaire",
   "reminder": "Ta famille reçoit un rappel 30 et 7 jours avant.",
   "email": "Email",
-  "readOnly": "Non modifiable",
-  "googleAccount": "Tu te connectes avec Google.",
-  "passwordAccount": "Tu te connectes avec ton email et ton mot de passe.",
   "save": "Enregistrer",
-  "saved": "Profil enregistré"
+  "saved": "Profil enregistré",
+  "accountTab": "Mon compte",
+  "infoTab": "Infos utiles",
+  "birthdayLine": "Anniversaire le $date",
+  "googleConnected": "Connecté avec Google",
+  "emailConnected": "Connecté avec ton email",
+  "familySees": "Ta famille voit ces infos pour choisir le bon cadeau.",
+  "sizesHint": "Écris comme tu veux : M, 38, 12 ans…",
+  "topValue": "haut $value",
+  "bottomValue": "bas $value",
+  "shoesValue": "pointure $value",
+  "infoSaved": "Infos enregistrées"
 }

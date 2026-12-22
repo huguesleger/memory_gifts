@@ -27,8 +27,9 @@ class MyProfilePageRoute extends StatelessWidget {
           previous.status != current.status,
       listener: (context, state) => switch (state.status) {
         ProfileSaved() => _close(context),
+        InfoSaved() => showSuccess(context, t.myProfile.infoSaved),
         ProfileSaveFailed(:final failure) => showFailure(context, failure),
-        ProfileEditing() || ProfileSaving() => null,
+        ProfileEditing() || ProfileSaving() || InfoSaving() => null,
       },
       builder: (context, state) => MyProfileScreen(
         state: state,

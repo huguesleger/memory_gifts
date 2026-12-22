@@ -7,14 +7,14 @@ import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
 import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 import 'package:memory_gifts/features/profile/domain/repository/profile_repository.dart';
-import 'package:memory_gifts/features/useful_info/presentation/useful_info_editing.dart';
+import 'package:memory_gifts/features/my_profile/presentation/model/profile_tab.dart';
 
-class MyProfileCubit extends SafeCubit<MyProfileState> with UsefulInfoEditing {
+class MyProfileCubit extends SafeCubit<MyProfileState> {
   MyProfileCubit({
     required AppUser user,
     required ProfileRepository profileRepository,
     required ImagePickerService imagePicker,
-  }) : _uid = user.uid,
+  }) : _user = user,
        _profileRepository = profileRepository,
        _imagePicker = imagePicker,
        super(
@@ -26,7 +26,7 @@ class MyProfileCubit extends SafeCubit<MyProfileState> with UsefulInfoEditing {
          ),
        );
 
-  final String _uid;
+  final AppUser _user;
   final ProfileRepository _profileRepository;
   final ImagePickerService _imagePicker;
 
@@ -35,12 +35,31 @@ class MyProfileCubit extends SafeCubit<MyProfileState> with UsefulInfoEditing {
   void changeBirthday(DateTime value) =>
       _edit(state.copyWith(birthday: Some(value)));
 
-  @override
-  UsefulInfo get usefulInfo => state.usefulInfo;
+  void selectTab(ProfileTab tab) => emit(state.copyWith(tab: tab));
 
-  @override
-  void editUsefulInfo(UsefulInfo info) =>
-      _edit(state.copyWith(usefulInfo: info));
+  Future<Unit> saveUsefulInfo(UsefulInfo info) {
+    emit(state.copyWith(status: const InfoSaving()));
+    return _profileRepository
+        .updateProfile(
+          ProfileUpdate(
+            uid: _user.uid,
+            displayName: _user.displayName,
+            birthday: _user.birthday,
+            photo: const KeepPhoto(),
+            usefulInfo: info.trimmed,
+          ),
+        )
+        .match(
+          (failure) => state.copyWith(status: ProfileSaveFailed(failure)),
+          (_) => state.copyWith(
+            usefulInfo: info.trimmed,
+            status: const InfoSaved(),
+          ),
+        )
+        .map(emit)
+        .map((_) => unit)
+        .run();
+  }
 
   void removePhoto() => _edit(state.copyWith(photo: const RemovePhoto()));
 
@@ -69,7 +88,7 @@ class MyProfileCubit extends SafeCubit<MyProfileState> with UsefulInfoEditing {
     return _profileRepository
         .updateProfile(
           ProfileUpdate(
-            uid: _uid,
+            uid: _user.uid,
             displayName: state.displayName.trim(),
             birthday: state.birthday.map(_toBirthday),
             photo: state.photo,

@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
+import 'package:memory_gifts/features/my_profile/presentation/model/profile_tab.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
 import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 
@@ -20,6 +21,14 @@ final class ProfileSaved extends ProfileSaveStatus {
   const ProfileSaved();
 }
 
+final class InfoSaving extends ProfileSaveStatus {
+  const InfoSaving();
+}
+
+final class InfoSaved extends ProfileSaveStatus {
+  const InfoSaved();
+}
+
 final class ProfileSaveFailed extends ProfileSaveStatus {
   const ProfileSaveFailed(this.failure);
 
@@ -35,6 +44,7 @@ class MyProfileState extends Equatable {
     this.photo = const KeepPhoto(),
     this.showErrors = false,
     this.status = const ProfileEditing(),
+    this.tab = const AccountTab(),
   });
 
   final String displayName;
@@ -44,10 +54,13 @@ class MyProfileState extends Equatable {
   final PhotoChange photo;
   final bool showErrors;
   final ProfileSaveStatus status;
+  final ProfileTab tab;
 
   bool get hasNameError => showErrors && displayName.trim().isEmpty;
 
   bool get isSaving => status is ProfileSaving || status is ProfileSaved;
+
+  bool get isSavingInfo => status is InfoSaving;
 
   bool get hasPhoto => switch (photo) {
     KeepPhoto() => currentPhotoUrl.isSome(),
@@ -62,6 +75,7 @@ class MyProfileState extends Equatable {
     UsefulInfo? usefulInfo,
     bool? showErrors,
     ProfileSaveStatus? status,
+    ProfileTab? tab,
   }) => MyProfileState(
     displayName: displayName ?? this.displayName,
     birthday: birthday ?? this.birthday,
@@ -70,6 +84,7 @@ class MyProfileState extends Equatable {
     photo: photo ?? this.photo,
     showErrors: showErrors ?? this.showErrors,
     status: status ?? this.status,
+    tab: tab ?? this.tab,
   );
 
   @override
@@ -81,5 +96,6 @@ class MyProfileState extends Equatable {
     photo,
     showErrors,
     status,
+    tab,
   ];
 }

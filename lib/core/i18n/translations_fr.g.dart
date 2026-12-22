@@ -1077,12 +1077,6 @@ class Translations$myProfile$fr {
 	/// fr: 'Mon profil'
 	String get title => 'Mon profil';
 
-	/// fr: 'Changer la photo'
-	String get changePhoto => 'Changer la photo';
-
-	/// fr: 'Ajouter une photo'
-	String get addPhoto => 'Ajouter une photo';
-
 	/// fr: 'Photo de profil'
 	String get photoTitle => 'Photo de profil';
 
@@ -1113,20 +1107,44 @@ class Translations$myProfile$fr {
 	/// fr: 'Email'
 	String get email => 'Email';
 
-	/// fr: 'Non modifiable'
-	String get readOnly => 'Non modifiable';
-
-	/// fr: 'Tu te connectes avec Google.'
-	String get googleAccount => 'Tu te connectes avec Google.';
-
-	/// fr: 'Tu te connectes avec ton email et ton mot de passe.'
-	String get passwordAccount => 'Tu te connectes avec ton email et ton mot de passe.';
-
 	/// fr: 'Enregistrer'
 	String get save => 'Enregistrer';
 
 	/// fr: 'Profil enregistré'
 	String get saved => 'Profil enregistré';
+
+	/// fr: 'Mon compte'
+	String get accountTab => 'Mon compte';
+
+	/// fr: 'Infos utiles'
+	String get infoTab => 'Infos utiles';
+
+	/// fr: 'Anniversaire le $date'
+	String birthdayLine({required Object date}) => 'Anniversaire le ${date}';
+
+	/// fr: 'Connecté avec Google'
+	String get googleConnected => 'Connecté avec Google';
+
+	/// fr: 'Connecté avec ton email'
+	String get emailConnected => 'Connecté avec ton email';
+
+	/// fr: 'Ta famille voit ces infos pour choisir le bon cadeau.'
+	String get familySees => 'Ta famille voit ces infos pour choisir le bon cadeau.';
+
+	/// fr: 'Écris comme tu veux : M, 38, 12 ans…'
+	String get sizesHint => 'Écris comme tu veux : M, 38, 12 ans…';
+
+	/// fr: 'haut $value'
+	String topValue({required Object value}) => 'haut ${value}';
+
+	/// fr: 'bas $value'
+	String bottomValue({required Object value}) => 'bas ${value}';
+
+	/// fr: 'pointure $value'
+	String shoesValue({required Object value}) => 'pointure ${value}';
+
+	/// fr: 'Infos enregistrées'
+	String get infoSaved => 'Infos enregistrées';
 }
 
 // Path: notificationCenter
@@ -3148,8 +3166,6 @@ extension on Translations {
 			_ => null,
 		} ?? switch (path) {
 			'myProfile.title' => 'Mon profil',
-			'myProfile.changePhoto' => 'Changer la photo',
-			'myProfile.addPhoto' => 'Ajouter une photo',
 			'myProfile.photoTitle' => 'Photo de profil',
 			'myProfile.takePhoto' => 'Prendre une photo',
 			'myProfile.gallery' => 'Choisir dans la galerie',
@@ -3160,11 +3176,19 @@ extension on Translations {
 			'myProfile.birthday' => 'Date d\'anniversaire',
 			'myProfile.reminder' => 'Ta famille reçoit un rappel 30 et 7 jours avant.',
 			'myProfile.email' => 'Email',
-			'myProfile.readOnly' => 'Non modifiable',
-			'myProfile.googleAccount' => 'Tu te connectes avec Google.',
-			'myProfile.passwordAccount' => 'Tu te connectes avec ton email et ton mot de passe.',
 			'myProfile.save' => 'Enregistrer',
 			'myProfile.saved' => 'Profil enregistré',
+			'myProfile.accountTab' => 'Mon compte',
+			'myProfile.infoTab' => 'Infos utiles',
+			'myProfile.birthdayLine' => ({required Object date}) => 'Anniversaire le ${date}',
+			'myProfile.googleConnected' => 'Connecté avec Google',
+			'myProfile.emailConnected' => 'Connecté avec ton email',
+			'myProfile.familySees' => 'Ta famille voit ces infos pour choisir le bon cadeau.',
+			'myProfile.sizesHint' => 'Écris comme tu veux : M, 38, 12 ans…',
+			'myProfile.topValue' => ({required Object value}) => 'haut ${value}',
+			'myProfile.bottomValue' => ({required Object value}) => 'bas ${value}',
+			'myProfile.shoesValue' => ({required Object value}) => 'pointure ${value}',
+			'myProfile.infoSaved' => 'Infos enregistrées',
 			'notificationCenter.title' => 'Notifications',
 			'notificationCenter.markAllRead' => 'Tout marquer lu',
 			'notificationCenter.settings' => 'Réglages des notifications',

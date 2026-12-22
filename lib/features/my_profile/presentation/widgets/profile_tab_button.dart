@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_spacing.dart';
+
+class ProfileTabButton extends StatelessWidget {
+  const ProfileTabButton({
+    super.key,
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+    this.badge = '',
+  });
+
+  final String label;
+  final String badge;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: isSelected ? AppColors.white : Colors.transparent,
+    elevation: isSelected ? 2 : 0,
+    shadowColor: AppColors.violet300.withValues(alpha: 0.3),
+    shape: RoundedRectangleBorder(borderRadius: AppRadius.fieldBorder),
+    child: InkWell(
+      borderRadius: AppRadius.fieldBorder,
+      onTap: onTap,
+      child: SizedBox(
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: AppSpacing.s,
+          children: [
+            Text(
+              label,
+              style: GoogleFonts.inter(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: isSelected ? AppColors.ink : AppColors.ink2,
+              ),
+            ),
+            if (badge.isNotEmpty)
+              Container(
+                height: 24,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColors.violet600
+                      : AppColors.violet300.withValues(alpha: 0.3),
+                  borderRadius: AppRadius.pillBorder,
+                ),
+                child: Text(
+                  badge,
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: isSelected ? AppColors.white : AppColors.ink2,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
