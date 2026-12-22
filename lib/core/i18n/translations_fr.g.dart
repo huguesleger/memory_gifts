@@ -315,10 +315,11 @@ class Translations$family$fr {
 	/// fr: 'Anniversaire le ${date}'
 	String birthdayLine({required Object date}) => 'Anniversaire le ${date}';
 
-	/// fr: 'Modifier mon profil'
-	String get editProfile => 'Modifier mon profil';
+	/// fr: 'Mon profil'
+	String get myProfile => 'Mon profil';
 
-	late final Translations$family$usefulInfo$fr usefulInfo = Translations$family$usefulInfo$fr.internal(_root);
+	/// fr: 'Anniv. le ${date}'
+	String shortBirthday({required Object date}) => 'Anniv. le ${date}';
 
 	/// fr: '1 membre'
 	String get membersOne => '1 membre';
@@ -2029,42 +2030,6 @@ class Translations$common$errorPage$fr {
 	String get back => 'Retour';
 }
 
-// Path: family.usefulInfo
-class Translations$family$usefulInfo$fr {
-	Translations$family$usefulInfo$fr.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// fr: 'Mes infos utiles'
-	String get title => 'Mes infos utiles';
-
-	/// fr: '${n} sur ${total}'
-	String progress({required Object n, required Object total}) => '${n} sur ${total}';
-
-	/// fr: 'Il manque tes tailles'
-	String get missingSizes => 'Il manque tes tailles';
-
-	/// fr: 'Il manque tes couleurs préférées'
-	String get missingColors => 'Il manque tes couleurs préférées';
-
-	/// fr: 'Il manque tes allergies'
-	String get missingAllergies => 'Il manque tes allergies';
-
-	/// fr: 'Il manque ce que tu as déjà'
-	String get missingOwned => 'Il manque ce que tu as déjà';
-
-	/// fr: 'Tout est rempli'
-	String get complete => 'Tout est rempli';
-
-	/// fr: 'Compléter'
-	String get fill => 'Compléter';
-
-	/// fr: 'Modifier'
-	String get edit => 'Modifier';
-}
-
 // Path: family.group
 class Translations$family$group$fr {
 	Translations$family$group$fr.internal(this._root);
@@ -2793,16 +2758,8 @@ extension on Translations {
 			'common.errorPage.back' => 'Retour',
 			'family.title' => 'Groupes',
 			'family.birthdayLine' => ({required Object date}) => 'Anniversaire le ${date}',
-			'family.editProfile' => 'Modifier mon profil',
-			'family.usefulInfo.title' => 'Mes infos utiles',
-			'family.usefulInfo.progress' => ({required Object n, required Object total}) => '${n} sur ${total}',
-			'family.usefulInfo.missingSizes' => 'Il manque tes tailles',
-			'family.usefulInfo.missingColors' => 'Il manque tes couleurs préférées',
-			'family.usefulInfo.missingAllergies' => 'Il manque tes allergies',
-			'family.usefulInfo.missingOwned' => 'Il manque ce que tu as déjà',
-			'family.usefulInfo.complete' => 'Tout est rempli',
-			'family.usefulInfo.fill' => 'Compléter',
-			'family.usefulInfo.edit' => 'Modifier',
+			'family.myProfile' => 'Mon profil',
+			'family.shortBirthday' => ({required Object date}) => 'Anniv. le ${date}',
 			'family.membersOne' => '1 membre',
 			'family.membersMany' => ({required Object n}) => '${n} membres',
 			'family.roleAdmin' => 'Administrateur',
@@ -3163,8 +3120,6 @@ extension on Translations {
 			'home.agoDays' => ({required Object n}) => 'Il y a ${n} jours',
 			'home.freeIdeasNone' => 'Aucune idée libre',
 			'home.familyEmpty' => 'Rien de nouveau dans la famille ces 30 derniers jours.',
-			_ => null,
-		} ?? switch (path) {
 			'myProfile.title' => 'Mon profil',
 			'myProfile.photoTitle' => 'Photo de profil',
 			'myProfile.takePhoto' => 'Prendre une photo',
@@ -3173,6 +3128,8 @@ extension on Translations {
 			'myProfile.firstName' => 'Prénom',
 			'myProfile.firstNameHint' => 'Ton prénom',
 			'myProfile.nameRequired' => 'Ajoute ton prénom.',
+			_ => null,
+		} ?? switch (path) {
 			'myProfile.birthday' => 'Date d\'anniversaire',
 			'myProfile.reminder' => 'Ta famille reçoit un rappel 30 et 7 jours avant.',
 			'myProfile.email' => 'Email',

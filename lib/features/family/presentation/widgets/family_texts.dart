@@ -1,6 +1,7 @@
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/features/child/domain/entities/child_profile.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.dart';
+import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 
 String membersLabel(int count) =>
     count == 1 ? t.family.membersOne : t.family.membersMany(n: count);
@@ -37,3 +38,9 @@ String childBirthdayLine(ChildProfile child, DateTime today) =>
         ),
       );
     });
+
+String shortBirthdayLine(Birthday birthday) => t.family.shortBirthday(
+  date:
+      '${birthday.day == 1 ? '1er' : '${birthday.day}'} '
+      '${t.birthdays.monthsShort[birthday.month - 1]}',
+);

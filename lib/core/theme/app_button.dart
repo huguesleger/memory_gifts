@@ -99,14 +99,18 @@ class AppButton extends StatelessWidget {
   factory AppButton.light({
     required String label,
     required Option<VoidCallback> onPressed,
+    Option<Widget> icon = const None(),
     Option<Widget> trailing = const None(),
     bool isExpanded = true,
+    bool isCompact = false,
   }) => AppButton._(
     variant: const AppButtonLight(),
     label: label,
     onPressed: onPressed,
+    icon: icon,
     trailing: trailing,
     isExpanded: isExpanded,
+    isCompact: isCompact,
   );
 
   factory AppButton.outlineLight({

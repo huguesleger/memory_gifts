@@ -1,18 +1,8 @@
 {
   "title": "Groupes",
   "birthdayLine": "Anniversaire le ${date}",
-  "editProfile": "Modifier mon profil",
-  "usefulInfo": {
-    "title": "Mes infos utiles",
-    "progress": "${n} sur ${total}",
-    "missingSizes": "Il manque tes tailles",
-    "missingColors": "Il manque tes couleurs préférées",
-    "missingAllergies": "Il manque tes allergies",
-    "missingOwned": "Il manque ce que tu as déjà",
-    "complete": "Tout est rempli",
-    "fill": "Compléter",
-    "edit": "Modifier"
-  },
+  "myProfile": "Mon profil",
+  "shortBirthday": "Anniv. le ${date}",
   "membersOne": "1 membre",
   "membersMany": "${n} membres",
   "roleAdmin": "Administrateur",

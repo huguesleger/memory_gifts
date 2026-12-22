@@ -33,14 +33,18 @@ class GroupsSection extends StatelessWidget {
             left: AppSpacing.xs,
             bottom: AppSpacing.m - 4,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            spacing: AppSpacing.s + 2,
             children: [
-              Text(summary.group.name, style: AppTypo.sectionTitle),
-              if (summary.group.isAdmin(user.uid)) ...[
-                const SizedBox(height: AppSpacing.s),
-                const AdminBadge(),
-              ],
+              Flexible(
+                child: Text(
+                  summary.group.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypo.sectionTitle,
+                ),
+              ),
+              if (summary.group.isAdmin(user.uid)) const AdminBadge(),
             ],
           ),
         ),
