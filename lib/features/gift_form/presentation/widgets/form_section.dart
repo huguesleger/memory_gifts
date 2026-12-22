@@ -13,6 +13,7 @@ class FormSection extends StatelessWidget {
     this.error = const None(),
     this.hint = const None(),
     this.isTagAccent = false,
+    this.isRequired = false,
   });
 
   final String label;
@@ -21,12 +22,18 @@ class FormSection extends StatelessWidget {
   final Option<String> error;
   final Option<String> hint;
   final bool isTagAccent;
+  final bool isRequired;
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      SectionLabel(label: label, tag: tag, isAccent: isTagAccent),
+      SectionLabel(
+        label: label,
+        tag: tag,
+        isAccent: isTagAccent,
+        isRequired: isRequired,
+      ),
       const SizedBox(height: AppSpacing.m - 4),
       child,
       ...[

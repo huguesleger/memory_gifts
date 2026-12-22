@@ -1,62 +1,94 @@
-import 'dart:typed_data';
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
-import 'package:memory_gifts/core/services/image/image_picker_service.dart';
 import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/widgets/dashed/dashed_border_painter.dart';
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_cubit.dart';
-import 'package:memory_gifts/features/gift_form/presentation/widgets/photo_preview.dart';
+import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_state.dart';
+import 'package:memory_gifts/features/gift_form/presentation/widgets/photo_buttons.dart';
+import 'package:memory_gifts/features/gift_form/presentation/widgets/photo_thumb.dart';
 
 class PhotoBox extends StatelessWidget {
-  const PhotoBox({super.key, required this.photo, required this.existingUrl});
+  const PhotoBox({super.key, required this.form});
 
-  final Option<Uint8List> photo;
-  final Option<String> existingUrl;
+  final GiftFormReady form;
+
+  void _change(BuildContext context, GiftFormCubit cubit) =>
+      showModalBottomSheet<void>(
+        context: context,
+        showDragHandle: true,
+        backgroundColor: AppColors.white,
+        builder: (sheet) {
+          void run(VoidCallback action) {
+            Navigator.of(sheet).pop();
+            action();
+          }
+
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSpacing.m - 4,
+                children: [
+                  PhotoButtons(
+                    onPick: (source) => run(() => cubit.pickPhoto(source)),
+                  ),
+                  AppButton.outlineDanger(
+                    label: t.giftForm.removePhoto,
+                    icon: const Some(Icon(LucideIcons.trash2, size: 19)),
+                    onPressed: Some(() => run(cubit.removePhoto)),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GiftFormCubit>();
-    final preview = photo
-        .map<ImageProvider>(MemoryImage.new)
-        .alt(() => existingUrl.map(CachedNetworkImageProvider.new));
-    return preview.match(
-      () => CustomPaint(
-        painter: const DashedBorderPainter(
-          color: AppColors.violet300,
-          fill: Colors.transparent,
-          radius: AppRadius.card,
-        ),
-        child: SizedBox(
-          height: 128,
-          child: Center(
-            child: Wrap(
-              spacing: AppSpacing.m - 4,
-              runSpacing: AppSpacing.s,
-              alignment: WrapAlignment.center,
+    final hasPhoto = form.photo.isSome() || form.existingImageUrl.isSome();
+    return !hasPhoto
+        ? PhotoButtons(onPick: cubit.pickPhoto)
+        : Container(
+            padding: const EdgeInsets.all(AppSpacing.m - 4),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: AppRadius.cardBorder,
+              border: Border.all(color: AppColors.violet100, width: 1.5),
+            ),
+            child: Row(
+              spacing: AppSpacing.m,
               children: [
-                AppButton.outlineAccent(
-                  label: t.giftForm.takePhoto,
-                  icon: const Some(Icon(LucideIcons.camera, size: 19)),
-                  onPressed: Some(() => cubit.pickPhoto(const CameraSource())),
+                PhotoThumb(
+                  photo: form.photo,
+                  existingUrl: form.existingImageUrl,
                 ),
-                AppButton.outlineAccent(
-                  label: t.giftForm.gallery,
+                Expanded(
+                  child: Text(
+                    form.isSitePhoto
+                        ? t.giftForm.sitePhoto
+                        : t.giftForm.yourPhoto,
+                    style: GoogleFonts.inter(
+                      fontSize: 16,
+                      color: AppColors.ink2,
+                    ),
+                  ),
+                ),
+                AppButton.tonal(
+                  label: t.giftForm.change,
                   icon: const Some(Icon(LucideIcons.image, size: 19)),
-                  onPressed: Some(() => cubit.pickPhoto(const GallerySource())),
+                  isExpanded: false,
+                  onPressed: Some(() => _change(context, cubit)),
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-      (image) => PhotoPreview(image: image, onRemove: cubit.removePhoto),
-    );
+          );
   }
 }

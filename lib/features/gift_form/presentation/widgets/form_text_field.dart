@@ -43,6 +43,12 @@ class FormTextField extends StatelessWidget {
       style: GoogleFonts.inter(fontSize: 16, color: AppColors.ink),
       decoration: InputDecoration(
         hintText: hint,
+        contentPadding: suffix
+            .map((_) => const EdgeInsets.fromLTRB(16, 17, 8, 17))
+            .toNullable(),
+        suffixIconConstraints: suffix
+            .map((_) => const BoxConstraints())
+            .toNullable(),
         enabledBorder: hasError ? theme.errorBorder : theme.enabledBorder,
         focusedBorder: hasError
             ? theme.focusedErrorBorder
@@ -58,7 +64,7 @@ class FormTextField extends StatelessWidget {
         suffixIcon: suffix
             .map(
               (text) => Padding(
-                padding: const EdgeInsets.only(right: 16),
+                padding: const EdgeInsets.only(right: 14),
                 child: Center(
                   widthFactor: 1,
                   child: Text(

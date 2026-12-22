@@ -23,7 +23,7 @@ class GiftFormHeader extends StatelessWidget {
     child: Row(
       children: [
         Tooltip(
-          message: t.giftForm.back,
+          message: t.giftForm.close,
           child: Material(
             color: AppColors.white,
             shape: RoundedRectangleBorder(
@@ -35,7 +35,7 @@ class GiftFormHeader extends StatelessWidget {
               onTap: () => Navigator.of(context).pop(),
               child: const SizedBox.square(
                 dimension: _buttonSize,
-                child: Icon(LucideIcons.chevronLeft, color: AppColors.ink),
+                child: Icon(LucideIcons.x, color: AppColors.ink),
               ),
             ),
           ),

@@ -622,8 +622,8 @@ class Translations$giftForm$fr {
 	/// fr: 'Titre'
 	String get title => 'Titre';
 
-	/// fr: 'Ex. Liseuse Kobo Clara BW'
-	String get titleHint => 'Ex. Liseuse Kobo Clara BW';
+	/// fr: 'Ex. Draisienne en bois'
+	String get titleHint => 'Ex. Draisienne en bois';
 
 	/// fr: 'Ajoute un titre.'
 	String get titleError => 'Ajoute un titre.';
@@ -741,6 +741,93 @@ class Translations$giftForm$fr {
 
 	/// fr: 'Aucun lien trouvé dans ce partage.'
 	String get noLinkShared => 'Aucun lien trouvé dans ce partage.';
+
+	/// fr: 'Fermer'
+	String get close => 'Fermer';
+
+	/// fr: 'Tu as trouvé l'idée sur un site ?'
+	String get linkBannerTitle => 'Tu as trouvé l\'idée sur un site ?';
+
+	/// fr: 'Colle le lien, on remplit le titre, la photo et le prix.'
+	String get linkBannerSubtitle => 'Colle le lien, on remplit le titre, la photo et le prix.';
+
+	/// fr: 'Coller'
+	String get paste => 'Coller';
+
+	/// fr: 'Aucun lien dans le presse-papiers.'
+	String get noLinkPasted => 'Aucun lien dans le presse-papiers.';
+
+	/// fr: 'Ex. 30'
+	String get priceHint => 'Ex. 30';
+
+	/// fr: 'Photo ajoutée'
+	String get filledPhotoOnly => 'Photo ajoutée';
+
+	/// fr: 'Titre ajouté'
+	String get filledTitleOnly => 'Titre ajouté';
+
+	/// fr: 'Prix ajouté'
+	String get filledPriceOnly => 'Prix ajouté';
+
+	/// fr: '$items ajoutés'
+	String filledMany({required Object items}) => '${items} ajoutés';
+
+	/// fr: 'photo'
+	String get filledPhoto => 'photo';
+
+	/// fr: 'titre'
+	String get filledTitle => 'titre';
+
+	/// fr: 'prix'
+	String get filledPrice => 'prix';
+
+	/// fr: 'et'
+	String get and => 'et';
+
+	/// fr: 'Vérifie-le ci-dessous'
+	String get checkOne => 'Vérifie-le ci-dessous';
+
+	/// fr: 'Vérifie-les ci-dessous'
+	String get checkMany => 'Vérifie-les ci-dessous';
+
+	/// fr: 'Photo du site'
+	String get sitePhoto => 'Photo du site';
+
+	/// fr: 'Ta photo'
+	String get yourPhoto => 'Ta photo';
+
+	/// fr: 'Changer'
+	String get change => 'Changer';
+
+	/// fr: 'Modifier'
+	String get edit => 'Modifier';
+
+	/// fr: 'Tous tes groupes'
+	String get allGroups => 'Tous tes groupes';
+
+	/// fr: '1 groupe'
+	String get someGroupsOne => '1 groupe';
+
+	/// fr: '$n groupes'
+	String someGroupsMany({required Object n}) => '${n} groupes';
+
+	/// fr: 'Aucun groupe'
+	String get noGroup => 'Aucun groupe';
+
+	/// fr: 'Privé'
+	String get privateTitle => 'Privé';
+
+	/// fr: 'Toi et 1 personne.'
+	String get privateOne => 'Toi et 1 personne.';
+
+	/// fr: 'Toi et $n personnes.'
+	String privateMany({required Object n}) => 'Toi et ${n} personnes.';
+
+	/// fr: 'Toi seulement.'
+	String get privateNone => 'Toi seulement.';
+
+	/// fr: 'Jamais visible par $name.'
+	String neverSeenBy({required Object name}) => 'Jamais visible par ${name}.';
 }
 
 // Path: groupSetup
@@ -2883,7 +2970,7 @@ extension on Translations {
 			'giftForm.secretIdea' => ({required Object name}) => 'Idée secrète : ${name} ne la verra jamais',
 			'giftForm.wishNote' => 'Ton souhait : tes proches ne te diront pas qui l\'a pris',
 			'giftForm.title' => 'Titre',
-			'giftForm.titleHint' => 'Ex. Liseuse Kobo Clara BW',
+			'giftForm.titleHint' => 'Ex. Draisienne en bois',
 			'giftForm.titleError' => 'Ajoute un titre.',
 			'giftForm.photo' => 'Photo',
 			'giftForm.takePhoto' => 'Prendre une photo',
@@ -2923,6 +3010,35 @@ extension on Translations {
 			'giftForm.moreBelow' => 'Occasion, note et visibilité plus bas · tout reste modifiable',
 			'giftForm.clearLink' => 'Effacer le lien',
 			'giftForm.noLinkShared' => 'Aucun lien trouvé dans ce partage.',
+			'giftForm.close' => 'Fermer',
+			'giftForm.linkBannerTitle' => 'Tu as trouvé l\'idée sur un site ?',
+			'giftForm.linkBannerSubtitle' => 'Colle le lien, on remplit le titre, la photo et le prix.',
+			'giftForm.paste' => 'Coller',
+			'giftForm.noLinkPasted' => 'Aucun lien dans le presse-papiers.',
+			'giftForm.priceHint' => 'Ex. 30',
+			'giftForm.filledPhotoOnly' => 'Photo ajoutée',
+			'giftForm.filledTitleOnly' => 'Titre ajouté',
+			'giftForm.filledPriceOnly' => 'Prix ajouté',
+			'giftForm.filledMany' => ({required Object items}) => '${items} ajoutés',
+			'giftForm.filledPhoto' => 'photo',
+			'giftForm.filledTitle' => 'titre',
+			'giftForm.filledPrice' => 'prix',
+			'giftForm.and' => 'et',
+			'giftForm.checkOne' => 'Vérifie-le ci-dessous',
+			'giftForm.checkMany' => 'Vérifie-les ci-dessous',
+			'giftForm.sitePhoto' => 'Photo du site',
+			'giftForm.yourPhoto' => 'Ta photo',
+			'giftForm.change' => 'Changer',
+			'giftForm.edit' => 'Modifier',
+			'giftForm.allGroups' => 'Tous tes groupes',
+			'giftForm.someGroupsOne' => '1 groupe',
+			'giftForm.someGroupsMany' => ({required Object n}) => '${n} groupes',
+			'giftForm.noGroup' => 'Aucun groupe',
+			'giftForm.privateTitle' => 'Privé',
+			'giftForm.privateOne' => 'Toi et 1 personne.',
+			'giftForm.privateMany' => ({required Object n}) => 'Toi et ${n} personnes.',
+			'giftForm.privateNone' => 'Toi seulement.',
+			'giftForm.neverSeenBy' => ({required Object name}) => 'Jamais visible par ${name}.',
 			'groupSetup.step' => 'Ta famille',
 			'groupSetup.choice.title' => 'Ta famille sur MemoryGifts',
 			'groupSetup.choice.subtitle' => 'Les idées cadeaux se partagent au sein d\'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.',
@@ -3029,6 +3145,8 @@ extension on Translations {
 			'home.agoDays' => ({required Object n}) => 'Il y a ${n} jours',
 			'home.freeIdeasNone' => 'Aucune idée libre',
 			'home.familyEmpty' => 'Rien de nouveau dans la famille ces 30 derniers jours.',
+			_ => null,
+		} ?? switch (path) {
 			'myProfile.title' => 'Mon profil',
 			'myProfile.changePhoto' => 'Changer la photo',
 			'myProfile.addPhoto' => 'Ajouter une photo',
@@ -3058,8 +3176,6 @@ extension on Translations {
 			'notificationCenter.weekdaysShort.1' => 'Mar.',
 			'notificationCenter.weekdaysShort.2' => 'Mer.',
 			'notificationCenter.weekdaysShort.3' => 'Jeu.',
-			_ => null,
-		} ?? switch (path) {
 			'notificationCenter.weekdaysShort.4' => 'Ven.',
 			'notificationCenter.weekdaysShort.5' => 'Sam.',
 			'notificationCenter.weekdaysShort.6' => 'Dim.',

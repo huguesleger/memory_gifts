@@ -49,6 +49,7 @@ final class GiftFormReady extends GiftFormState {
     this.submission = const Editing(),
     this.isFromLink = false,
     this.preview = const NoPreview(),
+    this.isSitePhoto = false,
   });
 
   final Circle circle;
@@ -69,6 +70,7 @@ final class GiftFormReady extends GiftFormState {
   final FormSubmission submission;
   final bool isFromLink;
   final LinkPreviewStatus preview;
+  final bool isSitePhoto;
 
   GiftFormReady copyWith({
     Option<String>? recipientId,
@@ -86,6 +88,7 @@ final class GiftFormReady extends GiftFormState {
     FormSubmission? submission,
     bool? isFromLink,
     LinkPreviewStatus? preview,
+    bool? isSitePhoto,
   }) => GiftFormReady(
     circle: circle,
     uid: uid,
@@ -105,6 +108,7 @@ final class GiftFormReady extends GiftFormState {
     submission: submission ?? this.submission,
     isFromLink: isFromLink ?? this.isFromLink,
     preview: preview ?? this.preview,
+    isSitePhoto: isSitePhoto ?? this.isSitePhoto,
   );
 
   @override
@@ -129,5 +133,7 @@ final class GiftFormReady extends GiftFormState {
     preview.runtimeType,
     preview.titleFilled,
     preview.priceFilled,
+    preview.photoFilled,
+    isSitePhoto,
   ];
 }

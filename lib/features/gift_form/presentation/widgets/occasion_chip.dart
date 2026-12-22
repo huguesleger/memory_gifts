@@ -33,14 +33,17 @@ class OccasionChip extends StatelessWidget {
         onTap: onTap,
         child: Container(
           height: PriceOccasionMetrics.height,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 6),
           alignment: Alignment.center,
-          child: Text(
-            label,
-            style: GoogleFonts.inter(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: isSelected ? AppColors.white : AppColors.violet600,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: GoogleFonts.inter(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: isSelected ? AppColors.white : AppColors.violet600,
+              ),
             ),
           ),
         ),

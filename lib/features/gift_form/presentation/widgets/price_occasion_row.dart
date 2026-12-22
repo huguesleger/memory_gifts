@@ -28,8 +28,9 @@ class PriceOccasionRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
+          flex: 4,
           child: FormSection(
-            label: t.giftForm.price,
+            label: t.giftForm.priceShort,
             error: Option.of(
               t.giftForm.priceError,
             ).filter((_) => form.hasPriceError),
@@ -37,7 +38,7 @@ class PriceOccasionRow extends StatelessWidget {
               height: PriceOccasionMetrics.height,
               child: FormTextField(
                 initialValue: form.price,
-                hint: '0',
+                hint: t.giftForm.priceHint,
                 hasError: form.hasPriceError,
                 suffix: const Some('€'),
                 keyboardType: const TextInputType.numberWithOptions(
@@ -48,17 +49,21 @@ class PriceOccasionRow extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: AppSpacing.m),
-        IntrinsicWidth(
+        const SizedBox(width: AppSpacing.m - 4),
+        Expanded(
+          flex: 7,
           child: FormSection(
             label: t.giftForm.occasion,
             child: Row(
+              spacing: AppSpacing.s,
               children: [
-                chip(const BirthdayOccasion(), t.giftForm.birthday),
-                const SizedBox(width: AppSpacing.s),
-                chip(const ChristmasOccasion(), t.giftForm.christmas),
-                const SizedBox(width: AppSpacing.s),
-                chip(const OtherOccasion(), t.giftForm.other),
+                Expanded(
+                  child: chip(const BirthdayOccasion(), t.giftForm.birthday),
+                ),
+                Expanded(
+                  child: chip(const ChristmasOccasion(), t.giftForm.christmas),
+                ),
+                Expanded(child: chip(const OtherOccasion(), t.giftForm.other)),
               ],
             ),
           ),

@@ -8,6 +8,12 @@ sealed class LinkPreviewStatus {
     NoPreview() || PreviewLoading() || PreviewFailed() => false,
   };
 
+  bool get photoFilled => switch (this) {
+    PreviewDone(:final photoFilled) => photoFilled,
+    PreviewFailed(:final photoFilled) => photoFilled,
+    NoPreview() || PreviewLoading() => false,
+  };
+
   bool get priceFilled => switch (this) {
     PreviewDone(:final priceFilled) => priceFilled,
     PreviewFailed(:final priceFilled) => priceFilled,
@@ -24,16 +30,25 @@ final class PreviewLoading extends LinkPreviewStatus {
 }
 
 final class PreviewDone extends LinkPreviewStatus {
-  const PreviewDone({required this.titleFilled, required this.priceFilled});
+  const PreviewDone({
+    required this.titleFilled,
+    required this.priceFilled,
+    this.photoFilled = false,
+  });
 
   @override
   final bool titleFilled;
+  @override
+  final bool photoFilled;
   @override
   final bool priceFilled;
 }
 
 final class PreviewFailed extends LinkPreviewStatus {
-  const PreviewFailed({this.priceFilled = false});
+  const PreviewFailed({this.priceFilled = false, this.photoFilled = false});
+
+  @override
+  final bool photoFilled;
 
   @override
   final bool priceFilled;

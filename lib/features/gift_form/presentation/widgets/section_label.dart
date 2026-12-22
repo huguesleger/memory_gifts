@@ -10,18 +10,29 @@ class SectionLabel extends StatelessWidget {
     required this.label,
     this.tag = const None(),
     this.isAccent = false,
+    this.isRequired = false,
   });
 
   final String label;
   final Option<String> tag;
   final bool isAccent;
+  final bool isRequired;
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
       Expanded(
-        child: Text(
-          label,
+        child: Text.rich(
+          TextSpan(
+            text: label,
+            children: [
+              if (isRequired)
+                const TextSpan(
+                  text: ' *',
+                  style: TextStyle(color: AppColors.error),
+                ),
+            ],
+          ),
           style: GoogleFonts.inter(
             fontSize: 16,
             fontWeight: FontWeight.w600,

@@ -97,6 +97,17 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
 
   void changeUrl(String value) => _edit((form) => form.copyWith(url: value));
 
+  Future<Unit> applyLink(String url) {
+    _edit(
+      (form) => form.copyWith(
+        url: url,
+        isFromLink: true,
+        preview: const PreviewLoading(),
+      ),
+    );
+    return _loadPreview(url);
+  }
+
   void changePrice(String value) =>
       _edit((form) => form.copyWith(price: value));
 
@@ -118,8 +129,11 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
       _edit((form) => form.copyWith(invitedIds: _toggle(form.invitedIds, id)));
 
   void removePhoto() => _edit(
-    (form) =>
-        form.copyWith(photo: const None(), existingImageUrl: const None()),
+    (form) => form.copyWith(
+      photo: const None(),
+      existingImageUrl: const None(),
+      isSitePhoto: false,
+    ),
   );
 
   void pickPhoto(PhotoSource source) => _imagePicker
@@ -130,7 +144,7 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
         (photo) => _current(
           (form) => photo.match(
             () => form,
-            (bytes) => form.copyWith(photo: Some(bytes)),
+            (bytes) => form.copyWith(photo: Some(bytes), isSitePhoto: false),
           ),
         ),
       )
@@ -166,7 +180,12 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
       .match(
         (_) => _current(
           (form) => form.copyWith(
-            preview: _status(form, titleFilled: false, priceFilled: false),
+            preview: _status(
+              form,
+              titleFilled: false,
+              priceFilled: false,
+              photoFilled: false,
+            ),
           ),
         ),
         (preview) => _current((form) => _withPreview(form, preview)),
@@ -180,14 +199,17 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
       (_) => form.title.trim().isEmpty || _isSharedTitle(form),
     );
     final price = preview.price.filter((_) => form.price.trim().isEmpty);
+    final image = preview.image.filter((_) => form.photo.isNone());
     return form.copyWith(
       title: title.getOrElse(() => form.title),
       price: price.map(_priceFormat.format).getOrElse(() => form.price),
-      photo: form.photo.isSome() ? form.photo : preview.image,
+      photo: image.alt(() => form.photo),
+      isSitePhoto: image.isSome() || form.isSitePhoto,
       preview: _status(
         form,
         titleFilled: title.isSome(),
         priceFilled: price.isSome(),
+        photoFilled: image.isSome(),
       ),
     );
   }
@@ -196,11 +218,20 @@ class GiftFormCubit extends SafeCubit<GiftFormState> {
     GiftFormReady form, {
     required bool titleFilled,
     required bool priceFilled,
+    required bool photoFilled,
   }) => titleFilled || _isSharedTitle(form)
-      ? PreviewDone(titleFilled: true, priceFilled: priceFilled)
+      ? PreviewDone(
+          titleFilled: true,
+          priceFilled: priceFilled,
+          photoFilled: photoFilled,
+        )
       : form.title.trim().isNotEmpty
-      ? PreviewDone(titleFilled: false, priceFilled: priceFilled)
-      : PreviewFailed(priceFilled: priceFilled);
+      ? PreviewDone(
+          titleFilled: false,
+          priceFilled: priceFilled,
+          photoFilled: photoFilled,
+        )
+      : PreviewFailed(priceFilled: priceFilled, photoFilled: photoFilled);
 
   bool _isSharedTitle(GiftFormReady form) => _sharedLink
       .flatMap((link) => link.title)
