@@ -20,12 +20,12 @@ class ReservationThumb extends StatelessWidget {
         PersonAvatar.palette[_paletteOrder[index % _paletteOrder.length]];
     final placeholder = ColoredBox(
       color: background,
-      child: Icon(LucideIcons.gift, size: 28, color: foreground),
+      child: Icon(LucideIcons.gift, size: 32, color: foreground),
     );
     return ClipRRect(
       borderRadius: AppRadius.fieldBorder,
       child: SizedBox.square(
-        dimension: 64,
+        dimension: 84,
         child: gift.imageUrl.match(
           () => placeholder,
           (url) => CachedNetworkImage(

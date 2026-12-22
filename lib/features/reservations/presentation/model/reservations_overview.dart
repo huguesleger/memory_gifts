@@ -1,25 +1,22 @@
 import 'package:equatable/equatable.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservation_filter.dart';
-import 'package:memory_gifts/features/reservations/presentation/model/reservation_group.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reserved_item.dart';
 
 class ReservationsOverview extends Equatable {
-  const ReservationsOverview({required this.groups});
+  const ReservationsOverview({required this.items});
 
-  final List<ReservationGroup> groups;
+  final List<ReservedItem> items;
 
-  Iterable<ReservedItem> get _items => groups.expand((group) => group.items);
+  bool get isEmpty => items.isEmpty;
 
-  bool get isEmpty => groups.isEmpty;
+  int count(ReservationFilter filter) => visible(filter).length;
 
-  int count(ReservationFilter filter) =>
-      _items.where((item) => item.matches(filter)).length;
+  List<ReservedItem> visible(ReservationFilter filter) =>
+      items.where((item) => item.matches(filter)).toList();
 
-  List<ReservationGroup> visible(ReservationFilter filter) => groups
-      .map((group) => group.only(filter))
-      .where((group) => group.items.isNotEmpty)
-      .toList();
+  List<ReservedItem> get toGiveNow =>
+      items.where((item) => item.isToGiveNow).toList();
 
   @override
-  List<Object?> get props => [groups];
+  List<Object?> get props => [items];
 }

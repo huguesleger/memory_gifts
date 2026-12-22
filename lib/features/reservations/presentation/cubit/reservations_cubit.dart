@@ -7,6 +7,7 @@ import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 import 'package:memory_gifts/features/reservations/presentation/cubit/reservations_state.dart';
+import 'package:memory_gifts/features/reservations/presentation/model/reservation_feedback.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservation_filter.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservations_sources.dart';
 
@@ -70,6 +71,43 @@ class ReservationsCubit extends SafeCubit<ReservationsState>
     final ReservationsLoaded loaded => emit(loaded.copyWith(filter: filter)),
     ReservationsLoading() || ReservationsFailed() => null,
   };
+
+  void markBought(String giftId) =>
+      _act(giftId, _giftRepository.markBought(giftId), MarkedBought(giftId));
+
+  void markGiven(String giftId) =>
+      _act(giftId, _giftRepository.markGiven(giftId), MarkedGiven(giftId));
+
+  void _act(
+    String giftId,
+    TaskEither<Failure, Unit> action,
+    ReservationFeedback success,
+  ) => _whenLoaded((loaded) {
+    emit(loaded.copyWith(pendingIds: [...loaded.pendingIds, giftId]));
+    action
+        .match<ReservationFeedback>(
+          (failure) => ActionFailed(giftId, failure),
+          (_) => success,
+        )
+        .map((feedback) => _settled(giftId, feedback))
+        .map(emit)
+        .run();
+  });
+
+  void _whenLoaded(void Function(ReservationsLoaded loaded) action) =>
+      switch (state) {
+        final ReservationsLoaded loaded => action(loaded),
+        ReservationsLoading() || ReservationsFailed() => null,
+      };
+
+  ReservationsState _settled(String giftId, ReservationFeedback feedback) =>
+      switch (state) {
+        final ReservationsLoaded loaded => loaded.copyWith(
+          pendingIds: loaded.pendingIds.where((id) => id != giftId).toList(),
+          feedback: Some(feedback),
+        ),
+        ReservationsLoading() || ReservationsFailed() => state,
+      };
 
   Unit _update(Either<Failure, ReservationsSources> result) {
     emit(

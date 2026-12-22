@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 sealed class BirthdayEntry extends Equatable {
@@ -15,18 +14,16 @@ final class PersonEntry extends BirthdayEntry {
     required super.daysLeft,
     required this.person,
     required this.isMe,
-    required this.age,
+    required this.ideaCount,
     required this.available,
-    required this.reserved,
-    required this.wishes,
+    required this.reservedByMe,
   });
 
   final Person person;
   final bool isMe;
-  final Option<int> age;
+  final int ideaCount;
   final int available;
-  final int reserved;
-  final int wishes;
+  final bool reservedByMe;
 
   @override
   List<Object?> get props => [
@@ -34,10 +31,9 @@ final class PersonEntry extends BirthdayEntry {
     daysLeft,
     person,
     isMe,
-    age,
+    ideaCount,
     available,
-    reserved,
-    wishes,
+    reservedByMe,
   ];
 }
 
@@ -45,21 +41,23 @@ final class ChristmasEntry extends BirthdayEntry {
   const ChristmasEntry({
     required super.date,
     required super.daysLeft,
-    required this.available,
+    required this.covered,
+    required this.total,
   });
 
-  final int available;
+  final int covered;
+  final int total;
 
   @override
-  List<Object?> get props => [date, daysLeft, available];
+  List<Object?> get props => [date, daysLeft, covered, total];
 }
 
-class MonthSection extends Equatable {
-  const MonthSection({required this.month, required this.entries});
+class MonthCount extends Equatable {
+  const MonthCount({required this.month, required this.count});
 
   final int month;
-  final List<BirthdayEntry> entries;
+  final int count;
 
   @override
-  List<Object?> get props => [month, entries];
+  List<Object?> get props => [month, count];
 }

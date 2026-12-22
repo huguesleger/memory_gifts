@@ -1,10 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/birthdays/presentation/model/birthday_entry.dart';
-import 'package:memory_gifts/features/birthdays/presentation/model/group_filter.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/people/domain/entities/circle.dart';
-import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 class BirthdaysSources {
   const BirthdaysSources({
@@ -27,13 +25,13 @@ class BirthdaysSources {
     reservations: reservations ?? this.reservations,
   );
 
-  Option<(Circle, List<Gift>, Set<String>)> get ready => circle.flatMap(
+  Option<(Circle, List<Gift>, List<Reservation>)> get ready => circle.flatMap(
     (circle) => gifts.flatMap(
       (gifts) => reservations.map(
         (reservations) => (
           circle,
           gifts.where((gift) => !gift.archived).toList(),
-          reservations.where((r) => r.isActive).map((r) => r.giftId).toSet(),
+          reservations.where((r) => r.isActive).toList(),
         ),
       ),
     ),
@@ -50,80 +48,64 @@ DateTime nextOccurrence(int month, int day, DateTime today) {
       : thisYear;
 }
 
-bool _inGroup(Gift gift, GroupFilter filter) => switch (filter) {
-  AllGroups() => true,
-  OneGroup(:final groupId) => switch (gift.visibility) {
-    GroupsVisibility(:final groupIds) => groupIds.contains(groupId),
-    PrivateVisibility() => false,
-  },
-};
-
-List<Person> peopleIn(Circle circle, GroupFilter filter) => circle.people
-    .where((person) => person.birthday.isSome())
-    .where(
-      (person) => switch (filter) {
-        AllGroups() => true,
-        OneGroup(:final groupId) =>
-          circle.groupsOf(person.id).any((group) => group.id == groupId),
-      },
-    )
-    .toList();
-
-List<MonthSection> monthSections({
+List<BirthdayEntry> birthdayEntries({
   required Circle circle,
   required List<Gift> gifts,
-  required Set<String> reservedIds,
-  required GroupFilter filter,
+  required List<Reservation> reservations,
   required String uid,
   required DateTime today,
 }) {
   final start = _day(today);
-  final people = peopleIn(circle, filter).expand<BirthdayEntry>(
-    (person) => person.birthday
-        .map((birthday) {
-          final date = nextOccurrence(birthday.month, birthday.day, today);
-          final mine = gifts.where((g) => g.recipientId == person.id);
-          return PersonEntry(
+  final reservedIds = reservations.map((r) => r.giftId).toSet();
+  final mineIds = {
+    for (final r in reservations)
+      if (r.reservedBy == uid) r.giftId,
+  };
+  final people = circle.people.where((p) => p.birthday.isSome()).toList();
+  final others = circle.people.where((p) => p.id != uid);
+  final christmas = nextOccurrence(12, 25, today);
+  return [
+    for (final person in people)
+      ...person.birthday.match(() => const <PersonEntry>[], (birthday) {
+        final date = nextOccurrence(birthday.month, birthday.day, today);
+        final ideas = gifts.where((g) => g.recipientId == person.id).toList();
+        return [
+          PersonEntry(
             date: date,
             daysLeft: date.difference(start).inDays,
             person: person,
             isMe: person.id == uid,
-            age: birthday.year.map((year) => date.year - year),
-            available: mine.where((g) => !reservedIds.contains(g.id)).length,
-            reserved: mine.where((g) => reservedIds.contains(g.id)).length,
-            wishes: mine.where((g) => g.isWish).length,
-          );
-        })
-        .match(() => const [], (entry) => [entry]),
-  );
-  final christmas = nextOccurrence(12, 25, today);
-  final entries = [
-    ...people,
+            ideaCount: ideas.length,
+            available: ideas.where((g) => !reservedIds.contains(g.id)).length,
+            reservedByMe: ideas.any((g) => mineIds.contains(g.id)),
+          ),
+        ];
+      }),
     ChristmasEntry(
       date: christmas,
       daysLeft: christmas.difference(start).inDays,
-      available: gifts
-          .where((g) => g.recipientId != uid && !reservedIds.contains(g.id))
-          .where((g) => _inGroup(g, filter))
+      covered: others
+          .where(
+            (person) => gifts.any(
+              (g) =>
+                  g.recipientId == person.id &&
+                  reservedIds.contains(g.id) &&
+                  g.occasion.match(() => false, (o) => o is ChristmasOccasion),
+            ),
+          )
           .length,
+      total: others.length,
     ),
   ]..sort((a, b) => a.daysLeft.compareTo(b.daysLeft));
-  return entries
-      .fold<List<MonthSection>>(
-        const [],
-        (sections, entry) =>
-            sections.isNotEmpty && sections.last.month == entry.date.month
-            ? [
-                ...sections.take(sections.length - 1),
-                MonthSection(
-                  month: entry.date.month,
-                  entries: [...sections.last.entries, entry],
-                ),
-              ]
-            : [
-                ...sections,
-                MonthSection(month: entry.date.month, entries: [entry]),
-              ],
-      )
-      .toList();
 }
+
+List<MonthCount> monthCounts(List<BirthdayEntry> entries, DateTime today) => [
+  for (var offset = 0; offset < 12; offset++)
+    MonthCount(
+      month: (today.month - 1 + offset) % 12 + 1,
+      count: entries
+          .whereType<PersonEntry>()
+          .where((e) => e.date.month == (today.month - 1 + offset) % 12 + 1)
+          .length,
+    ),
+];

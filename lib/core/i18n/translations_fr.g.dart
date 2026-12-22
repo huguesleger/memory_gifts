@@ -139,11 +139,8 @@ class Translations$birthdays$fr {
 	/// fr: 'Anniversaires'
 	String get title => 'Anniversaires';
 
-	/// fr: 'Les dates à venir dans tes groupes, sur les 12 prochains mois.'
-	String get subtitle => 'Les dates à venir dans tes groupes, sur les 12 prochains mois.';
-
-	/// fr: 'Tous · $n'
-	String all({required Object n}) => 'Tous · ${n}';
+	/// fr: 'Tous'
+	String get all => 'Tous';
 
 	/// fr: 'Noël'
 	String get christmas => 'Noël';
@@ -154,14 +151,14 @@ class Translations$birthdays$fr {
 	/// fr: 'Toi'
 	String get me => 'Toi';
 
-	List<String> get weekdaysShort => [
-		'Lun.',
-		'Mar.',
-		'Mer.',
-		'Jeu.',
-		'Ven.',
-		'Sam.',
-		'Dim.',
+	List<String> get weekdays => [
+		'lundi',
+		'mardi',
+		'mercredi',
+		'jeudi',
+		'vendredi',
+		'samedi',
+		'dimanche',
 	];
 	List<String> get monthsShort => [
 		'janv.',
@@ -170,40 +167,102 @@ class Translations$birthdays$fr {
 		'avr.',
 		'mai',
 		'juin',
-		'juillet',
+		'juil.',
 		'août',
 		'sept.',
 		'oct.',
 		'nov.',
 		'déc.',
 	];
+	List<String> get monthsChip => [
+		'Janv.',
+		'Févr.',
+		'Mars',
+		'Avr.',
+		'Mai',
+		'Juin',
+		'Juil.',
+		'Août',
+		'Sept.',
+		'Oct.',
+		'Nov.',
+		'Déc.',
+	];
 
 	/// fr: '$weekday $day $month'
 	String date({required Object weekday, required Object day, required Object month}) => '${weekday} ${day} ${month}';
+
+	/// fr: '$weekday $day'
+	String dateThisMonth({required Object weekday, required Object day}) => '${weekday} ${day}';
+
+	/// fr: 'Aujourd'hui'
+	String get today => 'Aujourd\'hui';
+
+	/// fr: 'Demain'
+	String get tomorrow => 'Demain';
+
+	/// fr: '$when, $date'
+	String soonDate({required Object when, required Object date}) => '${when}, ${date}';
+
+	/// fr: 'Bientôt'
+	String get soonTitle => 'Bientôt';
+
+	/// fr: 'Moins de 2 mois'
+	String get soonHint => 'Moins de 2 mois';
+
+	/// fr: 'Plus tard'
+	String get laterTitle => 'Plus tard';
+
+	/// fr: 'Jusqu'en $month $year'
+	String laterHint({required Object month, required Object year}) => 'Jusqu\'en ${month} ${year}';
+
+	/// fr: 'jour'
+	String get dayOne => 'jour';
+
+	/// fr: 'jours'
+	String get dayMany => 'jours';
+
+	/// fr: 'mois'
+	String get months => 'mois';
+
+	/// fr: '$covered sur $total couvert'
+	String coveredOne({required Object covered, required Object total}) => '${covered} sur ${total} couvert';
+
+	/// fr: '$covered sur $total couverts'
+	String coveredMany({required Object covered, required Object total}) => '${covered} sur ${total} couverts';
+
+	/// fr: 'Réservé'
+	String get reserved => 'Réservé';
+
+	/// fr: '1 idée libre'
+	String get freeOne => '1 idée libre';
+
+	/// fr: '$n idées libres'
+	String freeMany({required Object n}) => '${n} idées libres';
+
+	/// fr: 'Aucune idée'
+	String get noIdea => 'Aucune idée';
+
+	/// fr: 'Ta liste'
+	String get myList => 'Ta liste';
+
+	/// fr: 'Tu lui as réservé un cadeau'
+	String get featuredReserved => 'Tu lui as réservé un cadeau';
+
+	/// fr: 'Aucune idée pour l'instant'
+	String get featuredNone => 'Aucune idée pour l\'instant';
+
+	/// fr: 'Aucun anniversaire renseigné dans tes groupes pour l'instant.'
+	String get empty => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.';
+
+	/// fr: 'Aucun anniversaire ce mois-ci.'
+	String get emptyMonth => 'Aucun anniversaire ce mois-ci.';
 
 	/// fr: '$n ans'
 	String age({required Object n}) => '${n} ans';
 
 	/// fr: '1 an'
 	String get ageOne => '1 an';
-
-	/// fr: '1 réservée'
-	String get reservedOne => '1 réservée';
-
-	/// fr: '$n réservées'
-	String reservedMany({required Object n}) => '${n} réservées';
-
-	/// fr: 'Aucun souhait noté'
-	String get wishesNone => 'Aucun souhait noté';
-
-	/// fr: '1 souhait noté'
-	String get wishesOne => '1 souhait noté';
-
-	/// fr: '$n souhaits notés'
-	String wishesMany({required Object n}) => '${n} souhaits notés';
-
-	/// fr: 'Aucun anniversaire renseigné dans ce groupe pour l'instant.'
-	String get empty => 'Aucun anniversaire renseigné dans ce groupe pour l\'instant.';
 }
 
 // Path: common
@@ -1358,41 +1417,83 @@ class Translations$reservations$fr {
 
 	// Translations
 
-	/// fr: 'Mes réservations'
-	String get title => 'Mes réservations';
+	/// fr: 'À offrir'
+	String get title => 'À offrir';
 
-	/// fr: 'Ta liste de courses de cadeaux.'
-	String get subtitle => 'Ta liste de courses de cadeaux.';
-
-	/// fr: 'Tout · $n'
-	String all({required Object n}) => 'Tout · ${n}';
-
-	/// fr: 'À acheter · $n'
-	String toBuy({required Object n}) => 'À acheter · ${n}';
-
-	/// fr: 'Achetés · $n'
-	String bought({required Object n}) => 'Achetés · ${n}';
+	/// fr: 'Tes réservations'
+	String get subtitle => 'Tes réservations';
 
 	/// fr: 'À acheter'
-	String get toBuyBadge => 'À acheter';
+	String get tabToBuy => 'À acheter';
 
-	/// fr: 'Acheté'
-	String get boughtBadge => 'Acheté';
+	/// fr: 'Achetés'
+	String get tabBought => 'Achetés';
 
-	/// fr: 'Anniversaire'
-	String get birthday => 'Anniversaire';
+	/// fr: 'Offerts'
+	String get tabGiven => 'Offerts';
+
+	/// fr: 'Pour $name'
+	String forName({required Object name}) => 'Pour ${name}';
+
+	/// fr: 'un proche'
+	String get someone => 'un proche';
 
 	/// fr: 'Noël'
 	String get christmas => 'Noël';
 
-	/// fr: 'Autre occasion'
-	String get other => 'Autre occasion';
+	/// fr: 'Anniv.'
+	String get birthday => 'Anniv.';
 
-	/// fr: 'Sans occasion'
-	String get noOccasion => 'Sans occasion';
+	/// fr: 'Événement'
+	String get other => 'Événement';
 
-	/// fr: 'Un proche'
-	String get someone => 'Un proche';
+	/// fr: '$occasion, aujourd'hui'
+	String chipToday({required Object occasion}) => '${occasion}, aujourd\'hui';
+
+	/// fr: '$occasion, demain'
+	String chipTomorrow({required Object occasion}) => '${occasion}, demain';
+
+	/// fr: '$occasion, dans $n j'
+	String chipDays({required Object occasion, required Object n}) => '${occasion}, dans ${n} j';
+
+	/// fr: 'Le $date'
+	String chipDate({required Object date}) => 'Le ${date}';
+
+	/// fr: 'Offert'
+	String get givenBadge => 'Offert';
+
+	/// fr: 'J'ai acheté'
+	String get markBought => 'J\'ai acheté';
+
+	/// fr: 'C'est offert'
+	String get markGiven => 'C\'est offert';
+
+	/// fr: 'Ouvrir le lien'
+	String get openLink => 'Ouvrir le lien';
+
+	/// fr: 'Anniversaire de $name'
+	String bannerBirthday({required Object name}) => 'Anniversaire de ${name}';
+
+	/// fr: 'Noël de $name'
+	String bannerChristmas({required Object name}) => 'Noël de ${name}';
+
+	/// fr: 'Pour $name'
+	String bannerOther({required Object name}) => 'Pour ${name}';
+
+	/// fr: '$gift, à offrir aujourd'hui'
+	String bannerToday({required Object gift}) => '${gift}, à offrir aujourd\'hui';
+
+	/// fr: '$gift, à offrir demain'
+	String bannerTomorrow({required Object gift}) => '${gift}, à offrir demain';
+
+	/// fr: 'Offert'
+	String get bannerAction => 'Offert';
+
+	/// fr: 'C'est noté, cadeau acheté.'
+	String get boughtDone => 'C\'est noté, cadeau acheté.';
+
+	/// fr: 'Super, c'est offert !'
+	String get givenDone => 'Super, c\'est offert !';
 
 	/// fr: 'Rien à acheter pour l'instant'
 	String get emptyTitle => 'Rien à acheter pour l\'instant';
@@ -1403,8 +1504,14 @@ class Translations$reservations$fr {
 	/// fr: 'Voir les idées de ma famille'
 	String get emptyAction => 'Voir les idées de ma famille';
 
-	/// fr: 'Rien dans cette liste pour l'instant.'
-	String get filteredEmpty => 'Rien dans cette liste pour l\'instant.';
+	/// fr: 'Rien à acheter pour l'instant.'
+	String get emptyToBuy => 'Rien à acheter pour l\'instant.';
+
+	/// fr: 'Aucun cadeau acheté en attente d'être offert.'
+	String get emptyBought => 'Aucun cadeau acheté en attente d\'être offert.';
+
+	/// fr: 'Aucun cadeau offert pour l'instant.'
+	String get emptyGiven => 'Aucun cadeau offert pour l\'instant.';
 }
 
 // Path: shell
@@ -2481,39 +2588,66 @@ extension on Translations {
 			'auth.forgotPassword.sent.spam' => 'Rien reçu ? Pense à regarder dans tes spams.',
 			'auth.forgotPassword.backToSignIn' => 'Retour à la connexion',
 			'birthdays.title' => 'Anniversaires',
-			'birthdays.subtitle' => 'Les dates à venir dans tes groupes, sur les 12 prochains mois.',
-			'birthdays.all' => ({required Object n}) => 'Tous · ${n}',
+			'birthdays.all' => 'Tous',
 			'birthdays.christmas' => 'Noël',
 			'birthdays.child' => 'Enfant',
 			'birthdays.me' => 'Toi',
-			'birthdays.weekdaysShort.0' => 'Lun.',
-			'birthdays.weekdaysShort.1' => 'Mar.',
-			'birthdays.weekdaysShort.2' => 'Mer.',
-			'birthdays.weekdaysShort.3' => 'Jeu.',
-			'birthdays.weekdaysShort.4' => 'Ven.',
-			'birthdays.weekdaysShort.5' => 'Sam.',
-			'birthdays.weekdaysShort.6' => 'Dim.',
+			'birthdays.weekdays.0' => 'lundi',
+			'birthdays.weekdays.1' => 'mardi',
+			'birthdays.weekdays.2' => 'mercredi',
+			'birthdays.weekdays.3' => 'jeudi',
+			'birthdays.weekdays.4' => 'vendredi',
+			'birthdays.weekdays.5' => 'samedi',
+			'birthdays.weekdays.6' => 'dimanche',
 			'birthdays.monthsShort.0' => 'janv.',
 			'birthdays.monthsShort.1' => 'févr.',
 			'birthdays.monthsShort.2' => 'mars',
 			'birthdays.monthsShort.3' => 'avr.',
 			'birthdays.monthsShort.4' => 'mai',
 			'birthdays.monthsShort.5' => 'juin',
-			'birthdays.monthsShort.6' => 'juillet',
+			'birthdays.monthsShort.6' => 'juil.',
 			'birthdays.monthsShort.7' => 'août',
 			'birthdays.monthsShort.8' => 'sept.',
 			'birthdays.monthsShort.9' => 'oct.',
 			'birthdays.monthsShort.10' => 'nov.',
 			'birthdays.monthsShort.11' => 'déc.',
+			'birthdays.monthsChip.0' => 'Janv.',
+			'birthdays.monthsChip.1' => 'Févr.',
+			'birthdays.monthsChip.2' => 'Mars',
+			'birthdays.monthsChip.3' => 'Avr.',
+			'birthdays.monthsChip.4' => 'Mai',
+			'birthdays.monthsChip.5' => 'Juin',
+			'birthdays.monthsChip.6' => 'Juil.',
+			'birthdays.monthsChip.7' => 'Août',
+			'birthdays.monthsChip.8' => 'Sept.',
+			'birthdays.monthsChip.9' => 'Oct.',
+			'birthdays.monthsChip.10' => 'Nov.',
+			'birthdays.monthsChip.11' => 'Déc.',
 			'birthdays.date' => ({required Object weekday, required Object day, required Object month}) => '${weekday} ${day} ${month}',
+			'birthdays.dateThisMonth' => ({required Object weekday, required Object day}) => '${weekday} ${day}',
+			'birthdays.today' => 'Aujourd\'hui',
+			'birthdays.tomorrow' => 'Demain',
+			'birthdays.soonDate' => ({required Object when, required Object date}) => '${when}, ${date}',
+			'birthdays.soonTitle' => 'Bientôt',
+			'birthdays.soonHint' => 'Moins de 2 mois',
+			'birthdays.laterTitle' => 'Plus tard',
+			'birthdays.laterHint' => ({required Object month, required Object year}) => 'Jusqu\'en ${month} ${year}',
+			'birthdays.dayOne' => 'jour',
+			'birthdays.dayMany' => 'jours',
+			'birthdays.months' => 'mois',
+			'birthdays.coveredOne' => ({required Object covered, required Object total}) => '${covered} sur ${total} couvert',
+			'birthdays.coveredMany' => ({required Object covered, required Object total}) => '${covered} sur ${total} couverts',
+			'birthdays.reserved' => 'Réservé',
+			'birthdays.freeOne' => '1 idée libre',
+			'birthdays.freeMany' => ({required Object n}) => '${n} idées libres',
+			'birthdays.noIdea' => 'Aucune idée',
+			'birthdays.myList' => 'Ta liste',
+			'birthdays.featuredReserved' => 'Tu lui as réservé un cadeau',
+			'birthdays.featuredNone' => 'Aucune idée pour l\'instant',
+			'birthdays.empty' => 'Aucun anniversaire renseigné dans tes groupes pour l\'instant.',
+			'birthdays.emptyMonth' => 'Aucun anniversaire ce mois-ci.',
 			'birthdays.age' => ({required Object n}) => '${n} ans',
 			'birthdays.ageOne' => '1 an',
-			'birthdays.reservedOne' => '1 réservée',
-			'birthdays.reservedMany' => ({required Object n}) => '${n} réservées',
-			'birthdays.wishesNone' => 'Aucun souhait noté',
-			'birthdays.wishesOne' => '1 souhait noté',
-			'birthdays.wishesMany' => ({required Object n}) => '${n} souhaits notés',
-			'birthdays.empty' => 'Aucun anniversaire renseigné dans ce groupe pour l\'instant.',
 			'common.appName' => 'MemoryGifts',
 			'common.signOut' => 'Se déconnecter',
 			'common.retry' => 'Réessayer',
@@ -2921,6 +3055,8 @@ extension on Translations {
 			'notificationCenter.weekdaysShort.1' => 'Mar.',
 			'notificationCenter.weekdaysShort.2' => 'Mer.',
 			'notificationCenter.weekdaysShort.3' => 'Jeu.',
+			_ => null,
+		} ?? switch (path) {
 			'notificationCenter.weekdaysShort.4' => 'Ven.',
 			'notificationCenter.weekdaysShort.5' => 'Sam.',
 			'notificationCenter.weekdaysShort.6' => 'Dim.',
@@ -2948,8 +3084,6 @@ extension on Translations {
 			'notificationsSetup.title' => 'Ne rate aucun anniversaire',
 			'notificationsSetup.subtitle' => 'Active les notifications pour être prévenu au bon moment.',
 			'notificationsSetup.birthdayTitle' => 'Un anniversaire approche',
-			_ => null,
-		} ?? switch (path) {
 			'notificationsSetup.birthdayBody' => 'Un mois avant, pour trouver le bon cadeau',
 			'notificationsSetup.reservedTitle' => 'Un cadeau est réservé',
 			'notificationsSetup.reservedBody' => 'Pour ne jamais offrir la même chose',
@@ -3047,22 +3181,38 @@ extension on Translations {
 			'profileSetup.weekdays.4' => 'V',
 			'profileSetup.weekdays.5' => 'S',
 			'profileSetup.weekdays.6' => 'D',
-			'reservations.title' => 'Mes réservations',
-			'reservations.subtitle' => 'Ta liste de courses de cadeaux.',
-			'reservations.all' => ({required Object n}) => 'Tout · ${n}',
-			'reservations.toBuy' => ({required Object n}) => 'À acheter · ${n}',
-			'reservations.bought' => ({required Object n}) => 'Achetés · ${n}',
-			'reservations.toBuyBadge' => 'À acheter',
-			'reservations.boughtBadge' => 'Acheté',
-			'reservations.birthday' => 'Anniversaire',
+			'reservations.title' => 'À offrir',
+			'reservations.subtitle' => 'Tes réservations',
+			'reservations.tabToBuy' => 'À acheter',
+			'reservations.tabBought' => 'Achetés',
+			'reservations.tabGiven' => 'Offerts',
+			'reservations.forName' => ({required Object name}) => 'Pour ${name}',
+			'reservations.someone' => 'un proche',
 			'reservations.christmas' => 'Noël',
-			'reservations.other' => 'Autre occasion',
-			'reservations.noOccasion' => 'Sans occasion',
-			'reservations.someone' => 'Un proche',
+			'reservations.birthday' => 'Anniv.',
+			'reservations.other' => 'Événement',
+			'reservations.chipToday' => ({required Object occasion}) => '${occasion}, aujourd\'hui',
+			'reservations.chipTomorrow' => ({required Object occasion}) => '${occasion}, demain',
+			'reservations.chipDays' => ({required Object occasion, required Object n}) => '${occasion}, dans ${n} j',
+			'reservations.chipDate' => ({required Object date}) => 'Le ${date}',
+			'reservations.givenBadge' => 'Offert',
+			'reservations.markBought' => 'J\'ai acheté',
+			'reservations.markGiven' => 'C\'est offert',
+			'reservations.openLink' => 'Ouvrir le lien',
+			'reservations.bannerBirthday' => ({required Object name}) => 'Anniversaire de ${name}',
+			'reservations.bannerChristmas' => ({required Object name}) => 'Noël de ${name}',
+			'reservations.bannerOther' => ({required Object name}) => 'Pour ${name}',
+			'reservations.bannerToday' => ({required Object gift}) => '${gift}, à offrir aujourd\'hui',
+			'reservations.bannerTomorrow' => ({required Object gift}) => '${gift}, à offrir demain',
+			'reservations.bannerAction' => 'Offert',
+			'reservations.boughtDone' => 'C\'est noté, cadeau acheté.',
+			'reservations.givenDone' => 'Super, c\'est offert !',
 			'reservations.emptyTitle' => 'Rien à acheter pour l\'instant',
 			'reservations.emptyBody' => 'Quand tu réserves un cadeau pour un proche, il apparaît ici pour que tu n\'oublies pas de l\'acheter.',
 			'reservations.emptyAction' => 'Voir les idées de ma famille',
-			'reservations.filteredEmpty' => 'Rien dans cette liste pour l\'instant.',
+			'reservations.emptyToBuy' => 'Rien à acheter pour l\'instant.',
+			'reservations.emptyBought' => 'Aucun cadeau acheté en attente d\'être offert.',
+			'reservations.emptyGiven' => 'Aucun cadeau offert pour l\'instant.',
 			'shell.home' => 'Accueil',
 			'shell.reservations' => 'À offrir',
 			'shell.wishes' => 'Souhaits',

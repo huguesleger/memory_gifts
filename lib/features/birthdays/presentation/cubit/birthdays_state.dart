@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:memory_gifts/core/failures/failure.dart';
 import 'package:memory_gifts/features/birthdays/presentation/model/birthday_entry.dart';
-import 'package:memory_gifts/features/birthdays/presentation/model/group_filter.dart';
-import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
+import 'package:memory_gifts/features/birthdays/presentation/model/month_filter.dart';
 
 sealed class BirthdaysState extends Equatable {
   const BirthdaysState();
@@ -17,19 +16,23 @@ final class BirthdaysLoading extends BirthdaysState {
 
 final class BirthdaysLoaded extends BirthdaysState {
   const BirthdaysLoaded({
-    required this.groups,
+    required this.entries,
+    required this.months,
     required this.filter,
-    required this.peopleCount,
-    required this.sections,
   });
 
-  final List<FamilyGroup> groups;
-  final GroupFilter filter;
-  final int peopleCount;
-  final List<MonthSection> sections;
+  final List<BirthdayEntry> entries;
+  final List<MonthCount> months;
+  final MonthFilter filter;
+
+  List<BirthdayEntry> get shown => switch (filter) {
+    AllMonths() => entries,
+    OneMonth(:final month) =>
+      entries.where((e) => e.date.month == month).toList(),
+  };
 
   @override
-  List<Object?> get props => [groups, filter, peopleCount, sections];
+  List<Object?> get props => [entries, months, filter];
 }
 
 final class BirthdaysFailed extends BirthdaysState {

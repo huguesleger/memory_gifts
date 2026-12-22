@@ -16,7 +16,12 @@ Person _person(String id, String name, Birthday birthday) => Person(
   groupNames: const [],
 );
 
-Gift _gift(String id, String recipientId, GiftOccasion occasion) => Gift(
+Gift _gift(
+  String id,
+  String recipientId,
+  GiftOccasion occasion, {
+  bool archived = false,
+}) => Gift(
   id: id,
   kind: const GiftIdea(),
   title: id,
@@ -26,7 +31,7 @@ Gift _gift(String id, String recipientId, GiftOccasion occasion) => Gift(
   url: const None(),
   imageUrl: const None(),
   note: const None(),
-  archived: false,
+  archived: archived,
   occasion: Some(occasion),
   readerIds: const ['me'],
   visibility: const GroupsVisibility([]),
@@ -44,7 +49,7 @@ Reservation _reservation(
 );
 
 void main() {
-  final today = DateTime(2026, 12, 10);
+  final today = DateTime(2026, 12, 21);
   final sources = ReservationsSources(
     people: Some([
       _person(
@@ -52,50 +57,46 @@ void main() {
         'Ludmila',
         const Birthday(day: 22, month: 12, year: None()),
       ),
-      _person('sacha', 'Sacha', const Birthday(day: 3, month: 5, year: None())),
+      _person('sacha', 'Sacha', const Birthday(day: 7, month: 5, year: None())),
     ]),
     gifts: Some([
       _gift('liseuse', 'ludmila', const BirthdayOccasion()),
-      _gift('atelier', 'ludmila', const BirthdayOccasion()),
-      _gift('lego', 'sacha', const ChristmasOccasion()),
-      _gift('livre', 'sacha', const ChristmasOccasion()),
+      _gift('the', 'ludmila', const ChristmasOccasion()),
+      _gift('quad', 'sacha', const BirthdayOccasion()),
       _gift('autre', 'sacha', const ChristmasOccasion()),
-      _gift('offert', 'sacha', const ChristmasOccasion()),
+      _gift('offert', 'sacha', const ChristmasOccasion(), archived: true),
+      _gift('archive', 'sacha', const ChristmasOccasion(), archived: true),
     ]),
     reservations: Some([
-      _reservation('atelier', const ReservationBought()),
-      _reservation('liseuse', const ReservationReserved()),
-      _reservation('lego', const ReservationReserved()),
-      _reservation('livre', const ReservationReserved()),
+      _reservation('liseuse', const ReservationBought()),
+      _reservation('the', const ReservationReserved()),
+      _reservation('quad', const ReservationReserved()),
       _reservation('autre', const ReservationReserved(), by: 'papa'),
       _reservation('offert', const ReservationGiven()),
+      _reservation('archive', const ReservationReserved()),
     ]),
   );
+  final overview = sources.overview(uid: 'me', today: today).toNullable()!;
 
-  test(
-    'groups my active reservations by person and occasion, soonest first',
-    () {
-      final overview = sources.overview(uid: 'me', today: today).toNullable()!;
-      expect(
-        overview.groups.map((g) => (g.recipient.toNullable()!.id, g.daysLeft)),
-        [('ludmila', const Some(12)), ('sacha', const Some(15))],
-      );
-      expect(overview.groups.first.items.map((i) => i.gift.id), [
-        'liseuse',
-        'atelier',
-      ]);
-      expect(overview.count(const AllReservations()), 4);
-      expect(overview.count(const ToBuyReservations()), 3);
-      expect(overview.count(const BoughtReservations()), 1);
-    },
-  );
-
-  test('the bought filter keeps only groups with a bought gift', () {
-    final overview = sources.overview(uid: 'me', today: today).toNullable()!;
-    final bought = overview.visible(const BoughtReservations());
-    expect(bought.map((g) => g.items.map((i) => i.gift.id).toList()), [
-      ['atelier'],
+  test('lists my reservations by gift, soonest first', () {
+    expect(overview.items.map((i) => (i.gift.id, i.daysLeft)), [
+      ('liseuse', const Some(1)),
+      ('offert', const Some(4)),
+      ('the', const Some(4)),
+      ('quad', const Some(137)),
     ]);
+  });
+
+  test('splits the tabs by status and keeps given gifts', () {
+    List<String> ids(ReservationFilter filter) =>
+        overview.visible(filter).map((i) => i.gift.id).toList();
+    expect(ids(const ToBuyReservations()), ['the', 'quad']);
+    expect(ids(const BoughtReservations()), ['liseuse']);
+    expect(ids(const GivenReservations()), ['offert']);
+  });
+
+  test('a bought gift due tomorrow is waiting to be given', () {
+    expect(overview.toGiveNow.map((i) => i.gift.id), ['liseuse']);
   });
 
   test('waits for every source before building the list', () {

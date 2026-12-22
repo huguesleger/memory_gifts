@@ -6,7 +6,7 @@ import 'package:memory_gifts/core/util/safe_cubit.dart';
 import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/birthdays/presentation/cubit/birthdays_state.dart';
 import 'package:memory_gifts/features/birthdays/presentation/model/birthdays_sources.dart';
-import 'package:memory_gifts/features/birthdays/presentation/model/group_filter.dart';
+import 'package:memory_gifts/features/birthdays/presentation/model/month_filter.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
@@ -30,7 +30,7 @@ class BirthdaysCubit extends SafeCubit<BirthdaysState> with SkeletonLoading {
   final PeopleRepository _peopleRepository;
   final GiftRepository _giftRepository;
   BirthdaysSources _sources = const BirthdaysSources();
-  GroupFilter _filter = const AllGroups();
+  MonthFilter _filter = const AllMonths();
   List<StreamSubscription<void>> _subscriptions = const [];
 
   void start() {
@@ -65,7 +65,7 @@ class BirthdaysCubit extends SafeCubit<BirthdaysState> with SkeletonLoading {
     return unit;
   }
 
-  void select(GroupFilter filter) {
+  void select(MonthFilter filter) {
     _filter = filter;
     _update(Right(_sources));
   }
@@ -76,19 +76,21 @@ class BirthdaysCubit extends SafeCubit<BirthdaysState> with SkeletonLoading {
         _sources = sources;
         return sources.ready.match<BirthdaysState>(
           () => const BirthdaysLoading(),
-          (ready) => BirthdaysLoaded(
-            groups: ready.$1.groups,
-            filter: _filter,
-            peopleCount: peopleIn(ready.$1, const AllGroups()).length,
-            sections: monthSections(
+          (ready) {
+            final today = DateTime.now();
+            final entries = birthdayEntries(
               circle: ready.$1,
               gifts: ready.$2,
-              reservedIds: ready.$3,
-              filter: _filter,
+              reservations: ready.$3,
               uid: _uid,
-              today: DateTime.now(),
-            ),
-          ),
+              today: today,
+            );
+            return BirthdaysLoaded(
+              entries: entries,
+              months: monthCounts(entries, today),
+              filter: _filter,
+            );
+          },
         );
       }),
     );
