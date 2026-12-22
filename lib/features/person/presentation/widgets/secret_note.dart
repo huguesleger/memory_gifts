@@ -5,6 +5,7 @@ import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
+import 'package:memory_gifts/features/person/presentation/model/person_texts.dart';
 
 class SecretNote extends StatelessWidget {
   const SecretNote({super.key, required this.person, required this.isMe});
@@ -17,7 +18,7 @@ class SecretNote extends StatelessWidget {
     children: [
       Icon(
         isMe ? LucideIcons.heart : LucideIcons.lock,
-        size: 22,
+        size: 20,
         color: AppColors.violet600,
       ),
       const SizedBox(width: AppSpacing.m - 4),
@@ -25,11 +26,9 @@ class SecretNote extends StatelessWidget {
         child: Text(
           isMe
               ? t.person.mine
-              : t.person.secret(
-                  name: person.displayName.trim().split(' ').first,
-                ),
+              : t.person.secret(name: firstName(person.displayName)),
           style: GoogleFonts.inter(
-            fontSize: 16,
+            fontSize: 15.5,
             fontWeight: FontWeight.w500,
             color: AppColors.violet600,
           ),

@@ -4,23 +4,21 @@ import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_info.dart';
-import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.dart';
-import 'package:memory_gifts/features/people/domain/entities/person.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
+import 'package:memory_gifts/features/person/presentation/model/person_overview.dart';
 import 'package:memory_gifts/features/person/presentation/widgets/header_square_button.dart';
-import 'package:memory_gifts/features/person/presentation/widgets/person_identity.dart';
+import 'package:memory_gifts/features/person/presentation/widgets/person_hero_identity.dart';
+import 'package:memory_gifts/features/person/presentation/widgets/person_stats.dart';
 
 class PersonHeader extends StatelessWidget {
-  const PersonHeader({super.key, required this.person});
+  const PersonHeader({
+    super.key,
+    required this.overview,
+    required this.isLoading,
+  });
 
-  final Person person;
-
-  String get _details => [
-    ...person.birthday.match(
-      () => const <String>[],
-      (birthday) => [birthdayDateLabel(birthday)],
-    ),
-    ...person.groupNames,
-  ].join(' · ');
+  final PersonOverview overview;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) => ColoredBox(
@@ -49,8 +47,13 @@ class PersonHeader extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.m),
-                PersonIdentity(person: person, details: _details),
+                const SizedBox(height: AppSpacing.l - 4),
+                PersonHeroIdentity(person: overview.person),
+                const SizedBox(height: AppSpacing.l + 4),
+                AppSkeletonizer(
+                  enabled: isLoading,
+                  child: PersonStats(overview: overview),
+                ),
               ],
             ),
           ),

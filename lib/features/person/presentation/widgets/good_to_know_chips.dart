@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:fpdart/fpdart.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/features/person/presentation/widgets/info_chip.dart';
 import 'package:memory_gifts/features/profile/domain/entities/useful_info.dart';
 import 'package:memory_gifts/features/useful_info/presentation/color_catalog.dart';
 import 'package:memory_gifts/features/useful_info/presentation/widgets/color_dot.dart';
-import 'package:memory_gifts/features/useful_info/presentation/widgets/info_tag.dart';
 
-class GoodToKnowSummary extends StatelessWidget {
-  const GoodToKnowSummary({super.key, required this.info});
+class GoodToKnowChips extends StatelessWidget {
+  const GoodToKnowChips({super.key, required this.info});
 
   static const int _maxDots = 4;
 
@@ -24,10 +23,20 @@ class GoodToKnowSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-    spacing: AppSpacing.s,
-    runSpacing: AppSpacing.s,
+    spacing: AppSpacing.s + 2,
+    runSpacing: AppSpacing.s + 2,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
+      if (info.top.isNotEmpty)
+        InfoChip(label: t.person.sizeTop(size: info.top)),
+      if (info.bottom.isNotEmpty)
+        InfoChip(label: t.person.sizeBottom(size: info.bottom)),
+      if (info.shoes.isNotEmpty)
+        InfoChip(label: t.person.sizeShoes(size: info.shoes)),
+      if (info.allergies.isNotEmpty)
+        InfoChip(label: info.allergies.first, foreground: AppColors.error),
+      if (info.owned.isNotEmpty)
+        InfoChip(label: _owned, foreground: AppColors.mintDark),
       if (info.colors.isNotEmpty)
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -36,19 +45,10 @@ class GoodToKnowSummary extends StatelessWidget {
             for (final key in info.colors.take(_maxDots))
               ...catalogColor(key).match(
                 () => const <Widget>[],
-                (color) => [ColorDot(color: color, size: 24)],
+                (color) => [ColorDot(color: color, size: 26)],
               ),
           ],
         ),
-      if (info.allergies.isNotEmpty)
-        InfoTag(
-          label: info.allergies.first,
-          tone: const WarningTone(),
-          leading: const Some(LucideIcons.triangleAlert),
-          isCompact: true,
-        ),
-      if (info.owned.isNotEmpty)
-        InfoTag(label: _owned, tone: const OwnedTone(), isCompact: true),
     ],
   );
 }

@@ -15,6 +15,11 @@ class PersonOverview {
   final List<PersonGift> gifts;
   final Option<int> daysLeft;
 
-  int get reservedCount =>
-      gifts.where((gift) => gift.status is! GiftAvailable).length;
+  List<PersonGift> get available =>
+      gifts.where((gift) => gift.status is GiftAvailable).toList();
+
+  List<PersonGift> get reserved =>
+      gifts.where((gift) => gift.status is! GiftAvailable).toList();
+
+  int get reservedCount => reserved.length;
 }

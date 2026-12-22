@@ -9,7 +9,6 @@ import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dar
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 import 'package:memory_gifts/features/person/presentation/cubit/person_state.dart';
-import 'package:memory_gifts/features/person/presentation/model/gift_filter.dart';
 import 'package:memory_gifts/features/person/presentation/model/person_sources.dart';
 
 class PersonCubit extends SafeCubit<PersonState> with SkeletonLoading {
@@ -68,12 +67,6 @@ class PersonCubit extends SafeCubit<PersonState> with SkeletonLoading {
     return unit;
   }
 
-  void selectFilter(GiftFilter filter) =>
-      _whenLoaded((loaded) => emit(loaded.copyWith(filter: filter)));
-
-  void selectOccasion(Option<GiftOccasion> occasion) =>
-      _whenLoaded((loaded) => emit(loaded.copyWith(occasion: occasion)));
-
   void reserve(Gift gift) =>
       _act(gift.id, _giftRepository.reserve(gift: gift, uid: _uid));
 
@@ -98,7 +91,7 @@ class PersonCubit extends SafeCubit<PersonState> with SkeletonLoading {
           pendingIds: {...loaded.pendingIds}..remove(giftId),
           actionFailure: failure.match(() => loaded.actionFailure, Some.new),
         ),
-        final other => other,
+        PersonLoading() || PersonFailed() => state,
       };
 
   void _whenLoaded(void Function(PersonLoaded loaded) action) =>

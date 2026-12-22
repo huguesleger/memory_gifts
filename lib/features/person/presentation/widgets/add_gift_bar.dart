@@ -6,6 +6,7 @@ import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
+import 'package:memory_gifts/features/person/presentation/model/person_texts.dart';
 
 class AddGiftBar extends StatelessWidget {
   const AddGiftBar({super.key, required this.person, required this.isMe});
@@ -22,7 +23,7 @@ class AddGiftBar extends StatelessWidget {
       child: AppButton.primary(
         label: isMe
             ? t.person.addWish
-            : t.person.addFor(name: person.displayName.trim().split(' ').first),
+            : t.person.addFor(name: firstName(person.displayName)),
         icon: const Some(Icon(LucideIcons.plus, size: 28)),
         onPressed: Some(
           () => openGiftForm(context, recipientId: Some(person.id)),

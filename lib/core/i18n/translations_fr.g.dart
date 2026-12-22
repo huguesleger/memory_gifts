@@ -1200,53 +1200,8 @@ class Translations$person$fr {
 	/// fr: 'Retour'
 	String get back => 'Retour';
 
-	/// fr: 'C'est aujourd'hui !'
-	String get today => 'C\'est aujourd\'hui !';
-
-	/// fr: 'Avant son anniversaire'
-	String get beforeTheirBirthday => 'Avant son anniversaire';
-
-	/// fr: 'Avant ton anniversaire'
-	String get beforeMyBirthday => 'Avant ton anniversaire';
-
-	/// fr: 'Disponibles'
-	String get available => 'Disponibles';
-
-	/// fr: 'Réservés'
-	String get reserved => 'Réservés';
-
-	/// fr: 'Achetés'
-	String get bought => 'Achetés';
-
-	/// fr: 'Toutes les occasions'
-	String get allOccasions => 'Toutes les occasions';
-
-	/// fr: 'Anniversaire'
-	String get occasionBirthday => 'Anniversaire';
-
-	/// fr: 'Noël'
-	String get occasionChristmas => 'Noël';
-
-	/// fr: 'Autre'
-	String get occasionOther => 'Autre';
-
-	/// fr: 'Son souhait'
-	String get theirWish => 'Son souhait';
-
-	/// fr: 'Mon souhait'
-	String get myWish => 'Mon souhait';
-
-	/// fr: 'Ton idée'
-	String get myIdea => 'Ton idée';
-
-	/// fr: 'Idée de $name'
-	String ideaOf({required Object name}) => 'Idée de ${name}';
-
 	/// fr: 'Je le prends'
 	String get take => 'Je le prends';
-
-	/// fr: 'Je ne le prends plus'
-	String get release => 'Je ne le prends plus';
 
 	/// fr: 'Réservé par toi'
 	String get reservedByMe => 'Réservé par toi';
@@ -1263,15 +1218,6 @@ class Translations$person$fr {
 	/// fr: 'Déjà acheté'
 	String get boughtOther => 'Déjà acheté';
 
-	/// fr: 'Aucune idée disponible pour l'instant.'
-	String get emptyAvailable => 'Aucune idée disponible pour l\'instant.';
-
-	/// fr: 'Aucun cadeau réservé.'
-	String get emptyReserved => 'Aucun cadeau réservé.';
-
-	/// fr: 'Aucun cadeau acheté.'
-	String get emptyBought => 'Aucun cadeau acheté.';
-
 	/// fr: 'Ta liste de souhaits est vide.'
 	String get emptyMine => 'Ta liste de souhaits est vide.';
 
@@ -1287,44 +1233,98 @@ class Translations$person$fr {
 	/// fr: 'jours'
 	String get dayMany => 'jours';
 
-	/// fr: '$reserved $gifts sur $total $ideas'
-	String reservedSummary({required Object reserved, required Object gifts, required Object total, required Object ideas}) => '${reserved} ${gifts} sur ${total} ${ideas}';
-
-	/// fr: 'cadeau réservé'
-	String get giftOne => 'cadeau réservé';
-
-	/// fr: 'cadeaux réservés'
-	String get giftMany => 'cadeaux réservés';
-
-	/// fr: 'idée'
-	String get ideaOne => 'idée';
-
-	/// fr: 'idées'
-	String get ideaMany => 'idées';
-
-	/// fr: '$n $wishes dans ta liste'
-	String wishSummary({required Object n, required Object wishes}) => '${n} ${wishes} dans ta liste';
-
-	/// fr: 'souhait'
-	String get wishOne => 'souhait';
-
-	/// fr: 'souhaits'
-	String get wishMany => 'souhaits';
-
 	/// fr: 'Plus d'options'
 	String get more => 'Plus d\'options';
 
-	/// fr: 'Page secrète : $name ne la voit jamais'
-	String secret({required Object name}) => 'Page secrète : ${name} ne la voit jamais';
+	/// fr: 'Page secrète, $name ne la voit jamais'
+	String secret({required Object name}) => 'Page secrète, ${name} ne la voit jamais';
 
 	/// fr: 'Tes proches voient tes souhaits, mais qui les offre reste une surprise'
 	String get mine => 'Tes proches voient tes souhaits, mais qui les offre reste une surprise';
 
-	/// fr: 'Idées pour $name'
-	String ideasFor({required Object name}) => 'Idées pour ${name}';
+	/// fr: 'Enfant'
+	String get childTag => 'Enfant';
 
-	/// fr: 'Note'
-	String get note => 'Note';
+	/// fr: '$age le $date'
+	String birthdayAge({required Object age, required Object date}) => '${age} le ${date}';
+
+	/// fr: 'Anniversaire le $date'
+	String birthdayOn({required Object date}) => 'Anniversaire le ${date}';
+
+	/// fr: 'Aujourd'hui'
+	String get todayValue => 'Aujourd\'hui';
+
+	/// fr: 'c'est son anniversaire'
+	String get todayTheirs => 'c\'est son anniversaire';
+
+	/// fr: 'c'est ton anniversaire'
+	String get todayMine => 'c\'est ton anniversaire';
+
+	/// fr: 'avant son anniversaire'
+	String get beforeTheirs => 'avant son anniversaire';
+
+	/// fr: 'avant ton anniversaire'
+	String get beforeMine => 'avant ton anniversaire';
+
+	/// fr: '$reserved sur $total'
+	String reservedValue({required Object reserved, required Object total}) => '${reserved} sur ${total}';
+
+	/// fr: 'idée déjà réservée'
+	String get reservedLabelOne => 'idée déjà réservée';
+
+	/// fr: 'idées déjà réservées'
+	String get reservedLabelMany => 'idées déjà réservées';
+
+	/// fr: 'dans ta liste'
+	String get wishesLabel => 'dans ta liste';
+
+	/// fr: 'À prendre'
+	String get toTake => 'À prendre';
+
+	/// fr: 'Déjà réservé'
+	String get alreadyReserved => 'Déjà réservé';
+
+	/// fr: 'Tes souhaits'
+	String get myWishes => 'Tes souhaits';
+
+	/// fr: '1 idée'
+	String get ideasCountOne => '1 idée';
+
+	/// fr: '$n idées'
+	String ideasCountMany({required Object n}) => '${n} idées';
+
+	/// fr: '1 souhait'
+	String get wishesCountOne => '1 souhait';
+
+	/// fr: '$n souhaits'
+	String wishesCountMany({required Object n}) => '${n} souhaits';
+
+	/// fr: 'son souhait'
+	String get originWishLower => 'son souhait';
+
+	/// fr: 'ton souhait'
+	String get originMyWishLower => 'ton souhait';
+
+	/// fr: 'ton idée'
+	String get originMineLower => 'ton idée';
+
+	/// fr: 'idée de $name'
+	String originOfLower({required Object name}) => 'idée de ${name}';
+
+	/// fr: 'Disponible'
+	String get availableChip => 'Disponible';
+
+	/// fr: 'Haut $size'
+	String sizeTop({required Object size}) => 'Haut ${size}';
+
+	/// fr: 'Bas $size'
+	String sizeBottom({required Object size}) => 'Bas ${size}';
+
+	/// fr: 'Pointure $size'
+	String sizeShoes({required Object size}) => 'Pointure ${size}';
+
+	/// fr: 'Aucune idée pour l'instant. Ajoute la première !'
+	String get emptyIdeas => 'Aucune idée pour l\'instant. Ajoute la première !';
 }
 
 // Path: profileSetup
@@ -3106,48 +3106,48 @@ extension on Translations {
 			'onboarding.register' => 'Créer mon compte',
 			'onboarding.signIn' => 'J\'ai déjà un compte',
 			'person.back' => 'Retour',
-			'person.today' => 'C\'est aujourd\'hui !',
-			'person.beforeTheirBirthday' => 'Avant son anniversaire',
-			'person.beforeMyBirthday' => 'Avant ton anniversaire',
-			'person.available' => 'Disponibles',
-			'person.reserved' => 'Réservés',
-			'person.bought' => 'Achetés',
-			'person.allOccasions' => 'Toutes les occasions',
-			'person.occasionBirthday' => 'Anniversaire',
-			'person.occasionChristmas' => 'Noël',
-			'person.occasionOther' => 'Autre',
-			'person.theirWish' => 'Son souhait',
-			'person.myWish' => 'Mon souhait',
-			'person.myIdea' => 'Ton idée',
-			'person.ideaOf' => ({required Object name}) => 'Idée de ${name}',
 			'person.take' => 'Je le prends',
-			'person.release' => 'Je ne le prends plus',
 			'person.reservedByMe' => 'Réservé par toi',
 			'person.reservedBy' => ({required Object name}) => 'Réservé par ${name}',
 			'person.reservedAnonymous' => 'Déjà réservé',
 			'person.boughtByMe' => 'Acheté par toi',
 			'person.boughtOther' => 'Déjà acheté',
-			'person.emptyAvailable' => 'Aucune idée disponible pour l\'instant.',
-			'person.emptyReserved' => 'Aucun cadeau réservé.',
-			'person.emptyBought' => 'Aucun cadeau acheté.',
 			'person.emptyMine' => 'Ta liste de souhaits est vide.',
 			'person.addFor' => ({required Object name}) => 'Ajouter une idée pour ${name}',
 			'person.addWish' => 'Ajouter un souhait',
 			'person.dayOne' => 'jour',
 			'person.dayMany' => 'jours',
-			'person.reservedSummary' => ({required Object reserved, required Object gifts, required Object total, required Object ideas}) => '${reserved} ${gifts} sur ${total} ${ideas}',
-			'person.giftOne' => 'cadeau réservé',
-			'person.giftMany' => 'cadeaux réservés',
-			'person.ideaOne' => 'idée',
-			'person.ideaMany' => 'idées',
-			'person.wishSummary' => ({required Object n, required Object wishes}) => '${n} ${wishes} dans ta liste',
-			'person.wishOne' => 'souhait',
-			'person.wishMany' => 'souhaits',
 			'person.more' => 'Plus d\'options',
-			'person.secret' => ({required Object name}) => 'Page secrète : ${name} ne la voit jamais',
+			'person.secret' => ({required Object name}) => 'Page secrète, ${name} ne la voit jamais',
 			'person.mine' => 'Tes proches voient tes souhaits, mais qui les offre reste une surprise',
-			'person.ideasFor' => ({required Object name}) => 'Idées pour ${name}',
-			'person.note' => 'Note',
+			'person.childTag' => 'Enfant',
+			'person.birthdayAge' => ({required Object age, required Object date}) => '${age} le ${date}',
+			'person.birthdayOn' => ({required Object date}) => 'Anniversaire le ${date}',
+			'person.todayValue' => 'Aujourd\'hui',
+			'person.todayTheirs' => 'c\'est son anniversaire',
+			'person.todayMine' => 'c\'est ton anniversaire',
+			'person.beforeTheirs' => 'avant son anniversaire',
+			'person.beforeMine' => 'avant ton anniversaire',
+			'person.reservedValue' => ({required Object reserved, required Object total}) => '${reserved} sur ${total}',
+			'person.reservedLabelOne' => 'idée déjà réservée',
+			'person.reservedLabelMany' => 'idées déjà réservées',
+			'person.wishesLabel' => 'dans ta liste',
+			'person.toTake' => 'À prendre',
+			'person.alreadyReserved' => 'Déjà réservé',
+			'person.myWishes' => 'Tes souhaits',
+			'person.ideasCountOne' => '1 idée',
+			'person.ideasCountMany' => ({required Object n}) => '${n} idées',
+			'person.wishesCountOne' => '1 souhait',
+			'person.wishesCountMany' => ({required Object n}) => '${n} souhaits',
+			'person.originWishLower' => 'son souhait',
+			'person.originMyWishLower' => 'ton souhait',
+			'person.originMineLower' => 'ton idée',
+			'person.originOfLower' => ({required Object name}) => 'idée de ${name}',
+			'person.availableChip' => 'Disponible',
+			'person.sizeTop' => ({required Object size}) => 'Haut ${size}',
+			'person.sizeBottom' => ({required Object size}) => 'Bas ${size}',
+			'person.sizeShoes' => ({required Object size}) => 'Pointure ${size}',
+			'person.emptyIdeas' => 'Aucune idée pour l\'instant. Ajoute la première !',
 			'profileSetup.step' => 'Ton profil',
 			'profileSetup.title' => ({required Object name}) => 'Ravi de te rencontrer, ${name} !',
 			'profileSetup.titleAnonymous' => 'Ravi de te rencontrer !',
