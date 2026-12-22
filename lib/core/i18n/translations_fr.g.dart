@@ -1685,11 +1685,11 @@ class Translations$wishes$fr {
 	/// fr: 'Mes souhaits'
 	String get title => 'Mes souhaits';
 
-	/// fr: 'Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.'
-	String get subtitle => 'Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.';
+	/// fr: 'Ta famille voit ta liste, jamais qui réserve.'
+	String get subtitle => 'Ta famille voit ta liste, jamais qui réserve.';
 
-	/// fr: 'Tout · $n'
-	String all({required Object n}) => 'Tout · ${n}';
+	/// fr: 'Tout'
+	String get all => 'Tout';
 
 	/// fr: 'Anniversaire'
 	String get birthday => 'Anniversaire';
@@ -1700,8 +1700,8 @@ class Translations$wishes$fr {
 	/// fr: 'Autre'
 	String get other => 'Autre';
 
-	/// fr: 'Ajouter un souhait'
-	String get add => 'Ajouter un souhait';
+	/// fr: 'Ajouter'
+	String get add => 'Ajouter';
 
 	/// fr: 'Fais ta liste d'envies'
 	String get emptyTitle => 'Fais ta liste d\'envies';
@@ -1714,6 +1714,9 @@ class Translations$wishes$fr {
 
 	/// fr: 'Aucun souhait pour cette occasion.'
 	String get filteredEmpty => 'Aucun souhait pour cette occasion.';
+
+	/// fr: 'Ouvrir le lien'
+	String get openLink => 'Ouvrir le lien';
 }
 
 // Path: auth.rules
@@ -3268,16 +3271,17 @@ extension on Translations {
 			'welcome.signIn' => 'Se connecter',
 			'welcome.register' => 'Créer un compte',
 			'wishes.title' => 'Mes souhaits',
-			'wishes.subtitle' => 'Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.',
-			'wishes.all' => ({required Object n}) => 'Tout · ${n}',
+			'wishes.subtitle' => 'Ta famille voit ta liste, jamais qui réserve.',
+			'wishes.all' => 'Tout',
 			'wishes.birthday' => 'Anniversaire',
 			'wishes.christmas' => 'Noël',
 			'wishes.other' => 'Autre',
-			'wishes.add' => 'Ajouter un souhait',
+			'wishes.add' => 'Ajouter',
 			'wishes.emptyTitle' => 'Fais ta liste d\'envies',
 			'wishes.emptyBody' => 'Note ce qui te ferait plaisir : ta famille saura quoi t\'offrir, et tu garderas la surprise de qui l\'a réservé.',
 			'wishes.emptyAction' => 'Ajouter mon premier souhait',
 			'wishes.filteredEmpty' => 'Aucun souhait pour cette occasion.',
+			'wishes.openLink' => 'Ouvrir le lien',
 			_ => null,
 		};
 	}

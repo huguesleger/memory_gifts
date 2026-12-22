@@ -45,24 +45,24 @@ class WishesScreen extends StatelessWidget {
           children: [
             Padding(
               padding: AppSpacing.paddingHorizontal,
-              child: WishesHeader(showSubtitle: !isEmpty),
+              child: WishesHeader(showSubtitle: !isEmpty, onAdd: add),
             ),
             if (isEmpty) ...[
               const SizedBox(height: AppSpacing.xl),
               WishesEmpty(onAdd: add),
             ] else ...[
-              const SizedBox(height: AppSpacing.l - 4),
+              const SizedBox(height: AppSpacing.l),
               AppSkeletonizer(
                 enabled: isLoading,
                 child: WishFilters(
                   selected: state.filter,
-                  total: state.wishes.length,
+                  wishes: state.wishes,
                 ),
               ),
               const SizedBox(height: AppSpacing.l - 4),
               AppSkeletonizer(
                 enabled: isLoading,
-                child: WishGrid(wishes: visible, onAdd: add),
+                child: WishGrid(wishes: visible),
               ),
               if (visible.isEmpty)
                 Padding(

@@ -8,8 +8,8 @@ String occasionName(GiftOccasion occasion) => switch (occasion) {
   OtherOccasion() => t.wishes.other,
 };
 
-String filterLabel(WishFilter filter, int total) => switch (filter) {
-  AllWishes() => t.wishes.all(n: total),
+String filterLabel(WishFilter filter) => switch (filter) {
+  AllWishes() => t.wishes.all,
   BirthdayWishes() => t.wishes.birthday,
   ChristmasWishes() => t.wishes.christmas,
   OtherWishes() => t.wishes.other,

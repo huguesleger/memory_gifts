@@ -8,6 +8,7 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/wishes/presentation/model/wish_texts.dart';
+import 'package:memory_gifts/features/wishes/presentation/widgets/wish_link_button.dart';
 
 class WishCardImage extends StatelessWidget {
   const WishCardImage({super.key, required this.gift, required this.index});
@@ -23,17 +24,12 @@ class WishCardImage extends StatelessWidget {
         PersonAvatar.palette[_paletteOrder[index % _paletteOrder.length]];
     final placeholder = ColoredBox(
       color: background,
-      child: Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.l + 4),
-        child: Center(
-          child: Icon(LucideIcons.gift, size: 40, color: foreground),
-        ),
-      ),
+      child: Center(child: Icon(LucideIcons.gift, size: 48, color: foreground)),
     );
     return ClipRRect(
       borderRadius: AppRadius.fieldBorder,
       child: SizedBox(
-        height: 120,
+        height: 150,
         width: double.infinity,
         child: Stack(
           fit: StackFit.expand,
@@ -46,6 +42,16 @@ class WishCardImage extends StatelessWidget {
                 placeholder: (_, _) => const ImageBone(),
                 errorWidget: (_, _, _) => placeholder,
               ),
+            ),
+            ...gift.url.match(
+              () => const <Widget>[],
+              (url) => [
+                Positioned(
+                  top: AppSpacing.s + 2,
+                  right: AppSpacing.s + 2,
+                  child: WishLinkButton(url: url),
+                ),
+              ],
             ),
             ...gift.occasion.match(
               () => const <Widget>[],

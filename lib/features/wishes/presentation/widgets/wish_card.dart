@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
-import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
+import 'package:memory_gifts/features/gift_detail/presentation/model/detail_texts.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/open_gift_detail.dart';
-import 'package:memory_gifts/features/person/presentation/widgets/gift_meta.dart';
 import 'package:memory_gifts/features/wishes/presentation/widgets/wish_card_image.dart';
 
 class WishCard extends StatelessWidget {
@@ -32,24 +32,38 @@ class WishCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.s,
-                AppSpacing.m - 4,
+                AppSpacing.m - 2,
                 AppSpacing.s,
-                0,
+                AppSpacing.s,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.xs,
                 children: [
                   Text(
                     gift.title,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypo.itemTitle.copyWith(
-                      fontSize: 17,
-                      height: 1.25,
+                    style: GoogleFonts.inter(
+                      fontSize: 17.5,
+                      height: 1.3,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xs),
-                  GiftMeta(gift: gift),
+                  ...gift.price.match(
+                    () => const <Widget>[],
+                    (price) => [
+                      Text(
+                        priceLabel(price),
+                        style: GoogleFonts.outfit(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.violet700,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),

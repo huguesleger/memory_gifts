@@ -1,13 +1,14 @@
 {
   "title": "Mes souhaits",
-  "subtitle": "Ce qui te ferait plaisir. Ta famille le voit, mais tu ne sauras jamais qui a réservé quoi.",
-  "all": "Tout · $n",
+  "subtitle": "Ta famille voit ta liste, jamais qui réserve.",
+  "all": "Tout",
   "birthday": "Anniversaire",
   "christmas": "Noël",
   "other": "Autre",
-  "add": "Ajouter un souhait",
+  "add": "Ajouter",
   "emptyTitle": "Fais ta liste d'envies",
   "emptyBody": "Note ce qui te ferait plaisir : ta famille saura quoi t'offrir, et tu garderas la surprise de qui l'a réservé.",
   "emptyAction": "Ajouter mon premier souhait",
-  "filteredEmpty": "Aucun souhait pour cette occasion."
+  "filteredEmpty": "Aucun souhait pour cette occasion.",
+  "openLink": "Ouvrir le lien"
 }
