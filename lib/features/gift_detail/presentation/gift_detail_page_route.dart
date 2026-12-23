@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/gift_detail_bones.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/error/error_page.dart';
@@ -9,6 +10,7 @@ import 'package:memory_gifts/features/gift_detail/presentation/cubit/gift_detail
 import 'package:memory_gifts/features/gift_detail/presentation/cubit/gift_detail_state.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/gift_detail_screen.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/widgets/detail_message.dart';
+import 'package:memory_gifts/features/gift_given/presentation/open_gift_given.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 
 class GiftDetailPageRoute extends StatelessWidget {
@@ -33,14 +35,17 @@ class GiftDetailPageRoute extends StatelessWidget {
     child: BlocConsumer<GiftDetailCubit, GiftDetailState>(
       listenWhen: (previous, current) => switch ((previous, current)) {
         (final GiftDetailLoaded before, final GiftDetailLoaded after) =>
-          before.actionFailure != after.actionFailure,
+          before.actionFailure != after.actionFailure ||
+              before.celebration != after.celebration,
         (GiftDetailLoaded(), GiftDetailGone(deletedByMe: true)) => true,
         _ => false,
       },
       listener: (context, state) => switch (state) {
-        GiftDetailLoaded(:final actionFailure) => actionFailure.map(
-          (failure) => showFailure(context, failure),
-        ),
+        GiftDetailLoaded(:final actionFailure, :final celebration) =>
+          celebration.match(
+            () => actionFailure.map((failure) => showFailure(context, failure)),
+            (given) => Some(openGiftGiven(context, given)),
+          ),
         GiftDetailGone() => _closeAfterDelete(context),
         GiftDetailLoading() || GiftDetailFailed() => null,
       },

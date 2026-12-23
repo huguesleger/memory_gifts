@@ -12,6 +12,7 @@ class ReservedItem extends Equatable {
     required this.status,
     required this.date,
     required this.daysLeft,
+    this.reservedAt = const None(),
   });
 
   static const int _giveSoonDays = 1;
@@ -21,6 +22,7 @@ class ReservedItem extends Equatable {
   final ReservationStatus status;
   final Option<DateTime> date;
   final Option<int> daysLeft;
+  final Option<DateTime> reservedAt;
 
   bool matches(ReservationFilter filter) => switch (filter) {
     ToBuyReservations() => status is ReservationReserved,
@@ -33,5 +35,12 @@ class ReservedItem extends Equatable {
       daysLeft.match(() => false, (days) => days <= _giveSoonDays);
 
   @override
-  List<Object?> get props => [gift, recipient, status, date, daysLeft];
+  List<Object?> get props => [
+    gift,
+    recipient,
+    status,
+    date,
+    daysLeft,
+    reservedAt,
+  ];
 }

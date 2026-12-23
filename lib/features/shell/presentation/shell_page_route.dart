@@ -6,6 +6,7 @@ import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/share/presentation/share_listener.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
+import 'package:memory_gifts/features/shell/presentation/open_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/shell_screen.dart';
 
 class ShellPageRoute extends StatelessWidget {
@@ -23,6 +24,7 @@ class ShellPageRoute extends StatelessWidget {
       ),
     ],
     child: PushListener(
+      key: appShellKey,
       user: user,
       child: ShareListener(
         user: user,

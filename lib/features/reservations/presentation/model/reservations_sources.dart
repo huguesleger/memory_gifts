@@ -50,6 +50,7 @@ class ReservationsSources {
         status: reservation.status,
         date: date,
         daysLeft: date.map((d) => d.difference(startOfDay(today)).inDays),
+        reservedAt: reservation.reservedAt,
       );
     }
 

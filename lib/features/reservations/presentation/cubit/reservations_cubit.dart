@@ -10,6 +10,8 @@ import 'package:memory_gifts/features/reservations/presentation/cubit/reservatio
 import 'package:memory_gifts/features/reservations/presentation/model/reservation_feedback.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservation_filter.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservations_sources.dart';
+import 'package:memory_gifts/features/reservations/presentation/model/reservation_texts.dart';
+import 'package:memory_gifts/features/reservations/presentation/model/reserved_item.dart';
 
 class ReservationsCubit extends SafeCubit<ReservationsState>
     with SkeletonLoading {
@@ -75,8 +77,11 @@ class ReservationsCubit extends SafeCubit<ReservationsState>
   void markBought(String giftId) =>
       _act(giftId, _giftRepository.markBought(giftId), MarkedBought(giftId));
 
-  void markGiven(String giftId) =>
-      _act(giftId, _giftRepository.markGiven(giftId), MarkedGiven(giftId));
+  void markGiven(ReservedItem item) => _act(
+    item.gift.id,
+    _giftRepository.markGiven(item.gift.id),
+    MarkedGiven(item.gift.id, givenFromItem(item)),
+  );
 
   void _act(
     String giftId,

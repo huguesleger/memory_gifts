@@ -21,7 +21,9 @@ final class DetailReservedBy extends DetailStatus {
 }
 
 final class DetailBoughtByMe extends DetailStatus {
-  const DetailBoughtByMe();
+  const DetailBoughtByMe(this.reservedAt);
+
+  final Option<DateTime> reservedAt;
 }
 
 final class DetailBoughtBy extends DetailStatus {

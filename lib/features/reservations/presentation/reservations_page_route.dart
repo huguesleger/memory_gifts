@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_failure.dart';
 import 'package:memory_gifts/core/widgets/feedback/show_success.dart';
+import 'package:memory_gifts/features/gift_given/presentation/open_gift_given.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservation_feedback.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reservations_bones.dart';
 import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
@@ -33,7 +34,7 @@ class ReservationsPageRoute extends StatelessWidget {
         () {},
         (feedback) => switch (feedback) {
           MarkedBought() => showSuccess(context, t.reservations.boughtDone),
-          MarkedGiven() => showSuccess(context, t.reservations.givenDone),
+          MarkedGiven(:final given) => openGiftGiven(context, given),
           ActionFailed(:final failure) => showFailure(context, failure),
         },
       ),

@@ -1,0 +1,13 @@
+{
+  "close": "Fermer",
+  "title": "Cadeau offert !",
+  "birthdayChip": "Anniversaire de $name",
+  "christmasChip": "Noël de $name",
+  "otherChip": "Pour $name",
+  "birthdayMessage": "Joyeux anniversaire à $name ! « $gift » rejoint tes cadeaux offerts.",
+  "christmasMessage": "Joyeux Noël à $name ! « $gift » rejoint tes cadeaux offerts.",
+  "otherMessage": "Belle attention pour $name ! « $gift » rejoint tes cadeaux offerts.",
+  "reservedThenGiven": "Réservé le $date, offert aujourd'hui",
+  "givenToday": "Offert aujourd'hui",
+  "seeReservations": "Voir mes autres réservations"
+}

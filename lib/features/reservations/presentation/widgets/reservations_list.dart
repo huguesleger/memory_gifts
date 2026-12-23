@@ -35,7 +35,7 @@ class ReservationsList extends StatelessWidget {
           GiveBanner(
             item: item,
             isPending: state.isPending(item.gift.id),
-            onGiven: () => cubit.markGiven(item.gift.id),
+            onGiven: () => cubit.markGiven(item),
           ),
         if (items.isEmpty)
           Padding(
@@ -52,7 +52,7 @@ class ReservationsList extends StatelessWidget {
             index: index,
             isPending: state.isPending(item.gift.id),
             onBought: () => cubit.markBought(item.gift.id),
-            onGiven: () => cubit.markGiven(item.gift.id),
+            onGiven: () => cubit.markGiven(item),
           ),
       ],
     );

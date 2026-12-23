@@ -62,7 +62,7 @@ class GiftDetailSources {
                         : DetailReservedBy(name(r.reservedBy)),
                   ReservationBought() =>
                     r.reservedBy == uid
-                        ? const DetailBoughtByMe()
+                        ? DetailBoughtByMe(r.reservedAt)
                         : DetailBoughtBy(name(r.reservedBy)),
                   ReservationGiven() => const DetailGiven(),
                 },

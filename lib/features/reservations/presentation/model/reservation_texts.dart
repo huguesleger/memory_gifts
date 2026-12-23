@@ -2,6 +2,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/detail_texts.dart';
+import 'package:memory_gifts/features/gift_given/presentation/model/given_gift.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reserved_item.dart';
 
 const int _soonDays = 7;
@@ -56,4 +57,12 @@ String bannerSubtitle(ReservedItem item) => item.daysLeft.match(
   (days) => days == 0
       ? t.reservations.bannerToday(gift: item.gift.title)
       : t.reservations.bannerTomorrow(gift: item.gift.title),
+);
+
+GivenGift givenFromItem(ReservedItem item) => GivenGift(
+  recipientName: recipientName(item),
+  title: item.gift.title,
+  occasion: item.gift.occasion,
+  reservedAt: item.reservedAt,
+  imageUrl: item.gift.imageUrl,
 );

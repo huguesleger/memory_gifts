@@ -48,6 +48,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$family$fr family = Translations$family$fr.internal(_root);
 	late final Translations$giftDetail$fr giftDetail = Translations$giftDetail$fr.internal(_root);
 	late final Translations$giftForm$fr giftForm = Translations$giftForm$fr.internal(_root);
+	late final Translations$giftGiven$fr giftGiven = Translations$giftGiven$fr.internal(_root);
 	late final Translations$groupSetup$fr groupSetup = Translations$groupSetup$fr.internal(_root);
 	late final Translations$home$fr home = Translations$home$fr.internal(_root);
 	late final Translations$myProfile$fr myProfile = Translations$myProfile$fr.internal(_root);
@@ -849,6 +850,48 @@ class Translations$giftForm$fr {
 	String neverSeenBy({required Object name}) => 'Jamais visible par ${name}.';
 }
 
+// Path: giftGiven
+class Translations$giftGiven$fr {
+	Translations$giftGiven$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Fermer'
+	String get close => 'Fermer';
+
+	/// fr: 'Cadeau offert !'
+	String get title => 'Cadeau offert !';
+
+	/// fr: 'Anniversaire de $name'
+	String birthdayChip({required Object name}) => 'Anniversaire de ${name}';
+
+	/// fr: 'Noël de $name'
+	String christmasChip({required Object name}) => 'Noël de ${name}';
+
+	/// fr: 'Pour $name'
+	String otherChip({required Object name}) => 'Pour ${name}';
+
+	/// fr: 'Joyeux anniversaire à $name ! « $gift » rejoint tes cadeaux offerts.'
+	String birthdayMessage({required Object name, required Object gift}) => 'Joyeux anniversaire à ${name} ! « ${gift} » rejoint tes cadeaux offerts.';
+
+	/// fr: 'Joyeux Noël à $name ! « $gift » rejoint tes cadeaux offerts.'
+	String christmasMessage({required Object name, required Object gift}) => 'Joyeux Noël à ${name} ! « ${gift} » rejoint tes cadeaux offerts.';
+
+	/// fr: 'Belle attention pour $name ! « $gift » rejoint tes cadeaux offerts.'
+	String otherMessage({required Object name, required Object gift}) => 'Belle attention pour ${name} ! « ${gift} » rejoint tes cadeaux offerts.';
+
+	/// fr: 'Réservé le $date, offert aujourd'hui'
+	String reservedThenGiven({required Object date}) => 'Réservé le ${date}, offert aujourd\'hui';
+
+	/// fr: 'Offert aujourd'hui'
+	String get givenToday => 'Offert aujourd\'hui';
+
+	/// fr: 'Voir mes autres réservations'
+	String get seeReservations => 'Voir mes autres réservations';
+}
+
 // Path: groupSetup
 class Translations$groupSetup$fr {
 	Translations$groupSetup$fr.internal(this._root);
@@ -1615,9 +1658,6 @@ class Translations$reservations$fr {
 
 	/// fr: 'C'est noté, cadeau acheté.'
 	String get boughtDone => 'C\'est noté, cadeau acheté.';
-
-	/// fr: 'Super, c'est offert !'
-	String get givenDone => 'Super, c\'est offert !';
 
 	/// fr: 'Rien à acheter pour l'instant'
 	String get emptyTitle => 'Rien à acheter pour l\'instant';
@@ -3038,6 +3078,17 @@ extension on Translations {
 			'giftForm.privateMany' => ({required Object n}) => 'Toi et ${n} personnes.',
 			'giftForm.privateNone' => 'Toi seulement.',
 			'giftForm.neverSeenBy' => ({required Object name}) => 'Jamais visible par ${name}.',
+			'giftGiven.close' => 'Fermer',
+			'giftGiven.title' => 'Cadeau offert !',
+			'giftGiven.birthdayChip' => ({required Object name}) => 'Anniversaire de ${name}',
+			'giftGiven.christmasChip' => ({required Object name}) => 'Noël de ${name}',
+			'giftGiven.otherChip' => ({required Object name}) => 'Pour ${name}',
+			'giftGiven.birthdayMessage' => ({required Object name, required Object gift}) => 'Joyeux anniversaire à ${name} ! « ${gift} » rejoint tes cadeaux offerts.',
+			'giftGiven.christmasMessage' => ({required Object name, required Object gift}) => 'Joyeux Noël à ${name} ! « ${gift} » rejoint tes cadeaux offerts.',
+			'giftGiven.otherMessage' => ({required Object name, required Object gift}) => 'Belle attention pour ${name} ! « ${gift} » rejoint tes cadeaux offerts.',
+			'giftGiven.reservedThenGiven' => ({required Object date}) => 'Réservé le ${date}, offert aujourd\'hui',
+			'giftGiven.givenToday' => 'Offert aujourd\'hui',
+			'giftGiven.seeReservations' => 'Voir mes autres réservations',
 			'groupSetup.step' => 'Ta famille',
 			'groupSetup.choice.title' => 'Ta famille sur MemoryGifts',
 			'groupSetup.choice.subtitle' => 'Les idées cadeaux se partagent au sein d\'un groupe familial. Tu en crées un ou tu rejoins celui de tes proches.',
@@ -3135,6 +3186,8 @@ extension on Translations {
 			'home.activityReserved' => ({required Object name}) => 'a réservé une idée pour ${name}',
 			'home.activityWishesOne' => 'a ajouté 1 souhait à sa liste',
 			'home.activityWishesMany' => ({required Object n}) => 'a ajouté ${n} souhaits à sa liste',
+			_ => null,
+		} ?? switch (path) {
 			'home.activityIdeaOne' => ({required Object name}) => 'a ajouté une idée pour ${name}',
 			'home.activityIdeasMany' => ({required Object n, required Object name}) => 'a ajouté ${n} idées pour ${name}',
 			'home.agoNow' => 'À l\'instant',
@@ -3146,8 +3199,6 @@ extension on Translations {
 			'home.familyEmpty' => 'Rien de nouveau dans la famille ces 30 derniers jours.',
 			'myProfile.title' => 'Mon profil',
 			'myProfile.photoTitle' => 'Photo de profil',
-			_ => null,
-		} ?? switch (path) {
 			'myProfile.takePhoto' => 'Prendre une photo',
 			'myProfile.gallery' => 'Choisir dans la galerie',
 			'myProfile.removePhoto' => 'Retirer la photo',
@@ -3330,7 +3381,6 @@ extension on Translations {
 			'reservations.bannerTomorrow' => ({required Object gift}) => '${gift}, à offrir demain',
 			'reservations.bannerAction' => 'Offert',
 			'reservations.boughtDone' => 'C\'est noté, cadeau acheté.',
-			'reservations.givenDone' => 'Super, c\'est offert !',
 			'reservations.emptyTitle' => 'Rien à acheter pour l\'instant',
 			'reservations.emptyBody' => 'Quand tu réserves un cadeau pour un proche, il apparaît ici pour que tu n\'oublies pas de l\'acheter.',
 			'reservations.emptyAction' => 'Voir les idées de ma famille',

@@ -7,6 +7,8 @@ import 'package:memory_gifts/core/util/skeleton_loading.dart';
 import 'package:memory_gifts/features/gift/domain/repository/gift_repository.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/cubit/gift_detail_state.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/gift_detail_sources.dart';
+import 'package:memory_gifts/features/gift_detail/presentation/model/given_from_detail.dart';
+import 'package:memory_gifts/features/gift_given/presentation/model/given_gift.dart';
 import 'package:memory_gifts/features/people/domain/repository/people_repository.dart';
 
 class GiftDetailCubit extends SafeCubit<GiftDetailState> with SkeletonLoading {
@@ -77,7 +79,12 @@ class GiftDetailCubit extends SafeCubit<GiftDetailState> with SkeletonLoading {
 
   void cancelPurchase() => _act(_giftRepository.cancelPurchase(_giftId));
 
-  void markGiven() => _act(_giftRepository.markGiven(_giftId));
+  void markGiven() => _loaded(
+    (loaded) => _act(
+      _giftRepository.markGiven(_giftId),
+      celebration: Some(givenFromDetail(loaded.view)),
+    ),
+  );
 
   void delete() => _loaded((loaded) {
     _deleting = true;
@@ -97,20 +104,27 @@ class GiftDetailCubit extends SafeCubit<GiftDetailState> with SkeletonLoading {
         .run();
   });
 
-  void _act(TaskEither<Failure, Unit> action) => _loaded((loaded) {
-    emit(loaded.copyWith(isPending: true));
+  void _act(
+    TaskEither<Failure, Unit> action, {
+    Option<GivenGift> celebration = const None(),
+  }) => _loaded((loaded) {
+    emit(loaded.copyWith(isPending: true, celebration: const None()));
     action
         .match(
           (failure) => _settled(Some(failure)),
-          (_) => _settled(const None()),
+          (_) => _settled(const None(), celebration: celebration),
         )
         .map(emit)
         .run();
   });
 
-  GiftDetailState _settled(Option<Failure> failure) => switch (state) {
+  GiftDetailState _settled(
+    Option<Failure> failure, {
+    Option<GivenGift> celebration = const None(),
+  }) => switch (state) {
     final GiftDetailLoaded loaded => loaded.copyWith(
       isPending: false,
+      celebration: celebration,
       actionFailure: failure.match(() => loaded.actionFailure, Some.new),
     ),
     final GiftDetailState other => other,
