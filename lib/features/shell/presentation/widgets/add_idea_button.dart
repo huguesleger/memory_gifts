@@ -3,7 +3,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_shadow.dart';
-import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 
 class AddIdeaButton extends StatelessWidget {
@@ -16,14 +15,14 @@ class AddIdeaButton extends StatelessWidget {
     message: t.shell.add,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: AppRadius.cardBorder,
+        shape: BoxShape.circle,
         boxShadow: AppShadow.floating,
       ),
       child: Material(
         color: AppColors.violet600,
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.cardBorder),
+        shape: const CircleBorder(),
         child: InkWell(
-          borderRadius: AppRadius.cardBorder,
+          customBorder: const CircleBorder(),
           onTap: () => openGiftForm(context),
           child: SizedBox.square(
             dimension: size,
