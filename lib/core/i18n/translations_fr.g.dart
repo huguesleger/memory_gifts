@@ -373,17 +373,8 @@ class Translations$family$fr {
 	/// fr: '${age}, anniversaire le ${date}'
 	String childAge({required Object age, required Object date}) => '${age}, anniversaire le ${date}';
 
-	/// fr: 'Avec ${name}, dans ${groups}'
-	String childWith({required Object name, required Object groups}) => 'Avec ${name}, dans ${groups}';
-
-	/// fr: 'Dans ${groups}'
-	String childIn({required Object groups}) => 'Dans ${groups}';
-
-	/// fr: '1 groupe'
-	String get groupsOne => '1 groupe';
-
-	/// fr: '${n} groupes'
-	String groupsMany({required Object n}) => '${n} groupes';
+	/// fr: 'Avec ${name}'
+	String childWith({required Object name}) => 'Avec ${name}';
 
 	/// fr: 'Ajouter un enfant'
 	String get addChild => 'Ajouter un enfant';
@@ -2838,10 +2829,7 @@ extension on Translations {
 			'family.noGroups' => 'Tu ne fais partie d\'aucun groupe pour l\'instant.',
 			'family.childrenTitle' => 'Enfants que tu gères',
 			'family.childAge' => ({required Object age, required Object date}) => '${age}, anniversaire le ${date}',
-			'family.childWith' => ({required Object name, required Object groups}) => 'Avec ${name}, dans ${groups}',
-			'family.childIn' => ({required Object groups}) => 'Dans ${groups}',
-			'family.groupsOne' => '1 groupe',
-			'family.groupsMany' => ({required Object n}) => '${n} groupes',
+			'family.childWith' => ({required Object name}) => 'Avec ${name}',
 			'family.addChild' => 'Ajouter un enfant',
 			'family.settingsTitle' => 'Réglages',
 			'family.about' => 'À propos',
@@ -3189,11 +3177,11 @@ extension on Translations {
 			'home.activityReserved' => ({required Object name}) => 'a réservé une idée pour ${name}',
 			'home.activityWishesOne' => 'a ajouté 1 souhait à sa liste',
 			'home.activityWishesMany' => ({required Object n}) => 'a ajouté ${n} souhaits à sa liste',
-			_ => null,
-		} ?? switch (path) {
 			'home.activityIdeaOne' => ({required Object name}) => 'a ajouté une idée pour ${name}',
 			'home.activityIdeasMany' => ({required Object n, required Object name}) => 'a ajouté ${n} idées pour ${name}',
 			'home.agoNow' => 'À l\'instant',
+			_ => null,
+		} ?? switch (path) {
 			'home.agoMinutes' => ({required Object n}) => 'Il y a ${n} min',
 			'home.agoHours' => ({required Object n}) => 'Il y a ${n} h',
 			'home.agoYesterday' => 'Hier',

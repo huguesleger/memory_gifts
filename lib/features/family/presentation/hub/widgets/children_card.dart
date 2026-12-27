@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
@@ -9,6 +8,7 @@ import 'package:memory_gifts/features/family/presentation/hub/model/family_overv
 import 'package:memory_gifts/features/family/presentation/hub/widgets/list_row.dart';
 import 'package:memory_gifts/features/family/presentation/widgets/family_texts.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/check_list_card.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ChildrenCard extends StatelessWidget {
   const ChildrenCard({
@@ -41,7 +41,13 @@ class ChildrenCard extends StatelessWidget {
           ),
           title: summary.child.displayName,
           subtitle: Some(childBirthdayLine(summary.child, DateTime.now())),
-          detail: Some(_details(summary)),
+          detail: Option.of(summary.otherParents)
+              .filter((parents) => parents.isNotEmpty)
+              .map(
+                (parents) => t.family.childWith(
+                  name: parents.map((p) => p.displayName).join(', '),
+                ),
+              ),
           onTap: () => onOpen(summary),
         ),
       Skeleton.keep(
@@ -55,14 +61,4 @@ class ChildrenCard extends StatelessWidget {
       ),
     ],
   );
-
-  String _details(ChildSummary summary) {
-    final groups = groupsLabel(summary.child.groupIds.length);
-    return summary.otherParents.isEmpty
-        ? t.family.childIn(groups: groups)
-        : t.family.childWith(
-            name: summary.otherParents.map((p) => p.displayName).join(', '),
-            groups: groups,
-          );
-  }
 }

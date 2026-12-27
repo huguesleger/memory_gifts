@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/features/family/presentation/hub/model/family_overview.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/invite_code_panel.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/member_stack.dart';
@@ -39,11 +39,7 @@ class GroupCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       membersLabel(summary.count),
-                      style: GoogleFonts.inter(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.ink,
-                      ),
+                      style: AppTypo.itemTitle.copyWith(fontSize: 17),
                     ),
                   ),
                   Skeleton.keep(

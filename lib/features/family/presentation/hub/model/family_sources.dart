@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/features/child/domain/entities/child_profile.dart';
+import 'package:memory_gifts/features/family/presentation/group_detail/model/group_members.dart';
 import 'package:memory_gifts/features/family/presentation/hub/model/family_overview.dart';
 import 'package:memory_gifts/features/group/domain/entities/family_group.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
@@ -58,7 +59,7 @@ class FamilySources {
         ))
           GroupSummary(
             group: group,
-            members: resolve([...group.memberIds, ...group.childIds]),
+            members: orderedMembers(group: group, people: everyone, uid: uid),
           ),
       ],
       children: [
