@@ -34,8 +34,7 @@ class HeaderProfile extends StatelessWidget {
                 : user.displayName.trim().characters.first.toUpperCase(),
             photoUrl: user.photoUrl,
             size: 64,
-            background: AppColors.apricot,
-            foreground: AppColors.violet700,
+            colors: PersonAvatar.colorsOf(user.uid),
           ),
         ),
         Expanded(

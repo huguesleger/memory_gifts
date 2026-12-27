@@ -40,9 +40,9 @@ class NotificationSettingsScreen extends StatelessWidget {
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
-            20,
+            AppSpacing.page,
             AppSpacing.s,
-            20,
+            AppSpacing.page,
             AppSpacing.xl,
           ),
           children: [

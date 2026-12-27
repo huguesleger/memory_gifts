@@ -3,7 +3,6 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
-import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/birthdays/presentation/model/birthday_entry.dart';
 import 'package:memory_gifts/features/birthdays/presentation/widgets/birthday_grid.dart';
 import 'package:memory_gifts/features/birthdays/presentation/widgets/birthday_section.dart';
@@ -16,21 +15,15 @@ class BirthdaysContent extends StatelessWidget {
   const BirthdaysContent({
     super.key,
     required this.entries,
-    required this.allEntries,
     required this.onOpen,
   });
 
   final List<BirthdayEntry> entries;
-  final List<BirthdayEntry> allEntries;
   final ValueChanged<PersonEntry> onOpen;
 
   @override
   Widget build(BuildContext context) {
     final today = DateTime.now();
-    final people = allEntries.whereType<PersonEntry>().toList();
-    (Color, Color) colorsOf(PersonEntry entry) =>
-        PersonAvatar.palette[people.indexOf(entry) %
-            PersonAvatar.palette.length];
     final soon = entries.where(isSoon).toList();
     final later = entries.where((e) => !isSoon(e)).toList();
     final featured = soon
@@ -40,7 +33,6 @@ class BirthdaysContent extends StatelessWidget {
     Widget tile(BirthdayEntry entry) => switch (entry) {
       final PersonEntry person => PersonBirthdayTile(
         entry: person,
-        colors: colorsOf(person),
         today: today,
         onTap: () => onOpen(person),
       ),
@@ -68,7 +60,6 @@ class BirthdaysContent extends StatelessWidget {
                 (entry) => [
                   FeaturedBirthdayCard(
                     entry: entry,
-                    colors: colorsOf(entry),
                     today: today,
                     onTap: () => onOpen(entry),
                   ),

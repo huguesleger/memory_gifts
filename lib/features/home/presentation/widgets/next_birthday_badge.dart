@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_deadline.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/home/presentation/model/upcoming_birthday.dart';
@@ -26,8 +27,7 @@ class NextBirthdayBadge extends StatelessWidget {
           initial: birthday.person.initial,
           photoUrl: birthday.person.photoUrl,
           size: 38,
-          background: AppColors.pinkLight,
-          foreground: AppColors.pinkDark,
+          colors: PersonAvatar.colorsOf(birthday.person.id),
         ),
       ),
       Flexible(
@@ -39,8 +39,8 @@ class NextBirthdayBadge extends StatelessWidget {
               date: birthdayDateLabel(date),
             ),
           ),
-          background: AppColors.apricot,
-          foreground: AppColors.ink,
+          background: AppDeadline.of(birthday.daysLeft).background,
+          foreground: AppDeadline.of(birthday.daysLeft).foreground,
         ),
       ),
     ],

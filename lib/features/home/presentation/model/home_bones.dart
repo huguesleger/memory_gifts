@@ -16,7 +16,7 @@ Person _bonePerson(int index) => Person(
 
 UpcomingBirthday _boneBirthday(int index) => UpcomingBirthday(
   person: _bonePerson(index),
-  daysLeft: 40,
+  daysLeft: 12,
   ideaCount: 2,
   availableIdeas: 2,
   myReservation: const None(),

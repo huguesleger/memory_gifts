@@ -12,13 +12,11 @@ class FeaturedBirthdayCard extends StatelessWidget {
   const FeaturedBirthdayCard({
     super.key,
     required this.entry,
-    required this.colors,
     required this.today,
     required this.onTap,
   });
 
   final PersonEntry entry;
-  final (Color, Color) colors;
   final DateTime today;
   final VoidCallback onTap;
 
@@ -43,8 +41,7 @@ class FeaturedBirthdayCard extends StatelessWidget {
                 initial: entry.person.initial,
                 photoUrl: entry.person.photoUrl,
                 size: 72,
-                background: colors.$1,
-                foreground: colors.$2,
+                colors: PersonAvatar.colorsOf(entry.person.id),
               ),
             ),
             const SizedBox(width: AppSpacing.l - 4),

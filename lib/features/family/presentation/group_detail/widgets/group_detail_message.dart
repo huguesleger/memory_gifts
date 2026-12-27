@@ -14,7 +14,12 @@ class GroupDetailMessage extends StatelessWidget {
     backgroundColor: AppColors.violet50,
     body: SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.xl),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          AppSpacing.s,
+          AppSpacing.page,
+          AppSpacing.xl,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

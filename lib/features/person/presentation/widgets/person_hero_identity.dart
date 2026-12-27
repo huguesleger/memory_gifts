@@ -27,8 +27,7 @@ class PersonHeroIdentity extends StatelessWidget {
           initial: person.initial,
           photoUrl: person.photoUrl,
           size: 84,
-          background: AppColors.mint,
-          foreground: AppColors.mintDark,
+          colors: PersonAvatar.colorsOf(person.id),
         ),
       ),
       Expanded(

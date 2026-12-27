@@ -62,7 +62,6 @@ class BirthdaysScreen extends StatelessWidget {
                   ? Text(t.birthdays.empty, style: AppTypo.body)
                   : BirthdaysContent(
                       entries: state.shown,
-                      allEntries: state.entries,
                       onOpen: (entry) => pushPage(
                         context,
                         PersonPageRoute(person: entry.person, user: user),

@@ -26,7 +26,7 @@ class AuthSwitchLink extends StatelessWidget {
         TextButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(foregroundColor: AppColors.violet600),
-          child: Text(action, style: AppTypo.button.copyWith(fontSize: 15)),
+          child: Text(action, style: AppTypo.buttonCompact),
         ),
       ],
     ),

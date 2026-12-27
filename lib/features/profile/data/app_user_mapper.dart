@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
+import 'package:memory_gifts/core/util/capitalized.dart';
 import 'package:memory_gifts/features/profile/data/useful_info_mapper.dart';
+import 'package:memory_gifts/features/profile/domain/entities/app_user.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 
 Option<T> _read<T>(Map<String, dynamic> json, String key) =>
@@ -21,7 +22,10 @@ Option<Birthday> birthdayFromJson(Map<String, dynamic> json) =>
 
 AppUser appUserFromJson(String uid, Map<String, dynamic> json) => AppUser(
   uid: uid,
-  displayName: _read<String>(json, 'displayName').getOrElse(() => ''),
+  displayName: _read<String>(
+    json,
+    'displayName',
+  ).map(capitalized).getOrElse(() => ''),
   photoUrl: _read<String>(json, 'photoUrl'),
   birthday: birthdayFromJson(json),
   groupIds: _read<List<dynamic>>(

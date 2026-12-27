@@ -7,8 +7,8 @@ import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/navigation/back_square_button.dart';
 import 'package:memory_gifts/features/my_profile/presentation/cubit/my_profile_cubit.dart';
 import 'package:memory_gifts/features/my_profile/presentation/cubit/my_profile_state.dart';
-import 'package:memory_gifts/features/my_profile/presentation/widgets/hero_identity.dart';
 import 'package:memory_gifts/features/my_profile/presentation/widgets/hero_avatar.dart';
+import 'package:memory_gifts/features/my_profile/presentation/widgets/hero_identity.dart';
 import 'package:memory_gifts/features/my_profile/presentation/widgets/photo_options_sheet.dart';
 
 class ProfileHero extends StatelessWidget {
@@ -26,7 +26,12 @@ class ProfileHero extends StatelessWidget {
           SafeArea(
             bottom: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, AppSpacing.m, 20, 0),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.page,
+                AppSpacing.m,
+                AppSpacing.page,
+                0,
+              ),
               child: Column(
                 children: [
                   Stack(

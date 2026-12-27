@@ -3,6 +3,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/features/gift_form/presentation/widgets/selected_badge.dart';
 
 class RecipientChip extends StatelessWidget {
@@ -67,15 +68,7 @@ class RecipientChip extends StatelessWidget {
             ),
             ...caption.match(
               () => const <Widget>[],
-              (text) => [
-                Text(
-                  text,
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: AppColors.ink2.withValues(alpha: 0.7),
-                  ),
-                ),
-              ],
+              (text) => [Text(text, style: AppTypo.caption)],
             ),
           ],
         ),

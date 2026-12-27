@@ -26,14 +26,13 @@ class MembersCard extends StatelessWidget {
     final group = state.group;
     return CheckListCard(
       rows: [
-        for (final (index, member) in orderedMembers(
+        for (final member in orderedMembers(
           group: group,
           people: state.people,
           uid: uid,
-        ).indexed)
+        ))
           MemberRow(
             member: member,
-            index: index,
             counts: memberCountLabels(
               MemberCounts.of(
                 memberId: member.id,

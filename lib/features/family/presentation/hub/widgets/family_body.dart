@@ -34,7 +34,12 @@ class FamilyBody extends StatelessWidget {
   Widget build(BuildContext context) => Transform.translate(
     offset: const Offset(0, -AppRadius.hero),
     child: Container(
-      padding: const EdgeInsets.fromLTRB(20, AppSpacing.xl, 20, 0),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.xl,
+        AppSpacing.page,
+        0,
+      ),
       decoration: const BoxDecoration(
         color: AppColors.violet50,
         borderRadius: BorderRadius.vertical(

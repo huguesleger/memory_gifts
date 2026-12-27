@@ -16,7 +16,12 @@ class SaveProfileBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SafeArea(
-    minimum: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.m),
+    minimum: const EdgeInsets.fromLTRB(
+      AppSpacing.page,
+      AppSpacing.s,
+      AppSpacing.page,
+      AppSpacing.m,
+    ),
     child: AppButton.primary(
       label: t.myProfile.save,
       isLoading: isSaving,

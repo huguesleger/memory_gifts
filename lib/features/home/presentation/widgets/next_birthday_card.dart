@@ -30,13 +30,23 @@ class NextBirthdayCard extends StatelessWidget {
     child: Stack(
       children: [
         Positioned(
-          right: -AppSpacing.xl,
-          bottom: -AppSpacing.m,
+          right: 0,
+          bottom: 0,
           child: Skeleton.keep(
-            child: Image.asset(
-              _illustration,
-              width: _illustrationSize,
-              height: _illustrationSize,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                bottomRight: Radius.circular(AppRadius.hero),
+              ),
+              child: Align(
+                alignment: Alignment.topLeft,
+                widthFactor: 1 - AppSpacing.xl / _illustrationSize,
+                heightFactor: 1 - AppSpacing.m / _illustrationSize,
+                child: Image.asset(
+                  _illustration,
+                  width: _illustrationSize,
+                  height: _illustrationSize,
+                ),
+              ),
             ),
           ),
         ),

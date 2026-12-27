@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
+import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_cubit.dart';
 import 'package:memory_gifts/features/gift_form/presentation/cubit/gift_form_state.dart';
 import 'package:memory_gifts/features/gift_form/presentation/model/gift_form_choices.dart';
@@ -35,13 +36,13 @@ class VisibilitySection extends StatelessWidget {
           ),
       ],
       PrivateMode() => [
-        for (final (index, person) in form.invitees.indexed)
+        for (final person in form.invitees)
           CheckRow(
             title: person.displayName,
-            subtitle: person.groupNames.join(' · '),
+            subtitle: person.groupNames.join(', '),
             isChecked: form.invitedIds.contains(person.id),
             onTap: () => cubit.toggleInvite(person.id),
-            leading: Some(_avatar(person.initial, person.photoUrl, index)),
+            leading: Some(_avatar(person)),
           ),
       ],
     };
@@ -62,15 +63,10 @@ class VisibilitySection extends StatelessWidget {
     );
   }
 
-  Widget _avatar(String initial, Option<String> photoUrl, int index) {
-    final (background, foreground) =
-        PersonAvatar.palette[(index + 1) % PersonAvatar.palette.length];
-    return PersonAvatar(
-      initial: initial,
-      photoUrl: photoUrl,
-      size: 44,
-      background: background,
-      foreground: foreground,
-    );
-  }
+  Widget _avatar(Person person) => PersonAvatar(
+    initial: person.initial,
+    photoUrl: person.photoUrl,
+    size: 44,
+    colors: PersonAvatar.colorsOf(person.id),
+  );
 }

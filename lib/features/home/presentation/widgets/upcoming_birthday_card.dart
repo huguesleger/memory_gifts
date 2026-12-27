@@ -47,8 +47,7 @@ class UpcomingBirthdayCard extends StatelessWidget {
                 initial: birthday.person.initial,
                 photoUrl: birthday.person.photoUrl,
                 size: 52,
-                background: AppColors.white,
-                foreground: colors.$2,
+                colors: (AppColors.white, colors.$2),
               ),
               const SizedBox(height: AppSpacing.m - 4),
               Text(
@@ -75,7 +74,7 @@ class UpcomingBirthdayCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              UpcomingIdeasChip(birthday: birthday, color: colors.$2),
+              UpcomingIdeasChip(birthday: birthday),
             ],
           ),
         ),

@@ -21,8 +21,7 @@ class DetailIdentity extends StatelessWidget {
           initial: name.isEmpty ? '?' : name.characters.first.toUpperCase(),
           photoUrl: view.recipientPhoto,
           size: 34,
-          background: AppColors.mint,
-          foreground: AppColors.mintDark,
+          colors: PersonAvatar.colorsOf(view.gift.recipientId),
         ),
         Flexible(
           child: Text.rich(

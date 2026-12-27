@@ -20,7 +20,17 @@ final class WishesLoaded extends WishesState {
   final List<Gift> wishes;
   final WishFilter filter;
 
-  List<Gift> get visible => wishes.where(filter.accepts).toList();
+  static const List<WishFilter> _categories = [
+    ChristmasWishes(),
+    BirthdayWishes(),
+    OtherWishes(),
+  ];
+
+  bool get showFilters =>
+      _categories.where((category) => wishes.any(category.accepts)).length > 1;
+
+  List<Gift> get visible =>
+      showFilters ? wishes.where(filter.accepts).toList() : wishes;
 
   WishesLoaded copyWith({List<Gift>? wishes, WishFilter? filter}) =>
       WishesLoaded(

@@ -55,7 +55,12 @@ class GiftDetailScreen extends StatelessWidget {
             enabled: isLoading,
             child: SafeArea(
               top: false,
-              minimum: const EdgeInsets.fromLTRB(20, 0, 20, AppSpacing.l),
+              minimum: const EdgeInsets.fromLTRB(
+                AppSpacing.page,
+                0,
+                AppSpacing.page,
+                AppSpacing.l,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

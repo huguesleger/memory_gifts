@@ -1,11 +1,10 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
+import 'package:memory_gifts/core/theme/app_deadline.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/detail_texts.dart';
 import 'package:memory_gifts/features/gift_given/presentation/model/given_gift.dart';
 import 'package:memory_gifts/features/reservations/presentation/model/reserved_item.dart';
-
-const int _soonDays = 7;
 
 String recipientName(ReservedItem item) => item.recipient.match(
   () => t.reservations.someone,
@@ -15,8 +14,8 @@ String recipientName(ReservedItem item) => item.recipient.match(
 String forLabel(ReservedItem item) =>
     t.reservations.forName(name: recipientName(item));
 
-bool isSoon(ReservedItem item) =>
-    item.daysLeft.match(() => false, (days) => days <= _soonDays);
+AppDeadline deadlineOf(ReservedItem item) =>
+    item.daysLeft.match(() => const DistantDeadline(), AppDeadline.of);
 
 String _occasionName(GiftOccasion occasion) => switch (occasion) {
   BirthdayOccasion() => t.reservations.birthday,
@@ -31,7 +30,7 @@ Option<String> occasionChip(ReservedItem item) => Option.Do(($) {
   return switch (days) {
     0 => t.reservations.chipToday(occasion: occasion),
     1 => t.reservations.chipTomorrow(occasion: occasion),
-    _ when days <= _soonDays => t.reservations.chipDays(
+    _ when AppDeadline.of(days) is UrgentDeadline => t.reservations.chipDays(
       occasion: occasion,
       n: days,
     ),

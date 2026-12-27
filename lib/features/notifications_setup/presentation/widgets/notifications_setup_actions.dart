@@ -24,7 +24,7 @@ class NotificationsSetupActions extends StatelessWidget {
           onPressed: Some(cubit.enable),
         ),
         const SizedBox(height: AppSpacing.m),
-        AppButton.tonal(
+        AppButton.ghost(
           label: t.notificationsSetup.notNow,
           onPressed: isRequesting ? const None() : Some(cubit.skip),
         ),

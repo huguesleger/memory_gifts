@@ -25,7 +25,7 @@ class ChildrenCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CheckListCard(
     rows: [
-      for (final (index, summary) in children.indexed)
+      for (final summary in children)
         ListRow(
           leading: PersonAvatar(
             initial: summary.child.displayName.trim().isEmpty
@@ -37,8 +37,7 @@ class ChildrenCard extends StatelessWidget {
                       .toUpperCase(),
             photoUrl: summary.child.photoUrl,
             size: 48,
-            background: PersonAvatar.palette[(index + 2) % 4].$1,
-            foreground: PersonAvatar.palette[(index + 2) % 4].$2,
+            colors: PersonAvatar.colorsOf(summary.child.id),
           ),
           title: summary.child.displayName,
           subtitle: Some(childBirthdayLine(summary.child, DateTime.now())),
@@ -57,11 +56,13 @@ class ChildrenCard extends StatelessWidget {
     ],
   );
 
-  String _details(ChildSummary summary) => [
-    if (summary.otherParents.isNotEmpty)
-      t.family.childWith(
-        name: summary.otherParents.map((p) => p.displayName).join(', '),
-      ),
-    groupsLabel(summary.child.groupIds.length),
-  ].join(' · ');
+  String _details(ChildSummary summary) {
+    final groups = groupsLabel(summary.child.groupIds.length);
+    return summary.otherParents.isEmpty
+        ? t.family.childIn(groups: groups)
+        : t.family.childWith(
+            name: summary.otherParents.map((p) => p.displayName).join(', '),
+            groups: groups,
+          );
+  }
 }

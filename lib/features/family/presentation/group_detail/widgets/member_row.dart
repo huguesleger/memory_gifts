@@ -13,7 +13,6 @@ class MemberRow extends StatelessWidget {
   const MemberRow({
     super.key,
     required this.member,
-    required this.index,
     required this.counts,
     required this.isMe,
     required this.isAdmin,
@@ -22,7 +21,6 @@ class MemberRow extends StatelessWidget {
   });
 
   final Person member;
-  final int index;
   final List<String> counts;
   final bool isMe;
   final bool isAdmin;
@@ -41,8 +39,7 @@ class MemberRow extends StatelessWidget {
             initial: member.initial,
             photoUrl: member.photoUrl,
             size: 56,
-            background: PersonAvatar.palette[index % 4].$1,
-            foreground: PersonAvatar.palette[index % 4].$2,
+            colors: PersonAvatar.colorsOf(member.id),
           ),
           const SizedBox(width: AppSpacing.m),
           Expanded(

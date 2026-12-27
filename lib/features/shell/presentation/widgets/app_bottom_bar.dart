@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_shadow.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
@@ -43,13 +44,7 @@ class AppBottomBar extends StatelessWidget {
                 color: AppColors.white,
                 borderRadius: AppRadius.heroBorder,
                 border: Border.all(color: AppColors.violet100, width: 1.5),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.violet600.withValues(alpha: 0.08),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
+                boxShadow: AppShadow.floating,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

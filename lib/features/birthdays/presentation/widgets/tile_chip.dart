@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_status.dart';
 
 class TileChip extends StatelessWidget {
   const TileChip({
@@ -11,6 +12,11 @@ class TileChip extends StatelessWidget {
     required this.foreground,
     this.icon = const None(),
   });
+
+  TileChip.status({super.key, required this.label, required AppStatus status})
+    : background = status.background,
+      foreground = status.foreground,
+      icon = status.icon;
 
   final String label;
   final Color background;

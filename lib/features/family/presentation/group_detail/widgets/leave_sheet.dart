@@ -52,7 +52,7 @@ Future<void> showLeaveSheet(
           }),
         ),
         const SizedBox(height: AppSpacing.m - 4),
-        AppButton.tonal(
+        AppButton.ghost(
           label: t.family.group.cancel,
           onPressed: Some(() => Navigator.of(sheetContext).pop()),
         ),

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_status.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/days_chip.dart';
@@ -18,8 +19,8 @@ class ReservationCardHeader extends StatelessWidget {
     ReservationGiven() => [
       DaysChip(
         label: t.reservations.givenBadge,
-        background: AppColors.mint,
-        foreground: AppColors.mintDark,
+        background: const StatusBought().background,
+        foreground: const StatusBought().foreground,
       ),
     ],
     ReservationReserved() || ReservationBought() => occasionChip(item).match(
@@ -27,8 +28,8 @@ class ReservationCardHeader extends StatelessWidget {
       (label) => [
         DaysChip(
           label: label,
-          background: isSoon(item) ? AppColors.apricot : AppColors.violet100,
-          foreground: isSoon(item) ? AppColors.ink : AppColors.violet700,
+          background: deadlineOf(item).background,
+          foreground: deadlineOf(item).foreground,
         ),
       ],
     ),
@@ -36,8 +37,6 @@ class ReservationCardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (background, foreground) = PersonAvatar
-        .palette[item.gift.recipientId.hashCode % PersonAvatar.palette.length];
     return Row(
       spacing: AppSpacing.s,
       children: [
@@ -45,8 +44,7 @@ class ReservationCardHeader extends StatelessWidget {
           initial: item.recipient.match(() => '?', (p) => p.initial),
           photoUrl: item.recipient.flatMap((p) => p.photoUrl),
           size: 28,
-          background: background,
-          foreground: foreground,
+          colors: PersonAvatar.colorsOf(item.gift.recipientId),
         ),
         Expanded(
           child: Text(

@@ -30,7 +30,12 @@ class PhotoBox extends StatelessWidget {
 
           return SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.page,
+                0,
+                AppSpacing.page,
+                20,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 spacing: AppSpacing.m - 4,

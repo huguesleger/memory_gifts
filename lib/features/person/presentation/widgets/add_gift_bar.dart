@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_button.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
@@ -17,7 +17,12 @@ class AddGiftBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SafeArea(
     top: false,
-    minimum: const EdgeInsets.fromLTRB(20, 0, 20, AppSpacing.m),
+    minimum: const EdgeInsets.fromLTRB(
+      AppSpacing.page,
+      0,
+      AppSpacing.page,
+      AppSpacing.m,
+    ),
     child: SizedBox(
       height: 64,
       child: AppButton.primary(

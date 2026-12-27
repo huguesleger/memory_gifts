@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 import 'package:memory_gifts/features/home/presentation/widgets/stat_card.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/app_tab.dart';
 import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart';
@@ -11,11 +13,13 @@ import 'package:memory_gifts/features/shell/presentation/cubit/shell_cubit.dart'
 class HomeStats extends StatelessWidget {
   const HomeStats({
     super.key,
+    required this.uid,
     required this.reservationCount,
     required this.toBuyCount,
     required this.wishCount,
   });
 
+  final String uid;
   final int reservationCount;
   final int toBuyCount;
   final int wishCount;
@@ -23,14 +27,17 @@ class HomeStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shell = context.read<ShellCubit>();
+    final isAllBought = reservationCount > 0 && toBuyCount == 0;
     return Row(
       spacing: AppSpacing.m - 4,
       children: [
         Expanded(
           child: StatCard(
             icon: LucideIcons.shoppingCart,
-            iconColor: AppColors.apricotDark,
-            iconBackground: AppColors.apricotLight,
+            iconColor: isAllBought ? AppColors.mintDark : AppColors.apricotDark,
+            iconBackground: isAllBought
+                ? AppColors.mint
+                : AppColors.apricotLight,
             title: switch (reservationCount) {
               0 => t.home.reservationCountNone,
               1 => t.home.reservationCountOne,
@@ -38,9 +45,9 @@ class HomeStats extends StatelessWidget {
             },
             action: reservationCount == 0
                 ? t.home.nothingReserved
-                : toBuyCount > 0
-                ? t.home.toBuy
-                : t.home.allBought,
+                : isAllBought
+                ? t.home.allBought
+                : t.home.toBuy,
             isEmpty: false,
             onTap: () => shell.select(const ReservationsTab()),
           ),
@@ -57,7 +64,9 @@ class HomeStats extends StatelessWidget {
             },
             action: wishCount == 0 ? t.home.toComplete : t.home.myList,
             isEmpty: wishCount == 0,
-            onTap: () => shell.select(const WishesTab()),
+            onTap: () => wishCount == 0
+                ? openGiftForm(context, recipientId: Some(uid))
+                : shell.select(const WishesTab()),
           ),
         ),
       ],

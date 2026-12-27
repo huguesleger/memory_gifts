@@ -1,4 +1,5 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/theme/app_deadline.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/home/presentation/model/christmas_progress.dart';
@@ -9,6 +10,7 @@ import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/profile/domain/entities/birthday.dart';
 
 const int _christmasWindowDays = 60;
+const int _shownBirthdays = 6;
 
 HomeOverview buildHomeOverview({
   required List<Person> people,
@@ -66,7 +68,10 @@ HomeOverview buildHomeOverview({
           )
           .toList()
         ..sort((a, b) => a.daysLeft.compareTo(b.daysLeft));
-  final rest = sorted.skip(1).toList();
+  final next = sorted.firstOption.filter(
+    (birthday) => AppDeadline.of(birthday.daysLeft) is UrgentDeadline,
+  );
+  final rest = sorted.skip(next.isSome() ? 1 : 0).toList();
   final christmasDays = const Birthday(
     day: 25,
     month: 12,
@@ -74,8 +79,8 @@ HomeOverview buildHomeOverview({
   ).daysUntilNext(today);
 
   return HomeOverview(
-    next: sorted.firstOption,
-    upcoming: rest,
+    next: next,
+    upcoming: rest.take(_shownBirthdays).toList(),
     christmas: christmasDays <= _christmasWindowDays && others.isNotEmpty
         ? Some(
             ChristmasProgress(

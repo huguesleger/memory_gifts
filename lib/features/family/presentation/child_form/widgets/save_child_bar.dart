@@ -17,7 +17,12 @@ class SaveChildBar extends StatelessWidget {
   Widget build(BuildContext context) => ColoredBox(
     color: AppColors.violet50,
     child: SafeArea(
-      minimum: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.m),
+      minimum: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.s,
+        AppSpacing.page,
+        AppSpacing.m,
+      ),
       child: AppButton.primary(
         label: state.isEditing
             ? t.family.child.save

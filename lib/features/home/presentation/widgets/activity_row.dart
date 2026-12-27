@@ -8,15 +8,9 @@ import 'package:memory_gifts/features/home/presentation/model/family_activity.da
 import 'package:memory_gifts/features/home/presentation/widgets/birthday_texts.dart';
 
 class ActivityRow extends StatelessWidget {
-  const ActivityRow({
-    super.key,
-    required this.activity,
-    required this.colors,
-    required this.now,
-  });
+  const ActivityRow({super.key, required this.activity, required this.now});
 
   final FamilyActivity activity;
-  final (Color, Color) colors;
   final DateTime now;
 
   @override
@@ -30,8 +24,7 @@ class ActivityRow extends StatelessWidget {
             initial: activity.actor.initial,
             photoUrl: activity.actor.photoUrl,
             size: 44,
-            background: colors.$1,
-            foreground: colors.$2,
+            colors: PersonAvatar.colorsOf(activity.actor.id),
           ),
           const SizedBox(width: AppSpacing.m),
           Expanded(

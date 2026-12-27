@@ -18,7 +18,7 @@ class BackToSignInLink extends StatelessWidget {
         icon: const Icon(LucideIcons.arrowLeft, size: 20),
         label: Text(
           t.auth.forgotPassword.backToSignIn,
-          style: AppTypo.button.copyWith(fontSize: 16),
+          style: AppTypo.buttonCompact,
         ),
       ),
     ),

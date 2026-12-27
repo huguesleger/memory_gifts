@@ -34,6 +34,20 @@ class AppTypo {
     color: AppColors.ink,
   );
 
+  static TextStyle get caption => GoogleFonts.inter(
+    fontSize: 12,
+    fontWeight: FontWeight.w500,
+    color: AppColors.ink2,
+  );
+
+  static TextStyle get number => GoogleFonts.outfit(
+    fontSize: 30,
+    fontWeight: FontWeight.w600,
+    color: AppColors.ink,
+  );
+
   static TextStyle get button =>
-      GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600);
+      GoogleFonts.inter(fontSize: 17, fontWeight: FontWeight.w600);
+
+  static TextStyle get buttonCompact => button.copyWith(fontSize: 15);
 }

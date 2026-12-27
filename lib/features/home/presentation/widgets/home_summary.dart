@@ -43,6 +43,7 @@ class HomeSummary extends StatelessWidget {
       AppSkeletonizer(
         enabled: isLoading,
         child: HomeStats(
+          uid: user.uid,
           reservationCount: overview.reservationCount,
           toBuyCount: overview.toBuyCount,
           wishCount: overview.wishCount,

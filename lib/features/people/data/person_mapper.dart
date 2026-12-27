@@ -1,4 +1,5 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/util/capitalized.dart';
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
 import 'package:memory_gifts/features/profile/data/useful_info_mapper.dart';
@@ -12,7 +13,7 @@ Person personFromJson(
   id: id,
   kind: kind,
   displayName: switch (json['displayName']) {
-    final String name => name,
+    final String name => capitalized(name),
     _ => '',
   },
   photoUrl: switch (json['photoUrl']) {

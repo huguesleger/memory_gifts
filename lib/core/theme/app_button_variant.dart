@@ -15,7 +15,7 @@ sealed class AppButtonVariant {
     foregroundColor: foreground,
     disabledBackgroundColor: disabledBackground,
     disabledForegroundColor: disabledForeground,
-    textStyle: AppTypo.button.copyWith(fontSize: 17),
+    textStyle: AppTypo.button,
     shape: RoundedRectangleBorder(borderRadius: AppRadius.fieldBorder),
     side: border
         .map((color) => BorderSide(color: color, width: 1.5))

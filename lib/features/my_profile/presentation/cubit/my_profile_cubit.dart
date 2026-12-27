@@ -19,6 +19,7 @@ class MyProfileCubit extends SafeCubit<MyProfileState> {
        _imagePicker = imagePicker,
        super(
          MyProfileState(
+           uid: user.uid,
            displayName: user.displayName,
            birthday: user.birthday.map(_toDate),
            currentPhotoUrl: user.photoUrl,

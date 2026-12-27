@@ -28,7 +28,12 @@ class PersonHeader extends StatelessWidget {
         SafeArea(
           bottom: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, AppSpacing.m, 20, 0),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.page,
+              AppSpacing.m,
+              AppSpacing.page,
+              0,
+            ),
             child: Column(
               children: [
                 Row(

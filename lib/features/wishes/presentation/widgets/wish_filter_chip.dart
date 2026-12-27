@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_typo.dart';
 
 class WishFilterChip extends StatelessWidget {
   const WishFilterChip({
@@ -41,16 +41,12 @@ class WishFilterChip extends StatelessWidget {
               TextSpan(
                 text: '  $count',
                 style: TextStyle(
-                  color: isSelected
-                      ? AppColors.white.withValues(alpha: 0.6)
-                      : AppColors.ink2.withValues(alpha: 0.6),
+                  color: isSelected ? AppColors.violet100 : AppColors.ink2,
                 ),
               ),
             ],
           ),
-          style: GoogleFonts.inter(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+          style: AppTypo.itemTitle.copyWith(
             color: isSelected ? AppColors.white : AppColors.ink,
           ),
         ),

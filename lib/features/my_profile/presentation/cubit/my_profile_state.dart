@@ -37,6 +37,7 @@ final class ProfileSaveFailed extends ProfileSaveStatus {
 
 class MyProfileState extends Equatable {
   const MyProfileState({
+    required this.uid,
     required this.displayName,
     required this.birthday,
     required this.currentPhotoUrl,
@@ -47,6 +48,7 @@ class MyProfileState extends Equatable {
     this.tab = const AccountTab(),
   });
 
+  final String uid;
   final String displayName;
   final Option<DateTime> birthday;
   final Option<String> currentPhotoUrl;
@@ -77,6 +79,7 @@ class MyProfileState extends Equatable {
     ProfileSaveStatus? status,
     ProfileTab? tab,
   }) => MyProfileState(
+    uid: uid,
     displayName: displayName ?? this.displayName,
     birthday: birthday ?? this.birthday,
     currentPhotoUrl: currentPhotoUrl,
@@ -89,6 +92,7 @@ class MyProfileState extends Equatable {
 
   @override
   List<Object?> get props => [
+    uid,
     displayName,
     birthday,
     currentPhotoUrl,

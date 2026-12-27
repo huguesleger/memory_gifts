@@ -19,7 +19,12 @@ class GiftFormHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.s),
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.page,
+      AppSpacing.s,
+      AppSpacing.page,
+      AppSpacing.s,
+    ),
     child: Row(
       children: [
         Tooltip(

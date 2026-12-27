@@ -63,7 +63,7 @@ Future<void> showDeleteSheet(
           }),
         ),
         const SizedBox(height: AppSpacing.m - 4),
-        AppButton.tonal(
+        AppButton.ghost(
           label: t.giftDetail.cancel,
           onPressed: Some(() => Navigator.of(sheetContext).pop()),
         ),

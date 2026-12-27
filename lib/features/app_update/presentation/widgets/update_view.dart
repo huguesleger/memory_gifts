@@ -29,7 +29,12 @@ class UpdateView extends StatelessWidget {
     backgroundColor: AppColors.violet50,
     body: SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, AppSpacing.m, 20, AppSpacing.m),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.page,
+          AppSpacing.m,
+          AppSpacing.page,
+          AppSpacing.m,
+        ),
         children: [
           Image.asset('assets/illustrations/app_update.png', height: 210),
           const SizedBox(height: AppSpacing.m),
@@ -70,7 +75,12 @@ class UpdateView extends StatelessWidget {
       ),
     ),
     bottomNavigationBar: SafeArea(
-      minimum: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, AppSpacing.m),
+      minimum: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.s,
+        AppSpacing.page,
+        AppSpacing.m,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.s + 2,
@@ -81,7 +91,7 @@ class UpdateView extends StatelessWidget {
             onPressed: Some(onUpdate),
           ),
           if (!isRequired)
-            AppButton.tonal(label: t.appUpdate.later, onPressed: Some(onLater)),
+            AppButton.ghost(label: t.appUpdate.later, onPressed: Some(onLater)),
         ],
       ),
     ),

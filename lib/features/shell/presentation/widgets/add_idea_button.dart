@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/theme/app_shadow.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/features/gift_form/presentation/open_gift_form.dart';
 
@@ -16,13 +17,7 @@ class AddIdeaButton extends StatelessWidget {
     child: DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: AppRadius.cardBorder,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.violet600.withValues(alpha: 0.3),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        boxShadow: AppShadow.floating,
       ),
       child: Material(
         color: AppColors.violet600,

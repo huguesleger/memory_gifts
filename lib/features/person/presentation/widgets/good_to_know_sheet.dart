@@ -28,7 +28,7 @@ Future<void> showGoodToKnowSheet(
         spacing: AppSpacing.l,
         children: [
           Text(
-            '${t.usefulInfo.goodToKnow} · $name',
+            t.usefulInfo.goodToKnowFor(name: name),
             style: AppTypo.sectionTitle.copyWith(fontSize: 22),
           ),
           if (info.hasSizes)

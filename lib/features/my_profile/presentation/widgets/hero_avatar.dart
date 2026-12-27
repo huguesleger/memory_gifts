@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
+import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/my_profile/presentation/cubit/my_profile_state.dart';
 import 'package:memory_gifts/features/profile/domain/entities/profile_update.dart';
 
@@ -49,14 +50,14 @@ class HeroAvatar extends StatelessWidget {
               ),
               child: CircleAvatar(
                 radius: _size / 2,
-                backgroundColor: AppColors.pinkLight,
+                backgroundColor: PersonAvatar.colorsOf(state.uid).$1,
                 foregroundImage: _image.toNullable(),
                 child: Text(
                   _initial,
                   style: GoogleFonts.outfit(
                     fontSize: 42,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.pinkDark,
+                    color: PersonAvatar.colorsOf(state.uid).$2,
                   ),
                 ),
               ),

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
-import 'package:memory_gifts/features/notification_center/presentation/model/inbox_bones.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/theme/app_typo.dart';
+import 'package:memory_gifts/core/widgets/skeleton/app_skeletonizer.dart';
 import 'package:memory_gifts/features/notification_center/presentation/cubit/inbox_cubit.dart';
 import 'package:memory_gifts/features/notification_center/presentation/cubit/inbox_state.dart';
+import 'package:memory_gifts/features/notification_center/presentation/model/inbox_bones.dart';
 import 'package:memory_gifts/features/notification_center/presentation/model/inbox_section.dart';
 import 'package:memory_gifts/features/notification_center/presentation/open_notification_target.dart';
 import 'package:memory_gifts/features/notification_center/presentation/widgets/inbox_empty.dart';
@@ -42,9 +42,9 @@ class NotificationCenterScreen extends StatelessWidget {
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
-            20,
+            AppSpacing.page,
             AppSpacing.s,
-            20,
+            AppSpacing.page,
             AppSpacing.xl,
           ),
           children: [

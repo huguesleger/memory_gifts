@@ -38,15 +38,12 @@ class OtherParentPicker extends StatelessWidget {
               separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.s),
               itemBuilder: (context, index) {
                 final adult = adults[index];
-                final (background, foreground) =
-                    PersonAvatar.palette[index % PersonAvatar.palette.length];
                 return RecipientChip(
                   avatar: PersonAvatar(
                     initial: adult.initial,
                     photoUrl: adult.photoUrl,
                     size: 56,
-                    background: background,
-                    foreground: foreground,
+                    colors: PersonAvatar.colorsOf(adult.id),
                   ),
                   label: adult.displayName,
                   isSelected: selected == Some(adult.id),

@@ -20,7 +20,12 @@ Future<void> showVisibilitySheet(BuildContext context) {
       value: cubit,
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.page,
+            0,
+            AppSpacing.page,
+            20,
+          ),
           child: BlocBuilder<GiftFormCubit, GiftFormState>(
             builder: (context, state) => switch (state) {
               final GiftFormReady form => Column(

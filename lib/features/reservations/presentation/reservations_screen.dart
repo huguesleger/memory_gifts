@@ -31,9 +31,9 @@ class ReservationsScreen extends StatelessWidget {
         onRefresh: context.read<ReservationsCubit>().refreshPeople,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
-            20,
+            AppSpacing.page,
             AppSpacing.xl,
-            20,
+            AppSpacing.page,
             _bottomBarSpace,
           ),
           children: [

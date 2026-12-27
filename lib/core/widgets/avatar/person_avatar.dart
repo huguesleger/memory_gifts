@@ -10,9 +10,8 @@ class PersonAvatar extends StatelessWidget {
     super.key,
     required this.initial,
     required this.photoUrl,
+    required this.colors,
     this.size = 48,
-    this.background = AppColors.violet100,
-    this.foreground = AppColors.violet700,
   });
 
   static const List<(Color, Color)> palette = [
@@ -22,11 +21,17 @@ class PersonAvatar extends StatelessWidget {
     (AppColors.violet100, AppColors.violet700),
   ];
 
+  static (Color, Color) colorsOf(String personId) =>
+      palette[personId.codeUnits.fold(
+            0,
+            (hash, unit) => (hash * 33 + unit) % 1000003,
+          ) %
+          palette.length];
+
   final String initial;
   final Option<String> photoUrl;
   final double size;
-  final Color background;
-  final Color foreground;
+  final (Color, Color) colors;
 
   @override
   Widget build(BuildContext context) => Skeleton.replace(
@@ -35,7 +40,7 @@ class PersonAvatar extends StatelessWidget {
     replacement: Bone.circle(size: size),
     child: CircleAvatar(
       radius: size / 2,
-      backgroundColor: background,
+      backgroundColor: colors.$1,
       foregroundImage: photoUrl
           .map<ImageProvider>(CachedNetworkImageProvider.new)
           .toNullable(),
@@ -44,7 +49,7 @@ class PersonAvatar extends StatelessWidget {
         style: GoogleFonts.outfit(
           fontSize: size * 0.42,
           fontWeight: FontWeight.w600,
-          color: foreground,
+          color: colors.$2,
         ),
       ),
     ),

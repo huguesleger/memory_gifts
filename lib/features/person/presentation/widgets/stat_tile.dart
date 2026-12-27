@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_typo.dart';
 
 class StatTile extends StatelessWidget {
   const StatTile({
@@ -31,14 +32,7 @@ class StatTile extends StatelessWidget {
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(
-            value,
-            style: GoogleFonts.outfit(
-              fontSize: 30,
-              fontWeight: FontWeight.w600,
-              color: valueColor,
-            ),
-          ),
+          child: Text(value, style: AppTypo.number.copyWith(color: valueColor)),
         ),
         FittedBox(
           fit: BoxFit.scaleDown,

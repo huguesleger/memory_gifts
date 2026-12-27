@@ -84,4 +84,27 @@ void main() {
     );
     expect(overview.activity.last, isA<ReservedActivity>());
   });
+
+  test('the top card hides when no birthday is close', () {
+    final overview = buildHomeOverview(
+      people: [person('mamie', 3, 2), person('sacha', 7, 5)],
+      gifts: const [],
+      reservations: const [],
+      uid: 'me',
+      today: today,
+    );
+    expect(overview.next, const None());
+    expect(overview.upcoming.map((b) => b.person.id), ['mamie', 'sacha']);
+  });
+
+  test('the list stops at six birthdays', () {
+    final overview = buildHomeOverview(
+      people: [for (var i = 1; i <= 8; i++) person('p$i', i, 5)],
+      gifts: const [],
+      reservations: const [],
+      uid: 'me',
+      today: today,
+    );
+    expect(overview.upcoming, hasLength(6));
+  });
 }

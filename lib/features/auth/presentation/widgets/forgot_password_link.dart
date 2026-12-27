@@ -14,10 +14,7 @@ class ForgotPasswordLink extends StatelessWidget {
     child: TextButton(
       onPressed: () => pushPage(context, const ForgotPasswordPageRoute()),
       style: TextButton.styleFrom(foregroundColor: AppColors.violet600),
-      child: Text(
-        t.auth.signIn.forgotPassword,
-        style: AppTypo.button.copyWith(fontSize: 15),
-      ),
+      child: Text(t.auth.signIn.forgotPassword, style: AppTypo.buttonCompact),
     ),
   );
 }

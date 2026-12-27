@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
+import 'package:memory_gifts/core/theme/app_typo.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/detail_texts.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/model/gift_detail_view.dart';
 import 'package:memory_gifts/features/gift_detail/presentation/widgets/detail_identity.dart';
@@ -35,9 +36,8 @@ class DetailTitleBlock extends StatelessWidget {
             (price) => [
               Text(
                 priceLabel(price),
-                style: GoogleFonts.outfit(
+                style: AppTypo.number.copyWith(
                   fontSize: 26,
-                  fontWeight: FontWeight.w700,
                   color: AppColors.violet600,
                 ),
               ),

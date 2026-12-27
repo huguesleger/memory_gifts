@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:memory_gifts/core/i18n/translations.g.dart';
-import 'package:memory_gifts/core/theme/app_colors.dart';
 import 'package:memory_gifts/core/theme/app_spacing.dart';
 import 'package:memory_gifts/core/widgets/avatar/person_avatar.dart';
 import 'package:memory_gifts/features/family/presentation/hub/widgets/open_my_profile.dart';
@@ -33,8 +32,7 @@ class HomeHeader extends StatelessWidget {
             initial: _initial,
             photoUrl: user.photoUrl,
             size: 52,
-            background: AppColors.pinkLight,
-            foreground: AppColors.pinkDark,
+            colors: PersonAvatar.colorsOf(user.uid),
           ),
         ),
       ),

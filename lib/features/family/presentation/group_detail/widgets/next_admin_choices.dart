@@ -22,14 +22,13 @@ class NextAdminChoices extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CheckListCard(
     rows: [
-      for (final (index, person) in candidates.indexed)
+      for (final person in candidates)
         ListRow(
           leading: PersonAvatar(
             initial: person.initial,
             photoUrl: person.photoUrl,
             size: 44,
-            background: PersonAvatar.palette[(index + 1) % 4].$1,
-            foreground: PersonAvatar.palette[(index + 1) % 4].$2,
+            colors: PersonAvatar.colorsOf(person.id),
           ),
           title: person.displayName,
           hasChevron: false,

@@ -27,7 +27,7 @@ class GroupReadyActions extends StatelessWidget {
         },
       ),
       const SizedBox(height: AppSpacing.m),
-      AppButton.tonal(
+      AppButton.ghost(
         label: t.groupSetup.ready.done,
         onPressed: Some(context.read<SessionCubit>().finishGroupSetup),
       ),

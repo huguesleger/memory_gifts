@@ -34,29 +34,24 @@ class RecipientPicker extends StatelessWidget {
                 isSelected: form.isWish,
                 onTap: () => cubit.selectRecipient(form.uid),
               )
-            : _chip(cubit, others[index - 1], index - 1),
+            : _chip(cubit, others[index - 1]),
       ),
     );
   }
 
-  Widget _chip(GiftFormCubit cubit, Person person, int index) {
-    final (background, foreground) =
-        PersonAvatar.palette[index % PersonAvatar.palette.length];
-    return RecipientChip(
-      avatar: PersonAvatar(
-        initial: person.initial,
-        photoUrl: person.photoUrl,
-        size: RecipientChip.avatarSize,
-        background: background,
-        foreground: foreground,
-      ),
-      label: person.displayName.trim().split(' ').first,
-      caption: switch (person.kind) {
-        ChildPerson() => Some(t.giftForm.child),
-        AdultPerson() => const None(),
-      },
-      isSelected: form.recipientId == Some(person.id),
-      onTap: () => cubit.selectRecipient(person.id),
-    );
-  }
+  Widget _chip(GiftFormCubit cubit, Person person) => RecipientChip(
+    avatar: PersonAvatar(
+      initial: person.initial,
+      photoUrl: person.photoUrl,
+      size: RecipientChip.avatarSize,
+      colors: PersonAvatar.colorsOf(person.id),
+    ),
+    label: person.displayName.trim().split(' ').first,
+    caption: switch (person.kind) {
+      ChildPerson() => Some(t.giftForm.child),
+      AdultPerson() => const None(),
+    },
+    isSelected: form.recipientId == Some(person.id),
+    onTap: () => cubit.selectRecipient(person.id),
+  );
 }

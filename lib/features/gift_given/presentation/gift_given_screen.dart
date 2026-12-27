@@ -26,7 +26,12 @@ class GiftGivenScreen extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, AppSpacing.s, 20, 0),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.page,
+                  AppSpacing.s,
+                  AppSpacing.page,
+                  0,
+                ),
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: SquareIconButton(
@@ -53,9 +58,9 @@ class GiftGivenScreen extends StatelessWidget {
               ),
               const Padding(
                 padding: EdgeInsets.fromLTRB(
-                  20,
+                  AppSpacing.page,
                   AppSpacing.s,
-                  20,
+                  AppSpacing.page,
                   AppSpacing.s,
                 ),
                 child: GivenActions(),

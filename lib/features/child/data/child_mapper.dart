@@ -1,4 +1,5 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:memory_gifts/core/util/capitalized.dart';
 import 'package:memory_gifts/features/child/domain/entities/child_draft.dart';
 import 'package:memory_gifts/features/child/domain/entities/child_profile.dart';
 import 'package:memory_gifts/features/profile/data/app_user_mapper.dart';
@@ -13,7 +14,7 @@ ChildProfile childFromJson(String id, Map<String, dynamic> json) =>
     ChildProfile(
       id: id,
       displayName: switch (json['displayName']) {
-        final String name => name,
+        final String name => capitalized(name),
         _ => '',
       },
       photoUrl: switch (json['photoUrl']) {

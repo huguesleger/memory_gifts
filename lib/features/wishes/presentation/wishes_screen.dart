@@ -52,14 +52,16 @@ class WishesScreen extends StatelessWidget {
               WishesEmpty(onAdd: add),
             ] else ...[
               const SizedBox(height: AppSpacing.l),
-              AppSkeletonizer(
-                enabled: isLoading,
-                child: WishFilters(
-                  selected: state.filter,
-                  wishes: state.wishes,
+              if (state.showFilters) ...[
+                AppSkeletonizer(
+                  enabled: isLoading,
+                  child: WishFilters(
+                    selected: state.filter,
+                    wishes: state.wishes,
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.l - 4),
+                const SizedBox(height: AppSpacing.l - 4),
+              ],
               AppSkeletonizer(
                 enabled: isLoading,
                 child: WishGrid(wishes: visible),

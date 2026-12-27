@@ -174,9 +174,7 @@ class AppButton extends StatelessWidget {
             padding: const WidgetStatePropertyAll(
               EdgeInsets.symmetric(horizontal: AppSpacing.m - 2),
             ),
-            textStyle: WidgetStatePropertyAll(
-              AppTypo.button.copyWith(fontSize: 15),
-            ),
+            textStyle: WidgetStatePropertyAll(AppTypo.buttonCompact),
           ),
           (true, false) => variant.style,
           (false, false) => variant.style.copyWith(

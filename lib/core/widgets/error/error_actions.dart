@@ -17,19 +17,39 @@ class ErrorActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final navigator = Navigator.of(context);
+    final back = Option.of(navigator.pop)
+        .filter((_) => navigator.canPop())
+        .map<VoidCallback>(
+          (pop) =>
+              () => pop(),
+        );
     return Column(
-      children: [
-        ..._primary(context).match(
-          () => const <Widget>[],
-          (button) => [button, const SizedBox(height: AppSpacing.m)],
-        ),
-        if (navigator.canPop())
-          AppButton.tonal(
-            label: t.common.errorPage.back,
-            icon: const Some(Icon(LucideIcons.arrowLeft, size: 20)),
-            onPressed: Some(navigator.pop),
+      spacing: AppSpacing.s,
+      children: _primary(context).match(
+        () => [
+          ...back.match(
+            () => const <Widget>[],
+            (pop) => [
+              AppButton.primary(
+                label: t.common.errorPage.back,
+                onPressed: Some(pop),
+              ),
+            ],
           ),
-      ],
+        ],
+        (button) => [
+          button,
+          ...back.match(
+            () => const <Widget>[],
+            (pop) => [
+              AppButton.ghost(
+                label: t.common.errorPage.back,
+                onPressed: Some(pop),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

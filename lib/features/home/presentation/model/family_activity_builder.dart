@@ -5,7 +5,6 @@ import 'package:memory_gifts/features/home/presentation/model/family_activity.da
 import 'package:memory_gifts/features/people/domain/entities/person.dart';
 
 const int _recentDays = 30;
-const int _shown = 3;
 
 List<FamilyActivity> buildFamilyActivity({
   required List<Person> people,
@@ -71,10 +70,7 @@ List<FamilyActivity> buildFamilyActivity({
       }).match(() => const <FamilyActivity>[], (a) => [a]),
   ];
 
-  return ([
-    ...reserved,
-    ...additions,
-  ]..sort((a, b) => b.at.compareTo(a.at))).take(_shown).toList();
+  return [...reserved, ...additions]..sort((a, b) => b.at.compareTo(a.at));
 }
 
 DateTime _latest(DateTime a, DateTime b) => a.isAfter(b) ? a : b;

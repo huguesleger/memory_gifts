@@ -72,8 +72,7 @@ class UpcomingBirthdays extends StatelessWidget {
                   itemBuilder: (_, index) => UpcomingBirthdayCard(
                     birthday: upcoming[index],
                     user: user,
-                    colors: PersonAvatar
-                        .palette[index % PersonAvatar.palette.length],
+                    colors: PersonAvatar.colorsOf(upcoming[index].person.id),
                   ),
                 ),
               ),

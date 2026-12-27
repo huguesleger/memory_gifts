@@ -287,8 +287,8 @@ class Translations$common$fr {
 	late final Translations$common$error$fr error = Translations$common$error$fr.internal(_root);
 	late final Translations$common$validation$fr validation = Translations$common$validation$fr.internal(_root);
 
-	/// fr: 'Étape ${step} sur ${total} · ${label}'
-	String setupStep({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} · ${label}';
+	/// fr: 'Étape ${step} sur ${total} : ${label}'
+	String setupStep({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} : ${label}';
 
 	/// fr: 'Plus tard'
 	String get later => 'Plus tard';
@@ -373,8 +373,11 @@ class Translations$family$fr {
 	/// fr: '${age}, anniversaire le ${date}'
 	String childAge({required Object age, required Object date}) => '${age}, anniversaire le ${date}';
 
-	/// fr: 'avec ${name}'
-	String childWith({required Object name}) => 'avec ${name}';
+	/// fr: 'Avec ${name}, dans ${groups}'
+	String childWith({required Object name, required Object groups}) => 'Avec ${name}, dans ${groups}';
+
+	/// fr: 'Dans ${groups}'
+	String childIn({required Object groups}) => 'Dans ${groups}';
 
 	/// fr: '1 groupe'
 	String get groupsOne => '1 groupe';
@@ -753,9 +756,6 @@ class Translations$giftForm$fr {
 	/// fr: 'Aperçu indisponible, ajoute un titre'
 	String get previewUnavailable => 'Aperçu indisponible, ajoute un titre';
 
-	/// fr: 'Occasion, note et visibilité plus bas · tout reste modifiable'
-	String get moreBelow => 'Occasion, note et visibilité plus bas · tout reste modifiable';
-
 	/// fr: 'Effacer le lien'
 	String get clearLink => 'Effacer le lien';
 
@@ -1061,8 +1061,8 @@ class Translations$home$fr {
 	/// fr: 'Tout est acheté'
 	String get allBought => 'Tout est acheté';
 
-	/// fr: 'Rien pour l'instant'
-	String get nothingReserved => 'Rien pour l\'instant';
+	/// fr: 'Rien encore'
+	String get nothingReserved => 'Rien encore';
 
 	/// fr: '1 souhait'
 	String get wishCountOne => '1 souhait';
@@ -1724,6 +1724,9 @@ class Translations$usefulInfo$fr {
 
 	/// fr: 'Bon à savoir'
 	String get goodToKnow => 'Bon à savoir';
+
+	/// fr: 'Bon à savoir pour $name'
+	String goodToKnowFor({required Object name}) => 'Bon à savoir pour ${name}';
 
 	/// fr: 'Tout voir'
 	String get seeAll => 'Tout voir';
@@ -2797,7 +2800,7 @@ extension on Translations {
 			'common.error.userDisabled' => 'Ce compte a été désactivé.',
 			'common.error.otherProvider' => 'Ce compte utilise une autre méthode de connexion.',
 			'common.validation.required' => 'Ce champ est obligatoire.',
-			'common.setupStep' => ({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} · ${label}',
+			'common.setupStep' => ({required Object step, required Object total, required Object label}) => 'Étape ${step} sur ${total} : ${label}',
 			'common.later' => 'Plus tard',
 			'common.setupStepShort' => ({required Object step, required Object total}) => 'Étape ${step} sur ${total}',
 			'common.back' => 'Retour',
@@ -2835,7 +2838,8 @@ extension on Translations {
 			'family.noGroups' => 'Tu ne fais partie d\'aucun groupe pour l\'instant.',
 			'family.childrenTitle' => 'Enfants que tu gères',
 			'family.childAge' => ({required Object age, required Object date}) => '${age}, anniversaire le ${date}',
-			'family.childWith' => ({required Object name}) => 'avec ${name}',
+			'family.childWith' => ({required Object name, required Object groups}) => 'Avec ${name}, dans ${groups}',
+			'family.childIn' => ({required Object groups}) => 'Dans ${groups}',
 			'family.groupsOne' => '1 groupe',
 			'family.groupsMany' => ({required Object n}) => '${n} groupes',
 			'family.addChild' => 'Ajouter un enfant',
@@ -3046,7 +3050,6 @@ extension on Translations {
 			'giftForm.priceShort' => 'Prix',
 			'giftForm.linkTitleHint' => 'Ex. : Liseuse noire',
 			'giftForm.previewUnavailable' => 'Aperçu indisponible, ajoute un titre',
-			'giftForm.moreBelow' => 'Occasion, note et visibilité plus bas · tout reste modifiable',
 			'giftForm.clearLink' => 'Effacer le lien',
 			'giftForm.noLinkShared' => 'Aucun lien trouvé dans ce partage.',
 			'giftForm.close' => 'Fermer',
@@ -3173,7 +3176,7 @@ extension on Translations {
 			'home.reservationCountNone' => '0 réservation',
 			'home.toBuy' => 'À acheter',
 			'home.allBought' => 'Tout est acheté',
-			'home.nothingReserved' => 'Rien pour l\'instant',
+			'home.nothingReserved' => 'Rien encore',
 			'home.wishCountOne' => '1 souhait',
 			'home.wishCountMany' => ({required Object n}) => '${n} souhaits',
 			'home.wishCountNone' => '0 souhait',
@@ -3397,6 +3400,7 @@ extension on Translations {
 			'usefulInfo.bottom' => 'Bas',
 			'usefulInfo.shoes' => 'Pointure',
 			'usefulInfo.goodToKnow' => 'Bon à savoir',
+			'usefulInfo.goodToKnowFor' => ({required Object name}) => 'Bon à savoir pour ${name}',
 			'usefulInfo.seeAll' => 'Tout voir',
 			'usefulInfo.sizes' => 'Tailles',
 			'usefulInfo.colorsTitle' => 'Couleurs préférées',
