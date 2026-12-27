@@ -1010,6 +1010,9 @@ class Translations$home$fr {
 	/// fr: 'Voir sa liste'
 	String get seeList => 'Voir sa liste';
 
+	/// fr: 'Ajouter une idée'
+	String get addIdea => 'Ajouter une idée';
+
 	/// fr: 'Noël dans $n jours'
 	String christmasIn({required Object n}) => 'Noël dans ${n} jours';
 
@@ -3150,6 +3153,7 @@ extension on Translations {
 			'home.reservedToBuy' => 'Tu as réservé un cadeau, pense à l\'acheter.',
 			'home.reservedToWrap' => 'Tu as réservé un cadeau, pense à l\'emballer.',
 			'home.seeList' => 'Voir sa liste',
+			'home.addIdea' => 'Ajouter une idée',
 			'home.christmasIn' => ({required Object n}) => 'Noël dans ${n} jours',
 			'home.christmasTomorrow' => 'Noël, c\'est demain',
 			'home.christmasToday' => 'Joyeux Noël !',
@@ -3179,9 +3183,9 @@ extension on Translations {
 			'home.activityWishesMany' => ({required Object n}) => 'a ajouté ${n} souhaits à sa liste',
 			'home.activityIdeaOne' => ({required Object name}) => 'a ajouté une idée pour ${name}',
 			'home.activityIdeasMany' => ({required Object n, required Object name}) => 'a ajouté ${n} idées pour ${name}',
-			'home.agoNow' => 'À l\'instant',
 			_ => null,
 		} ?? switch (path) {
+			'home.agoNow' => 'À l\'instant',
 			'home.agoMinutes' => ({required Object n}) => 'Il y a ${n} min',
 			'home.agoHours' => ({required Object n}) => 'Il y a ${n} h',
 			'home.agoYesterday' => 'Hier',

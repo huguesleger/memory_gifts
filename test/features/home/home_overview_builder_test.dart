@@ -85,16 +85,28 @@ void main() {
     expect(overview.activity.last, isA<ReservedActivity>());
   });
 
-  test('the top card hides when no birthday is close', () {
+  test('the top card shows the next birthday even when it is far', () {
     final overview = buildHomeOverview(
-      people: [person('mamie', 3, 2), person('sacha', 7, 5)],
+      people: [person('mamie', 3, 7), person('sacha', 7, 5)],
       gifts: const [],
       reservations: const [],
       uid: 'me',
-      today: today,
+      today: DateTime(2026, 12, 27),
     );
-    expect(overview.next, const None());
-    expect(overview.upcoming.map((b) => b.person.id), ['mamie', 'sacha']);
+    expect(overview.next.map((b) => b.person.id), const Some('sacha'));
+    expect(overview.upcoming.map((b) => b.person.id), ['mamie']);
+  });
+
+  test('the no idea tile only comes along the Christmas tile', () {
+    final overview = buildHomeOverview(
+      people: people,
+      gifts: const [],
+      reservations: const [],
+      uid: 'me',
+      today: DateTime(2026, 12, 27),
+    );
+    expect(overview.christmas, const None());
+    expect(overview.withoutIdea, const None());
   });
 
   test('the list stops at six birthdays', () {

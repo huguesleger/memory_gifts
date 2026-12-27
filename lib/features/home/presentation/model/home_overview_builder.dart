@@ -1,5 +1,4 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:memory_gifts/core/theme/app_deadline.dart';
 import 'package:memory_gifts/features/gift/domain/entities/gift.dart';
 import 'package:memory_gifts/features/gift/domain/entities/reservation.dart';
 import 'package:memory_gifts/features/home/presentation/model/christmas_progress.dart';
@@ -68,20 +67,20 @@ HomeOverview buildHomeOverview({
           )
           .toList()
         ..sort((a, b) => a.daysLeft.compareTo(b.daysLeft));
-  final next = sorted.firstOption.filter(
-    (birthday) => AppDeadline.of(birthday.daysLeft) is UrgentDeadline,
-  );
-  final rest = sorted.skip(next.isSome() ? 1 : 0).toList();
+  final rest = sorted.skip(1).toList();
   final christmasDays = const Birthday(
     day: 25,
     month: 12,
     year: None(),
   ).daysUntilNext(today);
 
+  final isChristmasShown =
+      christmasDays <= _christmasWindowDays && others.isNotEmpty;
+
   return HomeOverview(
-    next: next,
+    next: sorted.firstOption,
     upcoming: rest.take(_shownBirthdays).toList(),
-    christmas: christmasDays <= _christmasWindowDays && others.isNotEmpty
+    christmas: isChristmasShown
         ? Some(
             ChristmasProgress(
               daysLeft: christmasDays,
@@ -104,7 +103,9 @@ HomeOverview buildHomeOverview({
             ),
           )
         : const None(),
-    withoutIdea: rest.where((b) => b.ideaCount == 0).firstOption,
+    withoutIdea: rest
+        .where((b) => isChristmasShown && b.ideaCount == 0)
+        .firstOption,
     reservationCount: mine.length,
     toBuyCount: mine.where((r) => r.status is ReservationReserved).length,
     wishCount: active
